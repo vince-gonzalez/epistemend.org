@@ -5,8 +5,8 @@
 # F-Keys Creative LLC | www.f-keys.com
 # ------------------------------------------------------------
 # WORKFLOW STACK
-#   1. shell()   — menu bar + desktop + window, written once
-#   2. landing   — the "About the Author" window + the folders
+#   1. shell()   — running head + board + leaf, written once
+#   2. landing   — the author and the table of contents
 #   3. papers    — read from papers/papers.json, grouped
 #   4. paper     — one page per paper, from papers/pages.json
 #   5. programs / measurement / record / cv — content as data
@@ -30,14 +30,14 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ORCID = "0009-0005-3640-014X"
 NAME = "Vince Gonzalez"
 
-# (label, href, menu-key)
+# (label, href, menu-key, gloss in the contents list)
 MENU = [
-    ("Epistemend", "/", "home"),
-    ("Papers", "/papers/", "papers"),
-    ("Programs", "/programs/", "programs"),
-    ("Measurement", "/measurement/", "measurement"),
-    ("Record", "/record/", "record"),
-    ("CV", "/cv/", "cv"),
+    ("Epistemend", "/", "home", ""),
+    ("Papers", "/papers/", "papers", "The deposited work"),
+    ("Programs", "/programs/", "programs", "The research behind the papers"),
+    ("Measurement", "/measurement/", "measurement", "What the platform actually does"),
+    ("Record", "/record/", "record", "Where the work is indexed"),
+    ("CV", "/cv/", "cv", "Curriculum Vitæ"),
 ]
 
 
@@ -45,23 +45,30 @@ def esc(s):
     return html.escape(s or "", quote=True)
 
 
-def menubar(active):
-    items = ['<span class="mark chicago">&#8251;</span>']
-    for label, href, key in MENU:
-        cls = "chicago" if key == "home" else ""
-        if key == active:
-            cls = (cls + " on").strip()
-        attr = (' class="%s"' % cls) if cls else ""
-        items.append('<a%s href="%s">%s</a>' % (attr, href, esc(label)))
-    items.append('<span class="right chicago">Research</span>')
-    return '<div class="menubar">\n  ' + "\n  ".join(items) + "\n</div>"
+# The mark: a rubricator's lozenge, red and gold.
+MARK_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">'
+    '<path d="M10 1 L19 10 L10 19 L1 10 Z" fill="#8f2113" stroke="#c8983a" '
+    'stroke-width="1.6"/><path d="M10 6.2 L13.8 10 L10 13.8 L6.2 10 Z" '
+    'fill="#c8983a"/></svg>')
+
+
+def runhead(active):
+    def current(key):
+        return ' aria-current="page"' if key == active else ""
+    links = ['    <a href="%s"%s>%s</a>' % (href, current(key), esc(label))
+             for label, href, key, _ in MENU[1:]]
+    return ('<header class="runhead">\n'
+            '  <a class="home" href="/"%s>%sEpistemend</a>\n'
+            '  <nav aria-label="Main">\n%s\n  </nav>\n'
+            '</header>' % (current("home"), MARK_SVG, "\n".join(links)))
 
 
 def shell(title, desc, active, body, noindex=False, path=None, head=""):
     robots = ("noindex, nofollow, noarchive" if noindex
               else "index, follow")
     canon = "https://epistemend.org%s" % (
-        path or dict((k, h) for _, h, k in MENU).get(active, "/"))
+        path or dict((k, h) for _, h, k, _ in MENU).get(active, "/"))
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,38 +79,28 @@ def shell(title, desc, active, body, noindex=False, path=None, head=""):
 <meta name="author" content="Vince Gonzalez">
 <meta name="robots" content="%s">
 <link rel="canonical" href="%s">
-<link rel="stylesheet" href="/assets/mac.css">
+<link rel="stylesheet" href="/assets/vellum.css">
 %s</head>
 <body>
 %s
-<div class="desktop">
+<main class="opening">
 %s
-</div>
+</main>
 </body>
 </html>
-""" % (esc(title), esc(desc), robots, canon, head, menubar(active), body)
+""" % (esc(title), esc(desc), robots, canon, head, runhead(active), body)
 
 
-def window(win_title, inner, wide=False):
-    cls = "win wide" if wide else "win"
-    return ('<section class="%s" aria-label="%s">\n'
-            '  <div class="titlebar"><span class="closebox" aria-hidden="true"></span>'
-            '<span class="title chicago">%s</span></div>\n'
-            '  <div class="body">%s</div>\n'
-            '</section>') % (cls, esc(win_title), esc(win_title), inner)
+def leaf(label, inner):
+    return ('<section class="leaf" aria-label="%s">\n'
+            '<span class="prick" aria-hidden="true"></span>\n%s\n'
+            '</section>') % (esc(label), inner)
 
 
-FOLDER_SVG = (
-    '<svg width="54" height="42" viewBox="0 0 54 42" aria-hidden="true">'
-    '<path d="M2 8 h16 l5 5 h28 a1 1 0 0 1 1 1 v24 a1 1 0 0 1 -1 1 H2 '
-    'a1 1 0 0 1 -1 -1 V9 a1 1 0 0 1 1 -1 z" fill="#f2f2f2" stroke="#000" '
-    'stroke-width="1.4"/><path d="M2 13 h50" stroke="#000" stroke-width="1" '
-    'opacity=".5"/></svg>')
-DOC_SVG = (
-    '<svg width="54" height="42" viewBox="0 0 54 42" aria-hidden="true">'
-    '<rect x="11" y="3" width="32" height="38" fill="#fff" stroke="#000" '
-    'stroke-width="1.4"/><path d="M16 12 h22 M16 18 h22 M16 24 h22 M16 30 h14" '
-    'stroke="#000" stroke-width="1" opacity=".55"/></svg>')
+# Wraps the paragraph that opens with the decorated initial.
+def initial(cls, text):
+    return ('<div class="hang"><span class="flourish" aria-hidden="true"></span>'
+            '<p class="%s initial">%s</p></div>' % (cls, text))
 
 
 def back(extra=""):
@@ -115,39 +112,28 @@ def back(extra=""):
 
 # ------------------------------------------------------------ landing
 def landing():
-    win = window("About the Author", """
-      <h1 class="name chicago">Vince Gonzalez</h1>
-      <p class="subline">Independent researcher &middot;
-        <a href="https://orcid.org/%s" rel="noopener">ORCID&nbsp;%s</a></p>
-      <p class="lede">Most of the work asks one question: <em>what does a claim
-      actually rest on, and does the record agree with itself?</em></p>
-      <p class="lede small">It runs from the axioms a formal proof spends &mdash;
-      measured from the source rather than assumed &mdash; through machine-checked
-      bounds in discrete geometry, to a formal account of testimony and the colour
-      science behind accessible vision tests. The papers are open access and every
-      one carries a DOI; the tools that produced them are public.</p>
-      <hr class="rule">
-      <p class="lede small" style="margin-bottom:10px;">Open a folder:</p>
-      <nav class="jump" aria-label="Sections">
-        <a href="/papers/">Papers</a>
-        <a href="/programs/">Programs</a>
-        <a href="/measurement/">Measurement</a>
-        <a href="/record/">The record</a>
-        <a href="/cv/">CV</a>
-      </nav>
-      <p class="backbiz">The business &mdash; software, websites, and the tools that
-      check them &mdash; is at <a href="https://f-keys.com" rel="noopener">f-keys.com</a>.</p>
-    """ % (ORCID, ORCID))
-
-    folders = ['<nav class="folders" aria-label="Desktop">']
-    for label, href, _key in MENU[1:]:
-        svg = DOC_SVG if label == "CV" else FOLDER_SVG
-        lbl = label.replace(" ", "&nbsp;")
-        folders.append('    <a class="folder" href="%s">%s<span class="lbl">%s</span></a>'
-                       % (href, svg, lbl))
-    folders.append('  </nav>')
-
-    body = "  " + win + "\n\n  " + "\n".join(folders)
+    contents = "\n".join(
+        '<li><a href="%s"><span class="k">%s</span><span class="g">%s</span></a></li>'
+        % (href, esc(label), esc(gloss)) for label, href, _key, gloss in MENU[1:])
+    body = leaf("About the Author", """<div class="doc">
+<p class="kicker">About the Author</p>
+<h1>Vince Gonzalez</h1>
+<p class="by">Independent researcher &middot;
+<a href="https://orcid.org/%s" rel="noopener">ORCID&nbsp;%s</a></p>
+%s
+<p>It runs from the axioms a formal proof spends &mdash;
+measured from the source rather than assumed &mdash; through machine-checked
+bounds in discrete geometry, to a formal account of testimony and the colour
+science behind accessible vision tests. The papers are open access and every
+one carries a DOI; the tools that produced them are public.</p>
+<h2>Contents</h2>
+<ul class="contents">
+%s
+</ul>
+%s
+</div>""" % (ORCID, ORCID, initial("lede", """Most of the work asks one question:
+<em>what does a claim actually rest on, and does the record agree with
+itself?</em>"""), contents, back()))
     return shell("Epistemend — the published record",
                  "The published research of Vince Gonzalez: axiom dependence in "
                  "formal mathematics, certified bounds in discrete geometry, formal "
@@ -174,9 +160,9 @@ def papers_page():
         '<div class="doc">',
         '<p class="kicker">Papers</p>',
         '<h1>The deposited work</h1>',
-        '<p class="intro">%s. Full texts are served from this domain where they '
+        initial("intro", '%s. Full texts are served from this domain where they '
         'live here, and otherwise resolve to Zenodo. Most recent first within each '
-        'group.</p>' % (doi_line[0].upper() + doi_line[1:]),
+        'group.' % (doi_line[0].upper() + doi_line[1:])),
         '<p class="by">%s &middot; '
         '<a href="https://orcid.org/%s" rel="noopener">ORCID %s</a> &middot; '
         'the tooling is at <a href="https://f-keys.com/gonzalgo/" rel="noopener">gonzalgo</a></p>'
@@ -209,7 +195,7 @@ def papers_page():
                  "Deposited works by Vince Gonzalez: axiom dependence, discrete "
                  "geometry, formal epistemology, the Modulign standard, colour "
                  "vision. Open access, every one with a DOI.",
-                 "papers", "  " + window("Papers", inner, wide=True))
+                 "papers", leaf("Papers", inner))
 
 
 # ------------------------------------------------------------ one paper
@@ -260,7 +246,7 @@ def paper_page(slug, p):
             % json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/"))
     title = html.unescape(p["title"])
     return shell(title + " — Vince Gonzalez", p["description"], "papers",
-                 "  " + window(title, inner, wide=True), path=path, head=head)
+                 leaf(title, inner), path=path, head=head)
 
 
 # ------------------------------------------------------------ programs
@@ -316,9 +302,9 @@ def programs_page():
     out = ['<div class="doc">',
            '<p class="kicker">Programs</p>',
            '<h1>The research behind the papers</h1>',
-           '<p class="intro">Each paper comes out of a standing program. These are '
+           initial("intro", 'Each paper comes out of a standing program. These are '
            'the questions the work keeps returning to, and the tools built to '
-           'answer them.</p>',
+           'answer them.'),
            '<p class="by">%s &middot; '
            '<a href="https://orcid.org/%s" rel="noopener">ORCID %s</a></p>'
            % (esc(NAME), ORCID, ORCID)]
@@ -331,7 +317,7 @@ def programs_page():
                  "Research programs by Vince Gonzalez: axiom hygiene, set.mm "
                  "contributions, certified bounds in discrete geometry, integer "
                  "sequences, the Kernel Index.",
-                 "programs", "  " + window("Programs", "\n".join(out), wide=True))
+                 "programs", leaf("Programs", "\n".join(out)))
 
 
 # ------------------------------------------------------------ measurement
@@ -368,10 +354,10 @@ def measurement_page():
     out = ['<div class="doc">',
            '<p class="kicker">Measurement</p>',
            '<h1>What the platform actually does</h1>',
-           '<p class="intro">Documentation describes the limits one at a time and '
+           initial("intro", 'Documentation describes the limits one at a time and '
            'does not say how they interact. These harnesses measure the behaviour '
            'from outside and publish the raw data &mdash; the reproducible half of '
-           'the research.</p>',
+           'the research.'),
            '<p class="by">%s &middot; '
            '<a href="https://orcid.org/%s" rel="noopener">ORCID %s</a></p>'
            % (esc(NAME), ORCID, ORCID)]
@@ -384,7 +370,7 @@ def measurement_page():
                  "Platform-measurement harnesses by Vince Gonzalez: Cloudflare KV "
                  "staleness, D1 replica lag and write ceilings, Durable Object "
                  "placement, colour-plate delivery.",
-                 "measurement", "  " + window("Measurement", "\n".join(out), wide=True))
+                 "measurement", leaf("Measurement", "\n".join(out)))
 
 
 # ------------------------------------------------------------ record
@@ -411,15 +397,16 @@ def record_page():
     inner = ('<div class="doc">'
              '<p class="kicker">The record</p>'
              '<h1>Where the work is indexed</h1>'
-             '<p class="intro">One identity, resolved across the places the work '
-             'lives. Nothing here is a claim this site makes about itself &mdash; '
-             'each is an outside index you can check.</p>'
+             '%s'
              '<ul class="reclist">%s</ul>%s</div>'
-             % ("".join(rows), back()))
+             % (initial("intro", 'One identity, resolved across the places the work '
+             'lives. Nothing here is a claim this site makes about itself &mdash; '
+             'each is an outside index you can check.'),
+                "".join(rows), back()))
     return shell("The Record — Epistemend",
                  "Vince Gonzalez across ORCID, OpenAlex, Zenodo, OEIS and Wikidata "
                  "/ Scholia.",
-                 "record", "  " + window("The Record", inner))
+                 "record", leaf("The Record", inner))
 
 
 # ------------------------------------------------------------ cv (academic)
@@ -475,7 +462,7 @@ WebGL and Canvas, Schema.org, DOI publication.</li>
     return shell("Academic CV — Epistemend",
                  "Academic CV of Vince Gonzalez: formal methods, discrete geometry, "
                  "formal epistemology, colour-vision methodology.",
-                 "cv", "  " + window("Curriculum Vitæ", inner), noindex=True)
+                 "cv", leaf("Curriculum Vitæ", inner), noindex=True)
 
 
 # ------------------------------------------------------------ main

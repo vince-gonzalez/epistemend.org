@@ -8,26 +8,26 @@
 <meta name="author" content="Vince Gonzalez">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://epistemend.org/measurement/">
-<link rel="stylesheet" href="/assets/mac.css">
+<link rel="stylesheet" href="/assets/vellum.css">
 </head>
 <body>
-<div class="menubar">
-  <span class="mark chicago">&#8251;</span>
-  <a class="chicago" href="/">Epistemend</a>
-  <a href="/papers/">Papers</a>
-  <a href="/programs/">Programs</a>
-  <a class="on" href="/measurement/">Measurement</a>
-  <a href="/record/">Record</a>
-  <a href="/cv/">CV</a>
-  <span class="right chicago">Research</span>
-</div>
-<div class="desktop">
-  <section class="win wide" aria-label="Measurement">
-  <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="title chicago">Measurement</span></div>
-  <div class="body"><div class="doc">
+<header class="runhead">
+  <a class="home" href="/"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 L19 10 L10 19 L1 10 Z" fill="#8f2113" stroke="#c8983a" stroke-width="1.6"/><path d="M10 6.2 L13.8 10 L10 13.8 L6.2 10 Z" fill="#c8983a"/></svg>Epistemend</a>
+  <nav aria-label="Main">
+    <a href="/papers/">Papers</a>
+    <a href="/programs/">Programs</a>
+    <a href="/measurement/" aria-current="page">Measurement</a>
+    <a href="/record/">Record</a>
+    <a href="/cv/">CV</a>
+  </nav>
+</header>
+<main class="opening">
+<section class="leaf" aria-label="Measurement">
+<span class="prick" aria-hidden="true"></span>
+<div class="doc">
 <p class="kicker">Measurement</p>
 <h1>What the platform actually does</h1>
-<p class="intro">Documentation describes the limits one at a time and does not say how they interact. These harnesses measure the behaviour from outside and publish the raw data &mdash; the reproducible half of the research.</p>
+<div class="hang"><span class="flourish" aria-hidden="true"></span><p class="intro initial">Documentation describes the limits one at a time and does not say how they interact. These harnesses measure the behaviour from outside and publish the raw data &mdash; the reproducible half of the research.</p></div>
 <p class="by">Vince Gonzalez &middot; <a href="https://orcid.org/0009-0005-3640-014X" rel="noopener">ORCID 0009-0005-3640-014X</a></p>
 <h3><a href="https://github.com/vince-gonzalez/kv-bench" rel="noopener">kv-bench</a></h3>
 <p class="abs">Cross-region staleness in Cloudflare Workers KV: how long a read keeps serving the old value after a write, and how that window scales with the cacheTtl you set. Timed from a clock outside the edge, reproducible, and archived with a DOI.</p>
@@ -40,8 +40,8 @@
 <h3><a href="https://github.com/vince-gonzalez/plateaudit" rel="noopener">plateaudit</a></h3>
 <p class="abs">Measuring pseudoisochromatic colour-vision plates from the stimulus a browser actually delivers, rather than the one the generator intended.</p>
 <p class="back">The business &mdash; software, websites and the tools that check them &mdash; is at <a href="https://f-keys.com" rel="noopener">f-keys.com</a>.</p>
-</div></div>
-</section>
 </div>
+</section>
+</main>
 </body>
 </html>
