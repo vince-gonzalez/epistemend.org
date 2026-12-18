@@ -8,8 +8,9 @@
 #   1. shell()   — menu bar + desktop + window, written once
 #   2. landing   — the "About the Author" window + the folders
 #   3. papers    — read from papers/papers.json, grouped
-#   4. programs / measurement / record / cv — content as data
-#   5. main()    — writes index.html and one folder per section
+#   4. paper     — one page per paper, from papers/pages.json
+#   5. programs / measurement / record / cv — content as data
+#   6. main()    — writes index.html and one folder per section
 #
 # No typeface, script or tracker is fetched from another server.
 # Run:  py -3 build.py
@@ -56,11 +57,11 @@ def menubar(active):
     return '<div class="menubar">\n  ' + "\n  ".join(items) + "\n</div>"
 
 
-def shell(title, desc, active, body, noindex=False):
+def shell(title, desc, active, body, noindex=False, path=None, head=""):
     robots = ("noindex, nofollow, noarchive" if noindex
               else "index, follow")
     canon = "https://epistemend.org%s" % (
-        dict((k, h) for _, h, k in MENU).get(active, "/"))
+        path or dict((k, h) for _, h, k in MENU).get(active, "/"))
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,7 +73,7 @@ def shell(title, desc, active, body, noindex=False):
 <meta name="robots" content="%s">
 <link rel="canonical" href="%s">
 <link rel="stylesheet" href="/assets/mac.css">
-</head>
+%s</head>
 <body>
 %s
 <div class="desktop">
@@ -80,7 +81,7 @@ def shell(title, desc, active, body, noindex=False):
 </div>
 </body>
 </html>
-""" % (esc(title), esc(desc), robots, canon, menubar(active), body)
+""" % (esc(title), esc(desc), robots, canon, head, menubar(active), body)
 
 
 def window(win_title, inner, wide=False):
@@ -209,6 +210,57 @@ def papers_page():
                  "geometry, formal epistemology, the Modulign standard, colour "
                  "vision. Open access, every one with a DOI.",
                  "papers", "  " + window("Papers", inner, wide=True))
+
+
+# ------------------------------------------------------------ one paper
+def paper_pages():
+    """One page per paper whose link in the index stays on this site.
+
+    papers/pages.json holds the title, byline, abstract and citation as
+    finished HTML. They are the deposited text: written out as they are,
+    never escaped again, trimmed or reworded here.
+    """
+    with open(os.path.join(ROOT, "papers", "papers.json"), encoding="utf-8") as f:
+        entries = [e for g in json.load(f)["groups"] for e in g["entries"]]
+    with open(os.path.join(ROOT, "papers", "pages.json"), encoding="utf-8") as f:
+        pages = json.load(f)
+    # A missing page stops the build, so the index cannot list a dead link.
+    return [("papers/%s/index.html" % e["slug"], paper_page(e["slug"], pages[e["slug"]]))
+            for e in entries if e["url"].startswith("/")]
+
+
+def paper_page(slug, p):
+    path = "/papers/%s/" % slug
+    get = []
+    if p.get("pdf"):
+        get.append('<a href="%s">Read the PDF</a>' % esc(p["pdf"]))
+    get.append('<a href="https://doi.org/%s" rel="noopener">DOI: %s</a>'
+               % (esc(p["doi"]), esc(p["doi"])))
+    get.append('<a href="/papers/">All papers</a>')
+    also = ('<p class="by">%s</p>\n' % p["also"]) if p.get("also") else ""
+    inner = ('<div class="doc paper">\n'
+             '<h1>%s</h1>\n'
+             '<p class="by">%s</p>\n%s'
+             '<nav class="jump" aria-label="This paper">\n%s\n</nav>\n'
+             '<h2>Abstract</h2>\n%s\n'
+             '<h2>Cite it</h2>\n<pre>%s</pre>\n%s\n</div>'
+             % (p["title"], p["byline"], also, "\n".join(get),
+                p["abstract"], p["cite"], back()))
+
+    url = "https://epistemend.org" + path
+    ld = dict(p["ld"])
+    ld["@id"] = ld["url"] = url
+    ld["isPartOf"] = {"@type": "Collection", "name": "Epistemend papers",
+                      "url": "https://epistemend.org/papers/"}
+    if p.get("pdf"):
+        ld["encoding"] = {"@type": "MediaObject",
+                          "contentUrl": "https://epistemend.org" + p["pdf"],
+                          "encodingFormat": "application/pdf"}
+    head = ('<script type="application/ld+json">\n%s\n</script>\n'
+            % json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/"))
+    title = html.unescape(p["title"])
+    return shell(title + " — Vince Gonzalez", p["description"], "papers",
+                 "  " + window(title, inner, wide=True), path=path, head=head)
 
 
 # ------------------------------------------------------------ programs
@@ -444,7 +496,7 @@ def main():
         ("measurement/index.html", measurement_page()),
         ("record/index.html", record_page()),
         ("cv/index.html", cv_page()),
-    ]
+    ] + paper_pages()
     for path, content in pages:
         n = write(path, content)
         print("wrote %-24s %6d bytes" % (path, n))

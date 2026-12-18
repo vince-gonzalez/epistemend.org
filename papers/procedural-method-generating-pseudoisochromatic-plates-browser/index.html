@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening — Vince Gonzalez</title>
+<meta name="description" content="Background. Pseudoisochromatic plate tests, exemplified by the Ishihara plates, remain the most widely used screen for red-green color vision deficiency. Online reproductions are now abundant, but most reuse a small set of fixed, scanned plate images, and few state clearly what a">
+<meta name="author" content="Vince Gonzalez">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epistemend.org/papers/procedural-method-generating-pseudoisochromatic-plates-browser/">
+<link rel="stylesheet" href="/assets/mac.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://epistemend.org/papers/procedural-method-generating-pseudoisochromatic-plates-browser/",
+  "headline": "A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening",
+  "url": "https://epistemend.org/papers/procedural-method-generating-pseudoisochromatic-plates-browser/",
+  "datePublished": "2026-07-11",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "identifier": "https://doi.org/10.5281/zenodo.21310577",
+  "sameAs": "https://doi.org/10.5281/zenodo.21310577",
+  "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+  },
+  "abstract": "Background. Pseudoisochromatic plate tests, exemplified by the Ishihara plates, remain the most widely used screen for red-green color vision deficiency. Online reproductions are now abundant, but most reuse a small set of fixed, scanned plate images, and few state clearly what a consumer display can and cannot measure. Method. This paper specifies Procedural Pseudoisochromatic Plate Generation (PPPG), a method for generating pseudoisochromatic plates entirely in the web browser at run time. A target figure is rendered as a binary mask; a spatial-hash dot-packing routine fills the plate with non-overlapping dots; each dot is colored so that figure and background are constructed to differ predominantly along a red-green or blue-yellow (tritan) confusion direction; and dot lightness is randomized within a shared band on every run so that no designed luminance cue distinguishes figure from ground. No plate is stored as an image, and no two runs are identical. Limitations. The method's ceiling is not its design but the display. On an uncalibrated, three-primary emissive screen with unknown transfer function and 8-bit-per-channel quantization, the intended chromatic relationships are not the relationships seen; the deficiency is further compounded by observer metamerism , because a match constructed for the standard observer is not guaranteed to hold for the anomalous observer being screened. The method therefore constitutes a screening stimulus generator, not a measurement instrument, and cannot classify deficiency type or grade severity. Contribution. The contribution is not a new psychophysical model of color vision. It is (1) an openly specified, reproducible stimulus-generation pipeline whose assumptions and implementation are fully inspectable, and which removes the me",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Epistemend papers",
+    "url": "https://epistemend.org/papers/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://epistemend.org/papers/pdf/procedural-method-generating-pseudoisochromatic-plates-browser.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<div class="menubar">
+  <span class="mark chicago">&#8251;</span>
+  <a class="chicago" href="/">Epistemend</a>
+  <a class="on" href="/papers/">Papers</a>
+  <a href="/programs/">Programs</a>
+  <a href="/measurement/">Measurement</a>
+  <a href="/record/">Record</a>
+  <a href="/cv/">CV</a>
+  <span class="right chicago">Research</span>
+</div>
+<div class="desktop">
+  <section class="win wide" aria-label="A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening">
+  <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="title chicago">A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening</span></div>
+  <div class="body"><div class="doc paper">
+<h1>A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening</h1>
+<p class="by">Vince Gonzalez ·
+<a href="https://orcid.org/0009-0005-3640-014X">ORCID 0009-0005-3640-014X</a> ·
+2026-07-11 · Preprint · CC-BY-4.0</p>
+<nav class="jump" aria-label="This paper">
+<a href="/papers/pdf/procedural-method-generating-pseudoisochromatic-plates-browser.pdf">Read the PDF</a>
+<a href="https://doi.org/10.5281/zenodo.21310577" rel="noopener">DOI: 10.5281/zenodo.21310577</a>
+<a href="/papers/">All papers</a>
+</nav>
+<h2>Abstract</h2>
+<p><strong>Background.</strong> Pseudoisochromatic plate tests, exemplified by the Ishihara plates, remain the most widely used screen for red-green color vision deficiency. Online reproductions are now abundant, but most reuse a small set of fixed, scanned plate images, and few state clearly what a consumer display can and cannot measure.</p>
+<p><strong>Method.</strong> This paper specifies <em>Procedural Pseudoisochromatic Plate Generation</em> (PPPG), a method for generating pseudoisochromatic plates entirely in the web browser at run time. A target figure is rendered as a binary mask; a spatial-hash dot-packing routine fills the plate with non-overlapping dots; each dot is colored so that figure and background are constructed to differ predominantly along a red-green or blue-yellow (tritan) confusion direction; and dot lightness is randomized within a shared band on every run so that no <em>designed</em> luminance cue distinguishes figure from ground. No plate is stored as an image, and no two runs are identical.</p>
+<p><strong>Limitations.</strong> The method's ceiling is not its design but the display. On an uncalibrated, three-primary emissive screen with unknown transfer function and 8-bit-per-channel quantization, the intended chromatic relationships are not the relationships seen; the deficiency is further compounded by <em>observer metamerism</em>, because a match constructed for the standard observer is not guaranteed to hold for the anomalous observer being screened. The method therefore constitutes a <em>screening</em> stimulus generator, not a measurement instrument, and cannot classify deficiency type or grade severity.</p>
+<p><strong>Contribution.</strong> The contribution is not a new psychophysical model of color vision. It is (1) an openly specified, reproducible stimulus-generation pipeline whose assumptions and implementation are fully inspectable, and which removes the memorization and luminance-cue weaknesses of fixed-image online tests; and (2) an explicit account of the calibration limits that bound any screen-based color screen. No clinical validation study was performed, and none is claimed.</p>
+<h2>Cite it</h2>
+<pre>Gonzalez, V. (2026). A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening.
+  Zenodo. https://doi.org/10.5281/zenodo.21310577</pre>
+<p class="back">The business &mdash; software, websites and the tools that check them &mdash; is at <a href="https://f-keys.com" rel="noopener">f-keys.com</a>.</p>
+</div></div>
+</section>
+</div>
+</body>
+</html>

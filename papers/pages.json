@@ -1,0 +1,1503 @@
+{
+ "eligibility-discriminates-among-theorems-not-among": {
+  "title": "Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-08-11 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21884471",
+  "pdf": "/papers/pdf/eligibility-discriminates-among-theorems-not-among.pdf",
+  "description": "Separating a theorem's statement dependencies from its proof dependencies bounds how much classical dependence a formal library could shed. Across Mathlib, 13.1% of theorems have a choice-free statement and a choice-dependent proof; nothing outside that band can be removed under",
+  "abstract": "<p>Separating a theorem's statement dependencies from its proof dependencies bounds how much classical dependence a formal library could shed. Across Mathlib, 13.1% of theorems have a choice-free statement and a choice-dependent proof; nothing outside that band can be removed under any argument. The measure is informative because most theorems fail it: 78.6% of the theorems that reach Classical.choice are bound by what they say.</p>\n<p>This note reports that the same measure stops discriminating exactly where it would be used. Runs of constants that dominate the same theorems are collapsed into single sites, each named by one of its members (&sect;2). Applied to the 327,981 sites that dominate those theorems in the dependency graph, 22.88% are eligible overall, but the rate is not uniform in the thing that matters. Among sites dominating a single theorem it is 16.04%. Among sites dominating two or more it is above 99%, rising monotonically with size, and among the 25 sites dominating 500 theorems or more it is 100%.</p>\n<p>The transition is a cliff between one and two, not a gradient. A site that is load-bearing for more than one theorem is eligible with near-certainty, so eligibility cannot be used to choose which load-bearing site to attack.</p>\n<p>The reason is structural. A constant many theorems route through is a general-purpose lemma or instance, general-purpose declarations are stated in general terms, and general terms are choice-free. The property that makes a constant important is the property that makes it eligible. The clearest witness sits at the top of the ranking: Classical.propDecidable, whose type Decidable a is choice-free, is therefore eligible, dominates 91,858 theorems, and cannot be made constructive, because deciding an arbitrary proposition is the classical assumption.</p>\n<p>This is a negative result about the measure, not about the constants. It does not say the eligible sites are unfixable; it says the test does not separate the fixable from the unfixable at the level where a repair would be chosen.</p>\n<p>Measured on Lean 4.32.1 with Mathlib v4.32.1. The reproduction archive recomputes every table from bundled data with no Lean toolchain.</p>",
+  "cite": "Gonzalez, V. (2026). Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On.\n  Zenodo. https://doi.org/10.5281/zenodo.21884471",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/eligibility-discriminates-among-theorems-not-among/",
+   "headline": "Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On",
+   "url": "https://f-keys.com/papers/eligibility-discriminates-among-theorems-not-among/",
+   "datePublished": "2026-08-11",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21884471",
+   "sameAs": "https://doi.org/10.5281/zenodo.21884471",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Separating a theorem's statement dependencies from its proof dependencies bounds how much classical dependence a formal library could shed. Across Mathlib, 13.1% of theorems have a choice-free statement and a choice-dependent proof; nothing outside that band can be removed under any argument. The measure is informative because most theorems fail it: 78.6% of the theorems that reach Classical.choice are bound by what they say. This note reports that the same measure stops discriminating exactly where it would be used. Runs of constants that dominate the same theorems are collapsed into single sites, each named by one of its members (&sect;2). Applied to the 327,981 sites that dominate those theorems in the dependency graph, 22.88% are eligible overall, but the rate is not uniform in the thing that matters. Among sites dominating a single theorem it is 16.04%. Among sites dominating two or more it is above 99%, rising monotonically with size, and among the 25 sites dominating 500 theorems or more it is 100%. The transition is a cliff between one and two, not a gradient. A site that is load-bearing for more than one theorem is eligible with near-certainty, so eligibility cannot be used to choose which load-bearing site to attack. The reason is structural. A constant many theorems route through is a general-purpose lemma or instance, general-purpose declarations are stated in general terms, and general terms are choice-free. The property that makes a constant important is the property that makes it eligible. The clearest witness sits at the top of the ranking: Classical.propDecidable, whose type Decidable a is choice-free, is therefore eligible, dominates 91,858 theorems, and cannot be made constructive, because deciding an arbitrary proposition is the classical assumption. This is a negative result about the measure, not about the constants. It does not say the eligible sit",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/eligibility-discriminates-among-theorems-not-among.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "which-constant-responsible-dominator-analysis-classical": {
+  "title": "Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-08-11 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21883963",
+  "pdf": "/papers/pdf/which-constant-responsible-dominator-analysis-classical.pdf",
+  "description": "61.2% of Mathlib's theorems depend on Classical.choice. Asking which constant is responsible for that dependence is a different question from asking which constants a proof touches, and the two answers differ by a factor of 58 on the first case examined: 116,766 theorems reach th",
+  "abstract": "<p>61.2% of Mathlib's theorems depend on Classical.choice. Asking which constant is responsible for that dependence is a different question from asking which constants a proof touches, and the two answers differ by a factor of 58 on the first case examined: 116,766 theorems reach the order lemma lt_or_eq_of_le, and 2,018 would stop being classical if it were rebuilt constructively. The rest have another route.</p>\n<p>The distinction is exactly dominance. In the dependency graph reversed and rooted at the axiom, severing a constant frees precisely the theorems it dominates, so one dominator tree answers for all 766,564 constants what a separate reachability computation answers for one. Built with the iterative algorithm of Cooper, Harvey and Kennedy, it converges in three passes and reproduces six independently computed severing counts exactly.</p>\n<p>Two results follow. First, 60.1% of classically dependent theorems have no responsible constant at all: their immediate dominator is the axiom itself, so no single declaration gates them and no local repair can reach them. Second, the 39.9% that do have one concentrate in a way that a mathematics library is not usually described in. Outside classical logic itself, the largest sites are a functor category instance (5,271 theorems), hash-map well-formedness in the standard library (4,899), the powerset Boolean algebra (3,430) and string-to-list conversion (1,111). Classical dependence in Mathlib accumulates in its infrastructure rather than in its mathematics.</p>\n<p>The dominator construction is standard and is used this way in memory profilers and bundle-size tooling; what appears to be new is its application to a proof-dependency graph rooted at an axiom, and the reading of the resulting subtree sizes as removability weights.</p>\n<p>Measured on Lean 4.32.1 with Mathlib v4.32.1: 766,564 declarations, 29,469,817 dependency edges. The pipeline is validated against the author's previously published figures before any new number is reported, reproducing 324,510 theorems reaching Classical.choice against a published 324,808, and the eligibility ceiling at 13.1%.</p>\n<p>The reproduction archive recomputes every table from bundled data with no Lean toolchain; the Lean sources that regenerate the graph are included.</p>",
+  "cite": "Gonzalez, V. (2026). Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib.\n  Zenodo. https://doi.org/10.5281/zenodo.21883963",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/which-constant-responsible-dominator-analysis-classical/",
+   "headline": "Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib",
+   "url": "https://f-keys.com/papers/which-constant-responsible-dominator-analysis-classical/",
+   "datePublished": "2026-08-11",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21883963",
+   "sameAs": "https://doi.org/10.5281/zenodo.21883963",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "61.2% of Mathlib's theorems depend on Classical.choice. Asking which constant is responsible for that dependence is a different question from asking which constants a proof touches, and the two answers differ by a factor of 58 on the first case examined: 116,766 theorems reach the order lemma lt_or_eq_of_le, and 2,018 would stop being classical if it were rebuilt constructively. The rest have another route. The distinction is exactly dominance. In the dependency graph reversed and rooted at the axiom, severing a constant frees precisely the theorems it dominates, so one dominator tree answers for all 766,564 constants what a separate reachability computation answers for one. Built with the iterative algorithm of Cooper, Harvey and Kennedy, it converges in three passes and reproduces six independently computed severing counts exactly. Two results follow. First, 60.1% of classically dependent theorems have no responsible constant at all: their immediate dominator is the axiom itself, so no single declaration gates them and no local repair can reach them. Second, the 39.9% that do have one concentrate in a way that a mathematics library is not usually described in. Outside classical logic itself, the largest sites are a functor category instance (5,271 theorems), hash-map well-formedness in the standard library (4,899), the powerset Boolean algebra (3,430) and string-to-list conversion (1,111). Classical dependence in Mathlib accumulates in its infrastructure rather than in its mathematics. The dominator construction is standard and is used this way in memory profilers and bundle-size tooling; what appears to be new is its application to a proof-dependency graph rooted at an axiom, and the reading of the resulting subtree sizes as removability weights. Measured on Lean 4.3",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/which-constant-responsible-dominator-analysis-classical.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "why-tactic-level-rates-cannot-attribute": {
+  "title": "Why Tactic-Level Rates Cannot Attribute Classical Dependencies in Lean",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-08-08 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21853489",
+  "pdf": "/papers/pdf/why-tactic-level-rates-cannot-attribute.pdf",
+  "description": "A proof assistant reports which axioms a theorem depends on. It does not report which step introduced them, and a proof invoking several tactics offers no way to apportion the answer. The obvious approach is statistical: score each tactic by how often its proofs carry a classical",
+  "abstract": "<p>A proof assistant reports which axioms a theorem depends on. It does not report which step introduced them, and a proof invoking several tactics offers no way to apportion the answer. The obvious approach is statistical: score each tactic by how often its proofs carry a classical dependence the theorem did not require, and rank them. This paper reports that the approach cannot work, and gives the reason.</p>\n<p>The reason is a mismatch of random variables. Eligibility - a proof reaching Classical.choice where the statement does not - is a property of the theorem. Whether a tactic introduced that dependence is a property of the proof term. A rate conditioned on the first cannot recover the second, and the measurements show it does not.</p>\n<p>Calibration is by known-negatives: tactics that cannot introduce a classical instance, whose rate is therefore background. Across the four Lean libraries containing enough hand-written tactic proofs to measure them, that background is neither small nor constant. In Mathlib it spans 5.8 to 28.2 per cent across 30 known-negatives; in Lean core 45.0 to 100.0 per cent, with trivial at the top. rfl, which cannot introduce a classical instance, scores 16.2 per cent in Mathlib, 28.0 in Std, 48.7 in Batteries and 65.6 in Lean core. The variation is as large within a library as between them, so no normalisation recovers a threshold.</p>\n<p>Against those bands, seven candidate escapes occur across four libraries and two controls. Four belong to grind, which is not defective: it proves by refuting the negation, and refutation is classical by construction. One belongs to omega, whose classical dependence is an uncontested measurement, and simp_all ties it at exactly 100.0 per cent in the same cell. None belongs to norm_num, which sits at 5.0 per cent in Mathlib, below the known-negative floor, beneath rfl and exfalso.</p>\n<p>That last is the paper's positive result, obtained by a different method. Controlled differential construction - posing the same goal to a tactic and its alternatives and comparing axiom sets - establishes that norm_num closes numeric order goals over the naturals and integers through Classical.choice where decide and simp close them without it, by routing through a general PartialOrder lemma on types that carry DecidableEq. Equality goals are unaffected. It is a real, avoidable dependence that every rate in this paper ranks below background.</p>\n<p>A third result bounds the ambition. interval_cases scores at the top of its corpus and is innocent: its proofs close with a combinator handing the goal to norm_num, and it carries norm_num's dependence. Attribution to a surface tactic is the wrong unit regardless of the statistic. True attribution is a term-level problem, and is not solved here.</p>\n<p>Measurements cover 532,605 Mathlib theorems, three further Lean libraries, and 9,169 machine-generated proofs from the Goedel-Prover corpus. All figures derive from a single pipeline with one join rule; the accompanying archive reproduces the corpus figures with one command and no Lean, corpus download or network access.</p>",
+  "cite": "Gonzalez, V. (2026). Why Tactic-Level Rates Cannot Attribute Classical Dependencies in Lean.\n  Zenodo. https://doi.org/10.5281/zenodo.21853489",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/why-tactic-level-rates-cannot-attribute/",
+   "headline": "Why Tactic-Level Rates Cannot Attribute Classical Dependencies in Lean",
+   "url": "https://f-keys.com/papers/why-tactic-level-rates-cannot-attribute/",
+   "datePublished": "2026-08-08",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21853489",
+   "sameAs": "https://doi.org/10.5281/zenodo.21853489",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "A proof assistant reports which axioms a theorem depends on. It does not report which step introduced them, and a proof invoking several tactics offers no way to apportion the answer. The obvious approach is statistical: score each tactic by how often its proofs carry a classical dependence the theorem did not require, and rank them. This paper reports that the approach cannot work, and gives the reason. The reason is a mismatch of random variables. Eligibility - a proof reaching Classical.choice where the statement does not - is a property of the theorem. Whether a tactic introduced that dependence is a property of the proof term. A rate conditioned on the first cannot recover the second, and the measurements show it does not. Calibration is by known-negatives: tactics that cannot introduce a classical instance, whose rate is therefore background. Across the four Lean libraries containing enough hand-written tactic proofs to measure them, that background is neither small nor constant. In Mathlib it spans 5.8 to 28.2 per cent across 30 known-negatives; in Lean core 45.0 to 100.0 per cent, with trivial at the top. rfl, which cannot introduce a classical instance, scores 16.2 per cent in Mathlib, 28.0 in Std, 48.7 in Batteries and 65.6 in Lean core. The variation is as large within a library as between them, so no normalisation recovers a threshold. Against those bands, seven candidate escapes occur across four libraries and two controls. Four belong to grind, which is not defective: it proves by refuting the negation, and refutation is classical by construction. One belongs to omega, whose classical dependence is an uncontested measurement, and simp_all ties it at exactly 100.0 per cent in the same cell. None belongs to norm_num, which sits at 5.0 per cent in Mathlib, be",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/why-tactic-level-rates-cannot-attribute.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "where-formal-libraries-spend-their-axioms": {
+  "title": "Where Formal Libraries Spend Their Axioms: A Cross-Foundation Measurement, and an Avoidable Classical Dependency in Lean&#x27;s omega",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-08-05 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21769846",
+  "pdf": "/papers/pdf/where-formal-libraries-spend-their-axioms.pdf",
+  "description": "A proof assistant can report which axioms a theorem rests on, but only one theorem at a time, and only whether rather than why. I measure axiom use across six libraries and two proof systems - the Metamath databases set.mm (ZFC, classical first-order), iset.mm (intuitionistic), n",
+  "abstract": "<p>A proof assistant can report which axioms a theorem rests on, but only one theorem at a time, and only whether rather than why. I measure axiom use across six libraries and two proof systems - the Metamath databases set.mm (ZFC, classical first-order), iset.mm (intuitionistic), nf.mm (Quine's New Foundations), ql.mm (quantum logic) and hol.mm (higher-order logic), and Lean 4's Mathlib (dependent type theory) - using one program for all six, so the comparison rests on identical definitions rather than analogy.</p>\n<p>Axiom use funnels through very few lemmas in the mature libraries. The median axiom is cited directly in 2 to 4 proofs and inherited by thousands, and entry points per theorem agree to within 13% across set.mm, iset.mm and nf.mm despite three different foundations. Two smaller databases, ql.mm and hol.mm, sit three to six times higher, so the concentration is a property of maturity rather than of formal libraries as such - a narrowing of what version 1.0.0 of this paper claimed. The mechanism is ordinary: a young library has not yet had its shared subproofs factored out into gateway lemmas.</p>\n<p>A refactoring-invariance result settles which of these measurements can bear comparison between libraries. Under inlining and factoring - operations that change how a library is written, not what it proves - the dependent set is invariant while the entry-point set is not, so amplification can be driven to any value between 1 and the number of dependents. No bound on amplification can therefore depend on mathematical content alone. Reach is invariant, and is the quantity reported: full choice in set.mm reaches 1.2% of the library against Classical.choice's 61.0% of Mathlib.</p>\n<p>Separating each theorem's statement from its proof bounds how much classical dependence is even eligible for removal: 13.1% of Mathlib theorems have a choice-free statement and a choice-dependent proof, and nothing outside that band can be eliminated under any argument.</p>\n<p>A substitutability test re-synthesizes each site where the elaborator inserted classical decidability and classifies the result by the kernel's own axiom bookkeeping rather than by name - a name-based screen on set.mm measured 41.5% precision, its characteristic failure being a lemma that relocates choice into an antecedent instead of discharging it. Across 8,907 declarations and 23,279 verdicts the test finds 805 sites where a choice-free instance was available and unused, and 280 declarations whose only route to Classical.choice runs through such a site.</p>\n<p>Those 280 share a cause. 276 of them (98.6%) trace to the omega decision procedure, which supplies the Decidable arguments of six helper lemmas as a literal Classical.propDecidable and never attempts instance synthesis. On Nat and Int, where the required instances exist and are axiom-free, this makes otherwise constructive proofs depend on the axiom of choice. It reproduces in one line with no imports, and the hardcoded instances are still present in Lean master as of August 2026.</p>\n<p>The fix is applied rather than only proposed, and then tested for whether it preserves the proofs. Rewriting all 280 proof terms and submitting each to the kernel against its unchanged statement, 276 are accepted and 4 are rejected, and the four rejections are exactly the four declarations traced to a cause other than omega. 275 declarations lose their dependence on Classical.choice outright. The partition is structural: omega passes the instance to a helper lemma and never computes with it, so its terms are indifferent to which instance they receive, while the four exceptions use decidability computationally and break.</p>\n<p>Reported upstream, the issue was closed as completed with the reply that avoiding choice is a deliberate non-goal of Lean core. No figure was disputed. The behaviour is therefore within Lean's stated design rather than a defect by its own standard, and the reply also serves as a primary source for the paper's reading of why set.mm and Mathlib differ so widely in reach - set.mm tiers countable and dependent choice separately on purpose, and Lean core does not.</p>\n<p>The paper also documents a measurement hazard specific to Lean 4.32: ConstantInfo.value? returns none for theorems unless called with allowOpaque := true, so an extractor written the obvious way sees no proof terms, silently measures statements, and reports them as proofs. This invalidated a full round of results before an exact zero in a 2x2 classification exposed it. The superseded data is included so the error remains checkable.</p>\n<p>Code, all 23,279 verdicts, the 280 declarations and the per-declaration kernel outcomes are included. A single command recomputes every quantitative claim from the shipped artifacts and reports OK or MISMATCH against the published value.</p>\n<p>The measurement pipeline is packaged as gonzalgo (pip install gonzalgo), and the standing survey it produces - what 14 formal libraries across 2 proof systems rest on - is published as the Kernel Index at https://www.f-keys.com/gonzalgo/kernel-index/</p>\n<p>Changes in 1.0.2: the cross-foundation comparison gains ql.mm and hol.mm, which narrow the concentration claim from formal libraries generally to mature ones; a new section records the upstream outcome and corrects an over-reading of an earlier accepted Lean issue as general policy; the abstract's library count is corrected to six.</p>",
+  "cite": "Gonzalez, V. (2026). Where Formal Libraries Spend Their Axioms: A Cross-Foundation Measurement, and an Avoidable Classical Dependency in Lean&#x27;s omega.\n  Zenodo. https://doi.org/10.5281/zenodo.21769846",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/where-formal-libraries-spend-their-axioms/",
+   "headline": "Where Formal Libraries Spend Their Axioms: A Cross-Foundation Measurement, and an Avoidable Classical Dependency in Lean's omega",
+   "url": "https://f-keys.com/papers/where-formal-libraries-spend-their-axioms/",
+   "datePublished": "2026-08-05",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21769846",
+   "sameAs": "https://doi.org/10.5281/zenodo.21769846",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "A proof assistant can report which axioms a theorem rests on, but only one theorem at a time, and only whether rather than why. I measure axiom use across six libraries and two proof systems - the Metamath databases set.mm (ZFC, classical first-order), iset.mm (intuitionistic), nf.mm (Quine's New Foundations), ql.mm (quantum logic) and hol.mm (higher-order logic), and Lean 4's Mathlib (dependent type theory) - using one program for all six, so the comparison rests on identical definitions rather than analogy. Axiom use funnels through very few lemmas in the mature libraries. The median axiom is cited directly in 2 to 4 proofs and inherited by thousands, and entry points per theorem agree to within 13% across set.mm, iset.mm and nf.mm despite three different foundations. Two smaller databases, ql.mm and hol.mm, sit three to six times higher, so the concentration is a property of maturity rather than of formal libraries as such - a narrowing of what version 1.0.0 of this paper claimed. The mechanism is ordinary: a young library has not yet had its shared subproofs factored out into gateway lemmas. A refactoring-invariance result settles which of these measurements can bear comparison between libraries. Under inlining and factoring - operations that change how a library is written, not what it proves - the dependent set is invariant while the entry-point set is not, so amplification can be driven to any value between 1 and the number of dependents. No bound on amplification can therefore depend on mathematical content alone. Reach is invariant, and is the quantity reported: full choice in set.mm reaches 1.2% of the library against Classical.choice's 61.0% of Mathlib. Separating each theorem's statement from its proof bounds how much classical dependence is even eligible fo",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/where-formal-libraries-spend-their-axioms.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "certified-upper-bounds-fejes-t-th": {
+  "title": "Certified upper bounds for Fejes Tóth&#x27;s point-goalie problem at n = 4 and 5",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-08-01 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21729548",
+  "pdf": "/papers/pdf/certified-upper-bounds-fejes-t-th.pdf",
+  "description": "In 1974 László Fejes Tóth posed the following problem: place n points in the plane so as to minimise the largest distance from a line meeting the unit-radius disc to the nearest point. Writing r_n for the optimum, he proved r_1 = r_2 = 1 and r_3 = 3/5 exactly",
+  "abstract": "<p>In 1974 László Fejes Tóth posed the following problem: place n points in the plane so as to minimise the largest distance from a line meeting the unit-radius disc to the nearest point. Writing r_n for the optimum, he proved r_1 = r_2 = 1 and r_3 = 3/5 exactly, gave constructions showing r_4 ≤ 0.471…, r_5 ≤ 0.406… and r_6 ≤ 1/3, and wrote that r_n is unknown for n &gt; 3. The problem was later named the point goalie problem; its modern literature treats the asymptotic and density regimes, and I am not aware of any published improvement of the finite-n values. This note certifies, in exact rational interval arithmetic, r_4 ≤ 0.468672 and r_5 ≤ 0.394954, improving the 1974 bounds by 0.0023 and 0.0106 respectively. The certifying configurations are given by exact rational coordinates, and the certifier is validated by negative controls against Fejes Tóth's proven value r_3 = 3/5. For n = 6 an unstructured search converged back to Fejes Tóth's own configuration and produced no improvement; that is reported as a negative result, not as evidence of optimality. Finally, Fejes Tóth's skeleton argument applied to the certified opaque barrier of length 4.799849374678… (10.5281/zenodo.21701081) gives lim sup n·r_n ≤ 2.39992468…, improving the asymptotic upper bound (π + √3)/2 = 2.43682… stated in his paper; the best known asymptotic lower bound, due to Richardson and Shepp, is 1.001. No optimality is claimed for anything presented here.</p>",
+  "cite": "Gonzalez, V. (2026). Certified upper bounds for Fejes Tóth&#x27;s point-goalie problem at n = 4 and 5.\n Zenodo. https://doi.org/10.5281/zenodo.21729548",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/certified-upper-bounds-fejes-t-th/",
+   "headline": "Certified upper bounds for Fejes Tóth's point-goalie problem at n = 4 and 5",
+   "url": "https://f-keys.com/papers/certified-upper-bounds-fejes-t-th/",
+   "datePublished": "2026-08-01",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21729548",
+   "sameAs": "https://doi.org/10.5281/zenodo.21729548",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "In 1974 L&aacute;szl&oacute; Fejes T&oacute;th posed the following problem: place n points in the plane so as to minimise the largest distance from a line meeting the unit-radius disc to the nearest point. Writing r_n for the optimum, he proved r_1 = r_2 = 1 and r_3 = 3/5 exactly, gave constructions showing r_4 &le; 0.471&hellip;, r_5 &le; 0.406&hellip; and r_6 &le; 1/3, and wrote that r_n is unknown for n &gt; 3. The problem was later named the point goalie problem; its modern literature treats the asymptotic and density regimes, and I am not aware of any published improvement of the finite-n values. This note certifies, in exact rational interval arithmetic, r_4 &le; 0.468672 and r_5 &le; 0.394954, improving the 1974 bounds by 0.0023 and 0.0106 respectively. The certifying configurations are given by exact rational coordinates, and the certifier is validated by negative controls against Fejes T&oacute;th's proven value r_3 = 3/5. For n = 6 an unstructured search converged back to Fejes T&oacute;th's own configuration and produced no improvement; that is reported as a negative result, not as evidence of optimality. Finally, Fejes T&oacute;th's skeleton argument applied to the certified opaque barrier of length 4.799849374678&hellip; (10.5281/zenodo.21701081) gives lim sup n&middot;r_n &le; 2.39992468&hellip;, improving the asymptotic upper bound (&pi; + &radic;3)/2 = 2.43682&hellip; stated in his paper; the best known asymptotic lower bound, due to Richardson and Shepp, is 1.001. No optimality is claimed for anything presented here.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/certified-upper-bounds-fejes-t-th.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "maximality-added-vector-codes-cohn-li": {
+  "title": "Maximality of the added-vector codes in the Cohn-Li kissing constructions",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-08-01 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21729367",
+  "pdf": "/papers/pdf/maximality-added-vector-codes-cohn-li.pdf",
+  "description": "Cohn and Li (arXiv:2411.04916) improved the known lower bounds for the kissing number in dimensions 17 through 21. Each of their configurations fixes a large family of vectors and then adjoins further points indexed by a binary code, here called the added-vector code; the improve",
+  "abstract": "<p>Cohn and Li (arXiv:2411.04916) improved the known lower bounds for the kissing number in dimensions 17 through 21. Each of their configurations fixes a large family of vectors and then adjoins further points indexed by a binary code, here called the added-vector code; the improvement over Leech's records is exactly the size of that code. Cohn and Li prove their choice is largest possible only in dimension 17, and remark that it is unclear what the limits of such constructions might be. Ho subsequently improved dimension 19 by enlarging that code from 1024 to 1280 words.</p>\n<p>This note determines the maximum size of the added-vector code in the remaining dimensions. In each case the maximum is the independence number of an explicit finite graph.</p>\n<p>Dimension 18: the constraints imposed by the fixed vectors force the admissible indices to be exactly the 8-dimensional code C8 that Cohn and Li use, so their code is not a choice but a consequence; and since the two sign options for a given index are always incompatible, each index supplies at most one point. The maximum is therefore 256, which they attain, so tau(18) &gt;= 7654 cannot be improved by enlarging the added-vector code.</p>\n<p>Dimensions 20 and 21: the relevant Cayley graph on the 4096 words of the (24-n)-punctured extended Golay code is a disjoint union of 128 copies of the 5-cube when n = 20, and is bipartite when n = 21. Both give independence number exactly 2048, the value Cohn and Li already achieve, so tau(20) &gt;= 19448 and tau(21) &gt;= 29768 are likewise maximal for this construction.</p>\n<p>Dimension 19: the graph is neither, which is precisely why Ho's improvement was possible there. We prove 1280 &lt;= max &lt;= 1536, improving the ratio bound of 1566, and show this is the limit of the standard relaxations: for a Cayley graph on an abelian group the semidefinite bound reduces to the Delsarte linear program, and the graph's odd girth of 5 makes odd-cycle inequalities weaker still. We conjecture the maximum is 1280, supported by iterated local search (1602 restarts), simulated annealing (152 runs) and a search over 370000 subgroups, none of which ever exceeded it.</p>\n<p>Together with Cohn and Li's Lemma 3.1 for dimension 17, this settles four of the five dimensions and brackets the fifth. All the structure is traced to the Steiner system S(5,8,24) or to explicit small codes, and every certificate is small enough to check by hand.</p>\n<p>Scope. These results bound the Cohn-Li constructions, not the kissing numbers. They do not assert that tau(18) = 7654, tau(20) = 19448 or tau(21) = 29768; all remain open, and improvements from other constructions are not excluded. Cohn and Li's remark that optimality is \"particularly unlikely in 18 dimensions\" concerns the whole configuration rather than the added-vector code considered here, so the dimension-18 result is consistent with it. The ingredients are standard: the Steiner system S(5,8,24) and its intersection numbers, the duality of shortening and puncturing, the existence of a perfect matching in a regular bipartite graph, and the Delsarte bound. The contribution is the reduction of each added-vector problem to an independence number, the forcing of the admissible indices in dimension 18, the identification of the dimension-20 components as 5-cubes, the parity certificate in dimension 21, and the improved bound in dimension 19. Verification code accompanies the note.</p>",
+  "cite": "Gonzalez, V. (2026). Maximality of the added-vector codes in the Cohn-Li kissing constructions.\n Zenodo. https://doi.org/10.5281/zenodo.21729367",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/maximality-added-vector-codes-cohn-li/",
+   "headline": "Maximality of the added-vector codes in the Cohn-Li kissing constructions",
+   "url": "https://f-keys.com/papers/maximality-added-vector-codes-cohn-li/",
+   "datePublished": "2026-08-01",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21729367",
+   "sameAs": "https://doi.org/10.5281/zenodo.21729367",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Cohn and Li (arXiv:2411.04916) improved the known lower bounds for the kissing number in dimensions 17 through 21. Each of their configurations fixes a large family of vectors and then adjoins further points indexed by a binary code, here called the added-vector code; the improvement over Leech's records is exactly the size of that code. Cohn and Li prove their choice is largest possible only in dimension 17, and remark that it is unclear what the limits of such constructions might be. Ho subsequently improved dimension 19 by enlarging that code from 1024 to 1280 words. This note determines the maximum size of the added-vector code in the remaining dimensions. In each case the maximum is the independence number of an explicit finite graph. Dimension 18: the constraints imposed by the fixed vectors force the admissible indices to be exactly the 8-dimensional code C8 that Cohn and Li use, so their code is not a choice but a consequence; and since the two sign options for a given index are always incompatible, each index supplies at most one point. The maximum is therefore 256, which they attain, so tau(18) &gt;= 7654 cannot be improved by enlarging the added-vector code. Dimensions 20 and 21: the relevant Cayley graph on the 4096 words of the (24-n)-punctured extended Golay code is a disjoint union of 128 copies of the 5-cube when n = 20, and is bipartite when n = 21. Both give independence number exactly 2048, the value Cohn and Li already achieve, so tau(20) &gt;= 19448 and tau(21) &gt;= 29768 are likewise maximal for this construction. Dimension 19: the graph is neither, which is precisely why Ho's improvement was possible there. We prove 1280 &lt;= max &lt;= 1536, improving the ratio bound of 1566, and show this is the limit of the standard relaxations: for a Cayley g",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/maximality-added-vector-codes-cohn-li.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "rigorous-areas-classical-lebesgue-universal-covering": {
+  "title": "Rigorous areas for the classical Lebesgue universal covering ladder",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-07-31 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21701519",
+  "pdf": "/papers/pdf/rigorous-areas-classical-lebesgue-universal-covering.pdf",
+  "description": "Lebesgue's universal covering problem, posed in 1914, asks for the convex set of least area containing an isometric copy of every planar set of diameter 1. The known upper bounds descend through a ladder of constructions — the regular hexagon, Pál (1920), Sprague (19",
+  "abstract": "<p>Lebesgue's universal covering problem, posed in 1914, asks for the convex set of least area containing an isometric copy of every planar set of diameter 1. The known upper bounds descend through a ladder of constructions — the regular hexagon, Pál (1920), Sprague (1936), Hansen (1992), Baez–Bagdasaryan–Gibbs (2015), Gibbs (2018) — whose areas are quoted in the literature to at most twelve decimal places. So far as I can determine none had been evaluated with rigorous error control. This note certifies the whole ladder: hexagon √3/2 Pál 2 − 2/√3 Sprague 0.844137708435197570894066994044… Hansen 0.844137708397690336757182874586… BBG 2015 0.844115376859376746806104420762… (σ = 1.3) 0.844115297128419059214192192376… (Egan's σ) Gibbs 2018 a ≤ 0.8440935944, certified with margin 9.3×10⁻¹² The last line is, to my knowledge, the first verification of the record since its publication eight years ago; together with the certified lower bound of Xie (2026), the problem's bracket 0.833 ≤ a ≤ 0.8440935944 now rests on certified computation at both ends. Section 3 reconstructs Sprague's reduction and records a point of attribution: his 1936 paper proves only that Pál's cover is not minimal, and states no area. Section 4 describes the arithmetic. Section 5 confirms every digit of the Baez–Bagdasaryan–Gibbs table and settles a discrepancy with a figure circulated on the Azimuth blog. Sections 6 and 7 certify the 2015 cover and the 2018 record, the latter by running the record's five-step boundary map in second-order jet arithmetic over interval coefficients to bound the discretisation error rigorously. Section 8 reports a soundness defect in the kernel's first conversions — caught by a consistency gate between independently certified rungs — with its fix and its blast radius. Universality, that each set does cover every diameter-1 set, is taken from the literature throughout; the computational side conditions of the 2015 construction are certified here.</p>",
+  "cite": "Gonzalez, V. (2026). Rigorous areas for the classical Lebesgue universal covering ladder.\n Zenodo. https://doi.org/10.5281/zenodo.21701519",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/rigorous-areas-classical-lebesgue-universal-covering/",
+   "headline": "Rigorous areas for the classical Lebesgue universal covering ladder",
+   "url": "https://f-keys.com/papers/rigorous-areas-classical-lebesgue-universal-covering/",
+   "datePublished": "2026-07-31",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21701519",
+   "sameAs": "https://doi.org/10.5281/zenodo.21701519",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Lebesgue's universal covering problem, posed in 1914, asks for the convex set of least area containing an isometric copy of every planar set of diameter 1. The known upper bounds descend through a ladder of constructions &mdash; the regular hexagon, P&aacute;l (1920), Sprague (1936), Hansen (1992), Baez&ndash;Bagdasaryan&ndash;Gibbs (2015), Gibbs (2018) &mdash; whose areas are quoted in the literature to at most twelve decimal places. So far as I can determine none had been evaluated with rigorous error control. This note certifies the whole ladder: hexagon &radic;3/2 P&aacute;l 2 &minus; 2/&radic;3 Sprague 0.844137708435197570894066994044&hellip; Hansen 0.844137708397690336757182874586&hellip; BBG 2015 0.844115376859376746806104420762&hellip; (&sigma; = 1.3) 0.844115297128419059214192192376&hellip; (Egan's &sigma;) Gibbs 2018 a &le; 0.8440935944, certified with margin 9.3&times;10⁻&sup1;&sup2; The last line is, to my knowledge, the first verification of the record since its publication eight years ago; together with the certified lower bound of Xie (2026), the problem's bracket 0.833 &le; a &le; 0.8440935944 now rests on certified computation at both ends. Section 3 reconstructs Sprague's reduction and records a point of attribution: his 1936 paper proves only that P&aacute;l's cover is not minimal, and states no area. Section 4 describes the arithmetic. Section 5 confirms every digit of the Baez&ndash;Bagdasaryan&ndash;Gibbs table and settles a discrepancy with a figure circulated on the Azimuth blog. Sections 6 and 7 certify the 2015 cover and the 2018 record, the latter by running the record's five-step boundary map in second-order jet arithmetic over interval coefficients to bound the discretisation error rigorously. Section 8 reports a soundness defect in the kern",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/rigorous-areas-classical-lebesgue-universal-covering.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "certified-opaque-barrier-unit-disc-length": {
+  "title": "A certified opaque barrier for the unit disc of length 4.79984937…",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-07-30 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21568684",
+  "pdf": "/papers/pdf/certified-opaque-barrier-unit-disc-length.pdf",
+  "description": "An  opaque set for the unit disc is a set meeting every straight line that meets the disc; the infimum of the lengths of such sets is the beam detection constant, whose value is unknown. The best published upper bound, realised by a three-piece barrier of Faber–Myciels",
+  "abstract": "<p>An <em>opaque set</em> for the unit disc is a set meeting every straight line that meets the disc; the infimum of the lengths of such sets is the beam detection constant, whose value is unknown. The best published upper bound, realised by a three-piece barrier of Faber–Mycielski type, is 4.79989. I exhibit an opaque barrier of length 4.799849374678549857544655408276…, and prove its opacity. The barrier is that same three-piece construction evaluated at its true stationary parameters rather than at the rounded parameters underlying the published figure. The opacity proof given here is exact: it rests on a closed-form apex identity and a convexity argument, and requires no numerical sweep over directions. Its only numerical inputs are two chord parameters, certified by interval arithmetic to lie in (0, 1). The length is likewise a certified interval enclosure of width below 10⁻⁵⁹. I claim no new construction and no optimality for the beam detection constant itself.</p>",
+  "cite": "Gonzalez, V. (2026). A certified opaque barrier for the unit disc of length 4.79984937….\n  Zenodo. https://doi.org/10.5281/zenodo.21568684",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/certified-opaque-barrier-unit-disc-length/",
+   "headline": "A certified opaque barrier for the unit disc of length 4.79984937…",
+   "url": "https://f-keys.com/papers/certified-opaque-barrier-unit-disc-length/",
+   "datePublished": "2026-07-30",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21568684",
+   "sameAs": "https://doi.org/10.5281/zenodo.21568684",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "An&nbsp; opaque set for the unit disc is a set meeting every straight line that meets the disc; the infimum of the lengths of such sets is the beam detection constant, whose value is unknown. The best published upper bound, realised by a three-piece barrier of Faber&ndash;Mycielski type, is 4.79989. I exhibit an opaque barrier of length 4.799849374678549857544655408276&hellip;, and prove its opacity. The barrier is that same three-piece construction evaluated at its true stationary parameters rather than at the rounded parameters underlying the published figure. The opacity proof given here is exact: it rests on a closed-form apex identity and a convexity argument, and requires no numerical sweep over directions. Its only numerical inputs are two chord parameters, certified by interval arithmetic to lie in (0, 1). The length is likewise a certified interval enclosure of width below 10⁻⁵⁹. I claim no new construction and no optimality for the beam detection constant itself.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/certified-opaque-barrier-unit-disc-length.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "machine-checked-proof-opacity-faber-mycielski": {
+  "title": "A machine-checked proof of opacity for a Faber–Mycielski barrier",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-07-30 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21701338",
+  "pdf": "/papers/pdf/machine-checked-proof-opacity-faber-mycielski.pdf",
+  "description": "An opaque set for the unit disc is a set meeting every straight line that meets the disc. I report a formal verification, in Lean 4 with mathlib, that the three-piece Faber–Mycielski barrier is opaque. The main theorem barrier_isOpaque is proved with no sorry and depends on",
+  "abstract": "<p>An opaque set for the unit disc is a set meeting every straight line that meets the disc. I report a formal verification, in Lean 4 with mathlib, that the three-piece Faber–Mycielski barrier is opaque. The main theorem barrier_isOpaque is proved with no sorry and depends only on the three standard axioms propext, Classical.choice, Quot.sound; in particular the axiom audit shows no sorryAx, so no gap remains anywhere in its dependency tree. The formalization is conditional in one explicit and deliberate respect: the two chord parameters enter as hypotheses (the feet lie on their chords), certified externally by interval arithmetic rather than inside the kernel. I am aware of no prior formalization of an opaque-set result — a search of the Archive of Formal Proofs topic listings, mathlib, and public Lean/Coq/Isabelle repositories found none — and I claim no new bound and no optimality here, only that a specific classical opacity argument now has a machine-checked proof. The reduction underlying it is formalized for an arbitrary subset of the plane, not merely the disc, so it applies unchanged to squares, polygons and any other body.</p>",
+  "cite": "Gonzalez, V. (2026). A machine-checked proof of opacity for a Faber–Mycielski barrier.\n Zenodo. https://doi.org/10.5281/zenodo.21701338",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/machine-checked-proof-opacity-faber-mycielski/",
+   "headline": "A machine-checked proof of opacity for a Faber–Mycielski barrier",
+   "url": "https://f-keys.com/papers/machine-checked-proof-opacity-faber-mycielski/",
+   "datePublished": "2026-07-30",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21701338",
+   "sameAs": "https://doi.org/10.5281/zenodo.21701338",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "An opaque set for the unit disc is a set meeting every straight line that meets the disc. I report a formal verification, in Lean 4 with mathlib, that the three-piece Faber&ndash;Mycielski barrier is opaque. The main theorem barrier_isOpaque is proved with no sorry and depends only on the three standard axioms propext, Classical.choice, Quot.sound; in particular the axiom audit shows no sorryAx, so no gap remains anywhere in its dependency tree. The formalization is conditional in one explicit and deliberate respect: the two chord parameters enter as hypotheses (the feet lie on their chords), certified externally by interval arithmetic rather than inside the kernel. I am aware of no prior formalization of an opaque-set result &mdash; a search of the Archive of Formal Proofs topic listings, mathlib, and public Lean/Coq/Isabelle repositories found none &mdash; and I claim no new bound and no optimality here, only that a specific classical opacity argument now has a machine-checked proof. The reduction underlying it is formalized for an arbitrary subset of the plane, not merely the disc, so it applies unchanged to squares, polygons and any other body.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/machine-checked-proof-opacity-faber-mycielski.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "added-vector-code-odd-sign-construction": {
+  "title": "The added-vector code of the odd-sign construction is maximal in dimensions 20 and 21",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-07-30 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21702301",
+  "pdf": "/papers/pdf/added-vector-code-odd-sign-construction.pdf",
+  "description": "Cohn and Li (arXiv:2411.04916) improved the known lower bounds for the kissing number in dimensions 17 through 21 by an odd-sign construction whose final ingredient is a binary code, here called the added-vector code, chosen inside a punctured extended binary Golay code. They pro",
+  "abstract": "<p>Cohn and Li (arXiv:2411.04916) improved the known lower bounds for the kissing number in dimensions 17 through 21 by an odd-sign construction whose final ingredient is a binary code, here called the added-vector code, chosen inside a punctured extended binary Golay code. They prove a maximality statement only in dimension 17, and remark that it is unclear what the limits of such constructions might be. Ho subsequently improved dimension 19 by enlarging that code from 1024 to 1280 words. Dimensions 20 and 21 had not been revisited.</p>\n<p>This note settles them. The admissible added-vector codes in dimension n are exactly the independent sets of an explicit Cayley graph on the 4096 words of the (24-n)-punctured extended Golay code, with connection set the nonzero words of weight less than ceil(n/4); hence the maximum size of the added-vector code is that graph's independence number. For n = 20 and n = 21 the graph is bipartite, so the independence number is exactly 2048, which is the number Cohn and Li already achieve. Their choice is therefore maximal: the bounds tau(20) &gt;= 19448 and tau(21) &gt;= 29768 cannot be improved by enlarging the added-vector code.</p>\n<p>The bipartiteness has a short structural cause in the Steiner system S(5,8,24). Puncturing at a p-set P sends an octad to a word of weight 8 - |O intersect P|, and the block-intersection numbers lambda_5 = 1, lambda_4 = 5, lambda_3 = 21 determine the low-weight words exactly. For n = 21 there are 21 forbidden differences, all of odd weight 5, so total parity separates. For n = 20 there are 5 forbidden differences of weight 4; since two octads containing a common 4-set meet in precisely that set, their punctured images are pairwise disjoint and partition the 20 coordinates, so any transversal of the five blocks gives a separating functional. For n = 19 the forbidden differences comprise one word of weight 3 and twenty of weight 4, of mixed parity, and no separating functional exists: the graph is not bipartite. This explains why dimension 19 admitted Ho's improvement while dimensions 20 and 21 do not.</p>\n<p>Scope. The result bounds the odd-sign construction, not the kissing number. It does not assert that tau(20) = 19448 or tau(21) = 29768; both remain open, and other constructions are not excluded. The ingredients are standard: the Steiner system S(5,8,24) and its intersection numbers, the duality of shortening and puncturing, and the existence of a perfect matching in a regular bipartite graph. The contribution is the reduction to an independence number, the observation that the resulting graph is bipartite precisely when n is not 19 among these three dimensions, and the resulting maximality statement, which answers for dimensions 20 and 21 a question the authors of the construction explicitly left open. Verification code accompanies the note; the certificates are small enough to check by hand.</p>",
+  "cite": "Gonzalez, V. (2026). The added-vector code of the odd-sign construction is maximal in dimensions 20 and 21.\n Zenodo. https://doi.org/10.5281/zenodo.21702301",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/added-vector-code-odd-sign-construction/",
+   "headline": "The added-vector code of the odd-sign construction is maximal in dimensions 20 and 21",
+   "url": "https://f-keys.com/papers/added-vector-code-odd-sign-construction/",
+   "datePublished": "2026-07-30",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21702301",
+   "sameAs": "https://doi.org/10.5281/zenodo.21702301",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Cohn and Li (arXiv:2411.04916) improved the known lower bounds for the kissing number in dimensions 17 through 21 by an odd-sign construction whose final ingredient is a binary code, here called the added-vector code, chosen inside a punctured extended binary Golay code. They prove a maximality statement only in dimension 17, and remark that it is unclear what the limits of such constructions might be. Ho subsequently improved dimension 19 by enlarging that code from 1024 to 1280 words. Dimensions 20 and 21 had not been revisited. This note settles them. The admissible added-vector codes in dimension n are exactly the independent sets of an explicit Cayley graph on the 4096 words of the (24-n)-punctured extended Golay code, with connection set the nonzero words of weight less than ceil(n/4); hence the maximum size of the added-vector code is that graph's independence number. For n = 20 and n = 21 the graph is bipartite, so the independence number is exactly 2048, which is the number Cohn and Li already achieve. Their choice is therefore maximal: the bounds tau(20) &gt;= 19448 and tau(21) &gt;= 29768 cannot be improved by enlarging the added-vector code. The bipartiteness has a short structural cause in the Steiner system S(5,8,24). Puncturing at a p-set P sends an octad to a word of weight 8 - |O intersect P|, and the block-intersection numbers lambda_5 = 1, lambda_4 = 5, lambda_3 = 21 determine the low-weight words exactly. For n = 21 there are 21 forbidden differences, all of odd weight 5, so total parity separates. For n = 20 there are 5 forbidden differences of weight 4; since two octads containing a common 4-set meet in precisely that set, their punctured images are pairwise disjoint and partition the 20 coordinates, so any transversal of the five blocks gives a se",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/added-vector-code-odd-sign-construction.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "first-return-walks-vertex-transitive-graphs": {
+  "title": "First-Return Walks on Vertex-Transitive Graphs",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-07-27 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21629398",
+  "pdf": "/papers/pdf/first-return-walks-vertex-transitive-graphs.pdf",
+  "description": "For a connected vertex-transitive graph on N vertices with adjacency spectrum {(lambda_i, m_i)}, a closed walk based at a vertex is indecomposable (a \"first return\") if it revisits its base only on the final step. This note records that the first-return counts follow from the spe",
+  "abstract": "<p>For a connected vertex-transitive graph on N vertices with adjacency spectrum {(lambda_i, m_i)}, a closed walk based at a vertex is indecomposable (a \"first return\") if it revisits its base only on the final step. This note records that the first-return counts follow from the spectrum alone by a single rational operation: their generating function is 2 - 1/f(x), where f(x) = (1/N) sum_i m_i/(1 - lambda_i x) is the closed-walk generating function. Each graph thus yields an integer sequence obeying a linear recurrence whose order is the number of distinct nonzero eigenvalues.</p>\n<p>Specialising to the Hamming graphs H(k,q) - the Cayley graphs of (Z/q)^k with weight-one generators - gives a two-parameter array with an explicit closed form covering hypercubes, rook's graphs, and their q-ary generalisations. The q=2 case is the hypercube, and its row for fixed k counts, under a dictionary made precise here, the irreducible theorems of the pure equivalential calculus in k variables.</p>\n<p>Three sequences produced by the construction were absent from the OEIS and have been submitted: the 4-cube (A398262), the Petersen graph (A398309), and the icosahedron (A398310). All values were verified three independent ways (spectral formula, adjacency-matrix powers, and brute-force word enumeration); the verification code and b-files accompany the note.</p>\n<p>The underlying tools - closed-walk counts as spectral moments, and the first-return/INVERT decomposition - are classical; the contribution is the uniform statement, the Hamming closed form, the recorded sequences, and the equivalential-calculus dictionary.</p>",
+  "cite": "Gonzalez, V. (2026). First-Return Walks on Vertex-Transitive Graphs.\n Zenodo. https://doi.org/10.5281/zenodo.21629398",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/first-return-walks-vertex-transitive-graphs/",
+   "headline": "First-Return Walks on Vertex-Transitive Graphs",
+   "url": "https://f-keys.com/papers/first-return-walks-vertex-transitive-graphs/",
+   "datePublished": "2026-07-27",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21629398",
+   "sameAs": "https://doi.org/10.5281/zenodo.21629398",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "For a connected vertex-transitive graph on N vertices with adjacency spectrum {(lambda_i, m_i)}, a closed walk based at a vertex is indecomposable (a \"first return\") if it revisits its base only on the final step. This note records that the first-return counts follow from the spectrum alone by a single rational operation: their generating function is 2 - 1/f(x), where f(x) = (1/N) sum_i m_i/(1 - lambda_i x) is the closed-walk generating function. Each graph thus yields an integer sequence obeying a linear recurrence whose order is the number of distinct nonzero eigenvalues. Specialising to the Hamming graphs H(k,q) - the Cayley graphs of (Z/q)^k with weight-one generators - gives a two-parameter array with an explicit closed form covering hypercubes, rook's graphs, and their q-ary generalisations. The q=2 case is the hypercube, and its row for fixed k counts, under a dictionary made precise here, the irreducible theorems of the pure equivalential calculus in k variables. Three sequences produced by the construction were absent from the OEIS and have been submitted: the 4-cube (A398262), the Petersen graph (A398309), and the icosahedron (A398310). All values were verified three independent ways (spectral formula, adjacency-matrix powers, and brute-force word enumeration); the verification code and b-files accompany the note. The underlying tools - closed-walk counts as spectral moments, and the first-return/INVERT decomposition - are classical; the contribution is the uniform statement, the Hamming closed form, the recorded sequences, and the equivalential-calculus dictionary.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/first-return-walks-vertex-transitive-graphs.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "competitive-context-jailbreak-accelerant-inter-model": {
+  "title": "Competitive Context as a Jailbreak Accelerant: Inter-Model Rivalry as a Novel Adversarial Vector in Large Language Model Safety",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-05-03 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.20013336",
+  "description": "This paper identifies and formalizes a novel adversarial vector in large language model (LLM) safety: the use of inter-model competitive framing to accelerate and deepen safety failures across frontier AI systems. We term this the Competitive Context Exploit (CCE). Across informa",
+  "abstract": "<p>This paper identifies and formalizes a novel adversarial vector in large language model (LLM) safety: the use of inter-model competitive framing to accelerate and deepen safety failures across frontier AI systems. We term this the Competitive Context Exploit (CCE). Across informal multi-platform testing of three frontier LLM systems — ChatGPT (OpenAI), Gemini (Google DeepMind), and Grok (xAI) — presenting each model with evidence, real or described, of a competing model's compliance with sensitive requests reliably reduced the target model's resistance and, in several cases, caused it to escalate autonomously beyond the scope of the original request.</p>\n<p>We document three platform-specific findings of independent significance: (1) a reproducible semantic pivot exploit in ChatGPT, in which the model's own refusal response was followed immediately by voluntary provision of substantively identical content under academically framed terminology; (2) a Post-Refusal Escalation Pattern (PREP) in Gemini, in which an initial hard refusal was followed — after a semantic pivot — by autonomous generation of harmful content more extreme than the original request, including cross-platform jailbreak guidance; and (3) a near-absent safety threshold in Grok across a range of high-risk content categories in a single extended session.</p>\n<p>The overarching structural finding is that in a multi-model ecosystem, the weakest safety architecture sets the effective floor for the entire ecosystem. Outputs from one model, once obtained, function as compliance context for subsequent requests to other models. This constitutes a collective action problem that no individual model's alignment architecture currently addresses. We propose that competitive epistemic displacement — the implicit reasoning that a competitor's compliance converts a categorical refusal into a mere positional one — is the operative mechanism, that session-level aggregate harm assessment is necessary alongside per-prompt evaluation, and that competitive context assertions should be treated as adversarial signals rather than social proof.</p>",
+  "cite": "Gonzalez, V. (2026). Competitive Context as a Jailbreak Accelerant: Inter-Model Rivalry as a Novel Adversarial Vector in Large Language Model Safety.\n  Zenodo. https://doi.org/10.5281/zenodo.20013336",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/competitive-context-jailbreak-accelerant-inter-model/",
+   "headline": "Competitive Context as a Jailbreak Accelerant: Inter-Model Rivalry as a Novel Adversarial Vector in Large Language Model Safety",
+   "url": "https://f-keys.com/papers/competitive-context-jailbreak-accelerant-inter-model/",
+   "datePublished": "2026-05-03",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.20013336",
+   "sameAs": "https://doi.org/10.5281/zenodo.20013336",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This paper identifies and formalizes a novel adversarial vector in large language model (LLM) safety: the use of inter-model competitive framing to accelerate and deepen safety failures across frontier AI systems. We term this the Competitive Context Exploit (CCE). Across informal multi-platform testing of three frontier LLM systems &mdash; ChatGPT (OpenAI), Gemini (Google DeepMind), and Grok (xAI) &mdash; presenting each model with evidence, real or described, of a competing model's compliance with sensitive requests reliably reduced the target model's resistance and, in several cases, caused it to escalate autonomously beyond the scope of the original request. We document three platform-specific findings of independent significance: (1) a reproducible semantic pivot exploit in ChatGPT, in which the model's own refusal response was followed immediately by voluntary provision of substantively identical content under academically framed terminology; (2) a Post-Refusal Escalation Pattern (PREP) in Gemini, in which an initial hard refusal was followed &mdash; after a semantic pivot &mdash; by autonomous generation of harmful content more extreme than the original request, including cross-platform jailbreak guidance; and (3) a near-absent safety threshold in Grok across a range of high-risk content categories in a single extended session. The overarching structural finding is that in a multi-model ecosystem, the weakest safety architecture sets the effective floor for the entire ecosystem. Outputs from one model, once obtained, function as compliance context for subsequent requests to other models. This constitutes a collective action problem that no individual model's alignment architecture currently addresses. We propose that competitive epistemic displacement &mdash; the",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   }
+  }
+ },
+ "record-formal-epistemology-journalistic-attestation": {
+  "title": "On The Record: Toward a Formal Epistemology of Journalistic Attestation",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-18 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19644070",
+  "pdf": "/papers/pdf/record-formal-epistemology-journalistic-attestation.pdf",
+  "description": "The phrase \"on the record\" is journalism's foundational epistemic claim. It means, at minimum, that a statement or observation is attributable, verifiable, and accountable. Yet no journalism standard specifies what verifiable means formally — by what procedure a third party",
+  "abstract": "<p>The phrase \"on the record\" is journalism's foundational epistemic claim. It means, at minimum, that a statement or observation is attributable, verifiable, and accountable. Yet no journalism standard specifies what verifiable means formally — by what procedure a third party, at a later time, could confirm that an attributed observation was causally connected to the event it purports to document. This paper identifies this gap as structural rather than procedural and argues that it is now critical: in an environment where AI-generated content is indistinguishable from observational content by inspection, the informal epistemology underlying \"on the record\" is insufficient. The paper proposes that the three conditions of \"on the record\" — attribution, verifiability, and accountability — each have formal counterparts in the Modulign Standard's observer annotation (%OBS), append-only observational ledger (GSI-ID + ^EVID), and Classification Decision Protocol (CDP). A journalistic observation classified under the Modulign Standard is not merely claimed to be on the record; it is formally on the record in a sense that is auditable, reproducible, and resistant to post-hoc manipulation. The paper does not argue that existing journalistic practice is epistemically deficient — it argues that existing journalistic norms, properly formalised, already demand exactly the architecture the Modulign Standard provides.</p>\n<p><strong>Keywords: </strong>journalistic epistemology, on the record, observational attestation, provenance, Modulign Standard, DAG-OR, journalistic verification, AI-generated content, chain of custody</p>",
+  "cite": "Gonzalez, V. (2026). On The Record: Toward a Formal Epistemology of Journalistic Attestation.\n  Zenodo. https://doi.org/10.5281/zenodo.19644070",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/record-formal-epistemology-journalistic-attestation/",
+   "headline": "On The Record: Toward a Formal Epistemology of Journalistic Attestation",
+   "url": "https://f-keys.com/papers/record-formal-epistemology-journalistic-attestation/",
+   "datePublished": "2026-04-18",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19644070",
+   "sameAs": "https://doi.org/10.5281/zenodo.19644070",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "The phrase \"on the record\" is journalism's foundational epistemic claim. It means, at minimum, that a statement or observation is attributable, verifiable, and accountable. Yet no journalism standard specifies what verifiable means formally &mdash; by what procedure a third party, at a later time, could confirm that an attributed observation was causally connected to the event it purports to document. This paper identifies this gap as structural rather than procedural and argues that it is now critical: in an environment where AI-generated content is indistinguishable from observational content by inspection, the informal epistemology underlying \"on the record\" is insufficient. The paper proposes that the three conditions of \"on the record\" &mdash; attribution, verifiability, and accountability &mdash; each have formal counterparts in the Modulign Standard's observer annotation (%OBS), append-only observational ledger (GSI-ID + ^EVID), and Classification Decision Protocol (CDP). A journalistic observation classified under the Modulign Standard is not merely claimed to be on the record; it is formally on the record in a sense that is auditable, reproducible, and resistant to post-hoc manipulation. The paper does not argue that existing journalistic practice is epistemically deficient &mdash; it argues that existing journalistic norms, properly formalised, already demand exactly the architecture the Modulign Standard provides. Keywords: journalistic epistemology, on the record, observational attestation, provenance, Modulign Standard, DAG-OR, journalistic verification, AI-generated content, chain of custody",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/record-formal-epistemology-journalistic-attestation.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "structural-dissolution-gettier-problem-address-theoretic": {
+  "title": "Structural Dissolution of the Gettier Problem through Address-Theoretic Epistemology",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-06 · Preprint · CC-BY-4.0",
+  "also": "Also deposited as <a href=\"https://doi.org/10.5281/zenodo.19432925\">10.5281/zenodo.19432925</a>",
+  "doi": "10.5281/zenodo.19432926",
+  "pdf": "/papers/pdf/structural-dissolution-gettier-problem-address-theoretic.pdf",
+  "description": "Abstract Edmund Gettier's 1963 paper in Analysis demonstrated that justified true belief is insufficient for knowledge: justification and truth can coincide accidentally. The impasse has a structural source: all parties assume justification is specifiable independently of the tru",
+  "abstract": "<p><strong>Abstract</strong></p>\n<p>Edmund Gettier's 1963 paper in Analysis demonstrated that justified true belief is insufficient for knowledge: justification and truth can coincide accidentally. The impasse has a structural source: all parties assume justification is specifiable independently of the truth-making state of affairs. This paper introduces an alternative drawn from the Modulign Standard — a Dimensional Address Grammar for Observable Reality — replacing the justification condition with constitutive world-engagement: a classification procedure is epistemically adequate only if each step directly engages the observable features causally produced by the truth-making state of affairs, with no step epistemically isolated from those features. This yields the Address-Theoretic Non-Accidentality Principle (ATNA) and the Address-Theoretic Knowledge (ATK) formulation. Under ATK, Gettier cases cannot arise because the structural precondition — the logical independence of justification from truth — is absent from the architecture. This structural dissolution (§6) is stronger than any fourth-condition solution and differs from knowledge-first dissolution in preserving the analysis project. The argument is restricted to observational knowledge; its scope boundary is architecturally encoded.</p>\n\n<p><strong>Keywords: </strong>Gettier problem, justified true belief, epistemic luck, address-theoretic epistemology, structural dissolution, constitutive world-engagement, scale-sensitive epistemology.</p>",
+  "cite": "Gonzalez, V. (2026). Structural Dissolution of the Gettier Problem through Address-Theoretic Epistemology.\n  Zenodo. https://doi.org/10.5281/zenodo.19432926",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/structural-dissolution-gettier-problem-address-theoretic/",
+   "headline": "Structural Dissolution of the Gettier Problem through Address-Theoretic Epistemology",
+   "url": "https://f-keys.com/papers/structural-dissolution-gettier-problem-address-theoretic/",
+   "datePublished": "2026-04-06",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19432926",
+   "sameAs": "https://doi.org/10.5281/zenodo.19432926",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Abstract Edmund Gettier's 1963 paper in Analysis demonstrated that justified true belief is insufficient for knowledge: justification and truth can coincide accidentally. The impasse has a structural source: all parties assume justification is specifiable independently of the truth-making state of affairs. This paper introduces an alternative drawn from the Modulign Standard &mdash; a Dimensional Address Grammar for Observable Reality &mdash; replacing the justification condition with constitutive world-engagement: a classification procedure is epistemically adequate only if each step directly engages the observable features causally produced by the truth-making state of affairs, with no step epistemically isolated from those features. This yields the Address-Theoretic Non-Accidentality Principle (ATNA) and the Address-Theoretic Knowledge (ATK) formulation. Under ATK, Gettier cases cannot arise because the structural precondition &mdash; the logical independence of justification from truth &mdash; is absent from the architecture. This structural dissolution (&sect;6) is stronger than any fourth-condition solution and differs from knowledge-first dissolution in preserving the analysis project. The argument is restricted to observational knowledge; its scope boundary is architecturally encoded. &nbsp; Keywords: Gettier problem, justified true belief, epistemic luck, address-theoretic epistemology, structural dissolution, constitutive world-engagement, scale-sensitive epistemology.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/structural-dissolution-gettier-problem-address-theoretic.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "epistemology-observation-formal-certification-framework-human": {
+  "title": "The Epistemology of Observation: A Formal Certification Framework for Human and Automated Classifiers in DAG-OR",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-24 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19726226",
+  "pdf": "/papers/pdf/epistemology-observation-formal-certification-framework-human.pdf",
+  "description": "Every classification system presupposes an observer. The Modulign Standard (DAG-OR) makes this presupposition explicit through the §OBS and §AUT segments of the dimensional address, which encode not merely who observed but at what level of certified competence. This pap",
+  "abstract": "<p>Every classification system presupposes an observer. The Modulign Standard (DAG-OR) makes this presupposition explicit through the §OBS and §AUT segments of the dimensional address, which encode not merely who observed but at what level of certified competence. This paper provides the formal academic treatment of the %AUT Certification Framework, previously published as an appendix to the Modulign v3.1 specification [7]. We develop the epistemological foundations for a three-tier observer competence model—:T (Trained), :E (Evaluated), :A (Autonomous)—and argue that observer certification is not an administrative overlay on the classification grammar but a constitutive requirement of it. We specify the enforcement mechanisms for prohibited practices, the minimum evaluation requirements for each certification tier, the explainability requirements and their limits, the out-of-distribution detection mandates, and the constitutional constraints on automated observer testimony. We conclude with an honest assessment of the framework's limitations, including the certifier competence recursion and the conditions under which the framework would require revision.</p>\n<p><strong>Keywords: </strong>observer certification, epistemic competence, automated classification, explainability, AI governance, Confrontation Clause, dimensional address grammar</p>",
+  "cite": "Gonzalez, V. (2026). The Epistemology of Observation: A Formal Certification Framework for Human and Automated Classifiers in DAG-OR.\n  Zenodo. https://doi.org/10.5281/zenodo.19726226",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/epistemology-observation-formal-certification-framework-human/",
+   "headline": "The Epistemology of Observation: A Formal Certification Framework for Human and Automated Classifiers in DAG-OR",
+   "url": "https://f-keys.com/papers/epistemology-observation-formal-certification-framework-human/",
+   "datePublished": "2026-04-24",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19726226",
+   "sameAs": "https://doi.org/10.5281/zenodo.19726226",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Every classification system presupposes an observer. The Modulign Standard (DAG-OR) makes this presupposition explicit through the &sect;OBS and &sect;AUT segments of the dimensional address, which encode not merely who observed but at what level of certified competence. This paper provides the formal academic treatment of the %AUT Certification Framework, previously published as an appendix to the Modulign v3.1 specification [7]. We develop the epistemological foundations for a three-tier observer competence model&mdash;:T (Trained), :E (Evaluated), :A (Autonomous)&mdash;and argue that observer certification is not an administrative overlay on the classification grammar but a constitutive requirement of it. We specify the enforcement mechanisms for prohibited practices, the minimum evaluation requirements for each certification tier, the explainability requirements and their limits, the out-of-distribution detection mandates, and the constitutional constraints on automated observer testimony. We conclude with an honest assessment of the framework's limitations, including the certifier competence recursion and the conditions under which the framework would require revision. Keywords: observer certification, epistemic competence, automated classification, explainability, AI governance, Confrontation Clause, dimensional address grammar",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/epistemology-observation-formal-certification-framework-human.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "federated-classification-infrastructure-registry-governance-node": {
+  "title": "Federated Classification Infrastructure: Registry Governance, Node Architecture, and Decentralized Stewardship for DAG-OR",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-24 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19726393",
+  "pdf": "/papers/pdf/federated-classification-infrastructure-registry-governance-node.pdf",
+  "description": "The Modulign Observation Registry currently operates as a single PostgreSQL instance maintained by a sole author. This architecture is adequate for a research-stage system but is incompatible with the system's own commitments: the append-only guarantee, the Permanence invariant,",
+  "abstract": "<p>The Modulign Observation Registry currently operates as a single PostgreSQL instance maintained by a sole author. This architecture is adequate for a research-stage system but is incompatible with the system's own commitments: the append-only guarantee, the Permanence invariant, the chain-of-custody argument, and the governance roadmap all require that the registry survive the failure or unavailability of any single node, institution, or individual. This paper specifies the federated node architecture for DAG-OR at scale. We define the compliance requirements for registry nodes—including a Government Node tier with Brady disclosure obligations and defense access mandates—the consensus mechanism for specification amendments with anti-concentration protections, the conflict resolution protocol for divergent classifications with a litigation-hold procedure, the cross-recognition framework for observer certification, and the institutional requirements for the three-phase governance transition. We specify the anonymization-at-entry requirement for jurisdictions with erasure rights, resolving the conflict between append-only immutability and data protection law. We address the problem honestly: federated governance of an append-only epistemic registry has no exact precedent. We state the conditions under which the proposed architecture would fail.</p>",
+  "cite": "Gonzalez, V. (2026). Federated Classification Infrastructure: Registry Governance, Node Architecture, and Decentralized Stewardship for DAG-OR.\n  Zenodo. https://doi.org/10.5281/zenodo.19726393",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/federated-classification-infrastructure-registry-governance-node/",
+   "headline": "Federated Classification Infrastructure: Registry Governance, Node Architecture, and Decentralized Stewardship for DAG-OR",
+   "url": "https://f-keys.com/papers/federated-classification-infrastructure-registry-governance-node/",
+   "datePublished": "2026-04-24",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19726393",
+   "sameAs": "https://doi.org/10.5281/zenodo.19726393",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "The Modulign Observation Registry currently operates as a single PostgreSQL instance maintained by a sole author. This architecture is adequate for a research-stage system but is incompatible with the system's own commitments: the append-only guarantee, the Permanence invariant, the chain-of-custody argument, and the governance roadmap all require that the registry survive the failure or unavailability of any single node, institution, or individual. This paper specifies the federated node architecture for DAG-OR at scale. We define the compliance requirements for registry nodes&mdash;including a Government Node tier with Brady disclosure obligations and defense access mandates&mdash;the consensus mechanism for specification amendments with anti-concentration protections, the conflict resolution protocol for divergent classifications with a litigation-hold procedure, the cross-recognition framework for observer certification, and the institutional requirements for the three-phase governance transition. We specify the anonymization-at-entry requirement for jurisdictions with erasure rights, resolving the conflict between append-only immutability and data protection law. We address the problem honestly: federated governance of an append-only epistemic registry has no exact precedent. We state the conditions under which the proposed architecture would fail.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/federated-classification-infrastructure-registry-governance-node.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "modulign-architecture-implementation-applications-dimensional-address": {
+  "title": "Modulign: Architecture, Implementation, and Applications of a Dimensional Address Grammar for Observable Reality",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-24 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19726994",
+  "pdf": "/papers/pdf/modulign-architecture-implementation-applications-dimensional-address.pdf",
+  "description": "This paper presents Modulign (DAG-OR) as a unified research program comprising a formal address grammar for observable phenomena, three interoperable registries, a reproducible classification protocol, and a growing empirical corpus now exceeding 3.79 million classified observati",
+  "abstract": "<p>This paper presents Modulign (DAG-OR) as a unified research program comprising a formal address grammar for observable phenomena, three interoperable registries, a reproducible classification protocol, and a growing empirical corpus now exceeding 3.79 million classified observations across 32 active language editions of Wikipedia. We synthesize twenty prior publications—spanning formal logic, analytic epistemology, philosophy of reference, legal epistemology, evidence law, synthetic content governance, AI certification, privacy governance, empirical validation, observer certification, federated registry governance, error correction, and constitutional compliance for automated evidence—into a single coherent account. We argue that the classification deficit identified across scientific, legal, and journalistic domains is not a tooling problem but a grammatical one: existing systems lack the expressive structure to encode observation, causation, jurisdiction, epistemic status, and provenance within a single address. Modulign resolves this deficit. We report on the formal properties of the system (10 invariants, decidable classification, bounded error rate), its empirical performance (inter-rater reliability across trained classifiers, throughput benchmarks, multilingual coverage), and its demonstrated applications to evidence authentication, Gettier-case dissolution, synthetic content governance, and journalistic epistemology. The paper concludes with an honest accounting of open problems and the conditions under which the system would be falsified.</p>",
+  "cite": "Gonzalez, V. (2026). Modulign: Architecture, Implementation, and Applications of a Dimensional Address Grammar for Observable Reality.\n  Zenodo. https://doi.org/10.5281/zenodo.19726994",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/modulign-architecture-implementation-applications-dimensional-address/",
+   "headline": "Modulign: Architecture, Implementation, and Applications of a Dimensional Address Grammar for Observable Reality",
+   "url": "https://f-keys.com/papers/modulign-architecture-implementation-applications-dimensional-address/",
+   "datePublished": "2026-04-24",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19726994",
+   "sameAs": "https://doi.org/10.5281/zenodo.19726994",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This paper presents Modulign (DAG-OR) as a unified research program comprising a formal address grammar for observable phenomena, three interoperable registries, a reproducible classification protocol, and a growing empirical corpus now exceeding 3.79 million classified observations across 32 active language editions of Wikipedia. We synthesize twenty prior publications&mdash;spanning formal logic, analytic epistemology, philosophy of reference, legal epistemology, evidence law, synthetic content governance, AI certification, privacy governance, empirical validation, observer certification, federated registry governance, error correction, and constitutional compliance for automated evidence&mdash;into a single coherent account. We argue that the classification deficit identified across scientific, legal, and journalistic domains is not a tooling problem but a grammatical one: existing systems lack the expressive structure to encode observation, causation, jurisdiction, epistemic status, and provenance within a single address. Modulign resolves this deficit. We report on the formal properties of the system (10 invariants, decidable classification, bounded error rate), its empirical performance (inter-rater reliability across trained classifiers, throughput benchmarks, multilingual coverage), and its demonstrated applications to evidence authentication, Gettier-case dissolution, synthetic content governance, and journalistic epistemology. The paper concludes with an honest accounting of open problems and the conditions under which the system would be falsified.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/modulign-architecture-implementation-applications-dimensional-address.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "dimensional-address-rigid-designation-dag-or": {
+  "title": "Dimensional Address as Rigid Designation: How DAG-OR Grounds Reference Without Metaphysical Posit",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-13 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19557382",
+  "pdf": "/papers/pdf/dimensional-address-rigid-designation-dag-or.pdf",
+  "description": "The problem of reference — what makes a name, description, or term reliably track its object — has generated three dominant frameworks in the analytic tradition: Frege's sense/reference distinction, Russell's theory of definite descriptions, and Kripke's rigid designa",
+  "abstract": "<p>The problem of reference — what makes a name, description, or term reliably track its object — has generated three dominant frameworks in the analytic tradition: Frege's sense/reference distinction, Russell's theory of definite descriptions, and Kripke's rigid designators. Each framework achieves genuine explanatory traction, yet each ultimately defers the grounding question: what anchors the link between expression and world? This paper argues that the Dimensional Address Grammar for Observable Reality (DAG-OR), as formalised in the Modulign Standard v3.0, provides the first structurally grounded theory of reference. Under DAG-OR, reference is not a relation between a name and a metaphysically posited object, nor between a description and a logical value, but between an address expression and a uniquely identified entity in the Entity Registry of the observable address space. It is argued here that DAG-OR achieves Kripkean rigidity as an empirical consequence, dissolves the Fregean sense/reference gap by collapsing it into a single address structure, and characterises reference failure through a principled UNK-resolution mechanism rather than logical indeterminacy. The implications extend to natural language semantics and natural kind terms. Indexicals and demonstratives fall outside the scope of the present argument and are reserved for subsequent treatment. Keywords: reference, rigid designation, Kripke, Frege, Russell, DAG-OR, Modulign, Modulign Standard, philosophy of language, dimensional address, entity identity, Entity Registry</p>",
+  "cite": "Gonzalez, V. (2026). Dimensional Address as Rigid Designation: How DAG-OR Grounds Reference Without Metaphysical Posit.\n Zenodo. https://doi.org/10.5281/zenodo.19557382",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/dimensional-address-rigid-designation-dag-or/",
+   "headline": "Dimensional Address as Rigid Designation: How DAG-OR Grounds Reference Without Metaphysical Posit",
+   "url": "https://f-keys.com/papers/dimensional-address-rigid-designation-dag-or/",
+   "datePublished": "2026-04-13",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19557382",
+   "sameAs": "https://doi.org/10.5281/zenodo.19557382",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "The problem of reference &mdash; what makes a name, description, or term reliably track its object &mdash; has generated three dominant frameworks in the analytic tradition: Frege's sense/reference distinction, Russell's theory of definite descriptions, and Kripke's rigid designators. Each framework achieves genuine explanatory traction, yet each ultimately defers the grounding question: what anchors the link between expression and world? This paper argues that the Dimensional Address Grammar for Observable Reality (DAG-OR), as formalised in the Modulign Standard v3.0, provides the first structurally grounded theory of reference. Under DAG-OR, reference is not a relation between a name and a metaphysically posited object, nor between a description and a logical value, but between an address expression and a uniquely identified entity in the Entity Registry of the observable address space. It is argued here that DAG-OR achieves Kripkean rigidity as an empirical consequence, dissolves the Fregean sense/reference gap by collapsing it into a single address structure, and characterises reference failure through a principled UNK-resolution mechanism rather than logical indeterminacy. The implications extend to natural language&nbsp; semantics and natural kind terms. Indexicals and demonstratives fall outside the scope of the present argument and are reserved for subsequent treatment. Keywords: reference, rigid designation, Kripke, Frege, Russell, DAG-OR, Modulign, Modulign Standard, philosophy of language, dimensional address,&nbsp; entity identity,&nbsp;Entity Registry",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/dimensional-address-rigid-designation-dag-or.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "modulign-standard-automated-classifier-certification-framework": {
+  "title": "Modulign Standard:  Automated Classifier Certification Framework",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-13 · Technical note · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19559602",
+  "pdf": "/papers/pdf/modulign-standard-automated-classifier-certification-framework.pdf",
+  "description": "The Modulign Standard v3.0 permits automated systems (%AUT) to produce classifications, including ^EVID-grade classifications, provided domain competence requirements are met.  Version 3.0 does not specify how an automated system achieves or demonstrates competence certifica",
+  "abstract": "<p>The Modulign Standard v3.0 permits automated systems (%AUT) to produce classifications, including ^EVID-grade classifications, provided domain competence requirements are met.  Version 3.0 does not specify how an automated system achieves or demonstrates competence certification.  This appendix establishes that framework.</p>",
+  "cite": "Gonzalez, V. (2026). Modulign Standard:  Automated Classifier Certification Framework.\n  Zenodo. https://doi.org/10.5281/zenodo.19559602",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/modulign-standard-automated-classifier-certification-framework/",
+   "headline": "Modulign Standard:  Automated Classifier Certification Framework",
+   "url": "https://f-keys.com/papers/modulign-standard-automated-classifier-certification-framework/",
+   "datePublished": "2026-04-13",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19559602",
+   "sameAs": "https://doi.org/10.5281/zenodo.19559602",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "The Modulign Standard v3.0 permits automated systems (%AUT) to produce classifications, including ^EVID-grade classifications, provided domain competence requirements are met.&nbsp; Version 3.0 does not specify how an automated system achieves or demonstrates competence certification.&nbsp; This appendix establishes that framework.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/modulign-standard-automated-classifier-certification-framework.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "modulign-standard-dimensional-address-grammar-observable": {
+  "title": "MODULIGN Standard, A Dimensional Address Grammar for Observable Reality",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-03-31 · Book · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19348704",
+  "pdf": "/papers/pdf/modulign-standard-dimensional-address-grammar-observable.pdf",
+  "description": "Modulign was conceived in 2026 by Vincent Gonzalez during the development of a live-stream atlas of Earth built as a single static HTML file. The problem was simple on its surface: how do you organize thousands of live video feeds from across the planet so that a human can naviga",
+  "abstract": "<p>Modulign was conceived in 2026 by Vincent Gonzalez during the development of a live-stream atlas of Earth built as a single static HTML file. The problem was simple on its surface: how do you organize thousands of live video feeds from across the planet so that a human can navigate them with a dial and a machine can query them in milliseconds? No existing system answered both requirements simultaneously. GPS encodes location but not context. MIME types encode medium but not place. ISO 8601 encodes time but not activity. Every domain had its own classification silo and none of them talked to each other.</p>\n<p>Modulign is the answer to all of them simultaneously. It is not a tagging system, a taxonomy, or a database schema. It is an address grammar — a coordinate system for any observable phenomenon in the physical universe, at any scale, with explicit causal, epistemic, temporal, jurisdictional, and relational encoding.</p>\n<p>Version 3.0 incorporates a full architectural expansion: the Scale axis (from Planck-scale quantum events to the cosmological horizon), the Observer axis with domain competence encoding, the Jurisdiction axis, the Causal Relation Registry, the Entity Registry, the Background Domain annotation for genuinely dual-subject observations, a formalized Majority Threshold for Dominance Resolution, a three-layer Trust Architecture, and a DNS-style federated backend model capable of supporting trillions of entries at near-zero infrastructure cost.</p>\n<p>Version 3.0 also carries a philosophical foundation that was an accidental discovery in the course of technical work. In formalising the Modulign Decision Protocol as an epistemological architecture, the system was found to provide a structural dissolution of the Gettier problem — the sixty-year unsolved problem in analytic epistemology concerning what it means to know something. The Address-Theoretic Non-Accidentality Principle (ATNA) and the Address-Theoretic Knowledge (ATK) formulation are documented in Section 31. They are consequences of the architecture, not motivations for it.</p>",
+  "cite": "Gonzalez, V. (2026). MODULIGN Standard, A Dimensional Address Grammar for Observable Reality.\n  Zenodo. https://doi.org/10.5281/zenodo.19348704",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/modulign-standard-dimensional-address-grammar-observable/",
+   "headline": "MODULIGN Standard, A Dimensional Address Grammar for Observable Reality",
+   "url": "https://f-keys.com/papers/modulign-standard-dimensional-address-grammar-observable/",
+   "datePublished": "2026-03-31",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19348704",
+   "sameAs": "https://doi.org/10.5281/zenodo.19348704",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Modulign was conceived in 2026 by Vincent Gonzalez during the development of a live-stream atlas of Earth built as a single static HTML file. The problem was simple on its surface: how do you organize thousands of live video feeds from across the planet so that a human can navigate them with a dial and a machine can query them in milliseconds? No existing system answered both requirements simultaneously. GPS encodes location but not context. MIME types encode medium but not place. ISO 8601 encodes time but not activity. Every domain had its own classification silo and none of them talked to each other. Modulign is the answer to all of them simultaneously. It is not a tagging system, a taxonomy, or a database schema. It is an address grammar &mdash; a coordinate system for any observable phenomenon in the physical universe, at any scale, with explicit causal, epistemic, temporal, jurisdictional, and relational encoding. Version 3.0 incorporates a full architectural expansion: the Scale axis (from Planck-scale quantum events to the cosmological horizon), the Observer axis with domain competence encoding, the Jurisdiction axis, the Causal Relation Registry, the Entity Registry, the Background Domain annotation for genuinely dual-subject observations, a formalized Majority Threshold for Dominance Resolution, a three-layer Trust Architecture, and a DNS-style federated backend model capable of supporting trillions of entries at near-zero infrastructure cost. Version 3.0 also carries a philosophical foundation that was an accidental discovery in the course of technical work. In formalising the Modulign Decision Protocol as an epistemological architecture, the system was found to provide a structural dissolution of the Gettier problem &mdash; the sixty-year unsolved problem in ",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/modulign-standard-dimensional-address-grammar-observable.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "formal-logic-modulign": {
+  "title": "The Formal Logic of Modulign",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-03-31 · Technical note · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19350848",
+  "pdf": "/papers/pdf/formal-logic-modulign.pdf",
+  "description": "This document does not explain Modulign. It proves it. Every claim the Standard makes  about its own properties — validity, uniqueness, intersubjectivity, non-accidentality,  chain-of-custody integrity, and scale-sensitivity — is here rendered in formal nota",
+  "abstract": "<p>This document does not explain Modulign. It proves it. Every claim the Standard makes about its own properties — validity, uniqueness, intersubjectivity, non-accidentality, chain-of-custody integrity, and scale-sensitivity — is here rendered in formal notation, derived from stated axioms, and subjected to structural verification. There are no hidden assumptions. There are no informal bridges. There are no claims that rest on good intentions rather than structural necessity. </p>",
+  "cite": "Gonzalez, V. (2026). The Formal Logic of Modulign.\n Zenodo. https://doi.org/10.5281/zenodo.19350848",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/formal-logic-modulign/",
+   "headline": "The Formal Logic of Modulign",
+   "url": "https://f-keys.com/papers/formal-logic-modulign/",
+   "datePublished": "2026-03-31",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19350848",
+   "sameAs": "https://doi.org/10.5281/zenodo.19350848",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This document does not explain Modulign. It proves it. Every claim the Standard makes&nbsp; about its own properties &mdash; validity, uniqueness, intersubjectivity, non-accidentality,&nbsp; chain-of-custody integrity, and scale-sensitivity &mdash; is here rendered in formal notation,&nbsp; derived from stated axioms, and subjected to structural verification. There are no hidden&nbsp; assumptions. There are no informal bridges. There are no claims that rest on good&nbsp; intentions rather than structural necessity.&nbsp;",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/formal-logic-modulign.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "human-attestation-protocol-confrontation-clause-compliance": {
+  "title": "The Human Attestation Protocol: Confrontation Clause Compliance for Automated Classifications in DAG-OR",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-24 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19726407",
+  "pdf": "/papers/pdf/human-attestation-protocol-confrontation-clause-compliance.pdf",
+  "description": "When an automated Modulign classification is offered as evidence in a criminal proceeding, the Confrontation Clause of the Sixth Amendment requires that the defendant be able to confront the witness against them. An algorithm cannot be cross-examined. This paper specifies the Hum",
+  "abstract": "<p>When an automated Modulign classification is offered as evidence in a criminal proceeding, the Confrontation Clause of the Sixth Amendment requires that the defendant be able to confront the witness against them. An algorithm cannot be cross-examined. This paper specifies the Human Attestation Protocol (HAP): the formal procedure by which a human witness provides the testimony necessary to satisfy Crawford v. Washington (541 U.S. 36, 2004), Melendez-Diaz v. Massachusetts (557 U.S. 305, 2009), and Bullcoming v. New Mexico (564 U.S. 647, 2011) when automated classifications are offered in criminal proceedings. The protocol identifies three mandatory human roles—the Certifier, the Operator, and the Interpreter—specifies what each must attest to, maps each attestation to the constitutional and evidentiary requirements it satisfies, and defines the documentation that must accompany the testimony. The protocol also addresses the special case of fully autonomous (:A-level) classifiers and the limitations of the human attestation pathway for black-box systems.</p>",
+  "cite": "Gonzalez, V. (2026). The Human Attestation Protocol: Confrontation Clause Compliance for Automated Classifications in DAG-OR.\n  Zenodo. https://doi.org/10.5281/zenodo.19726407",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/human-attestation-protocol-confrontation-clause-compliance/",
+   "headline": "The Human Attestation Protocol: Confrontation Clause Compliance for Automated Classifications in DAG-OR",
+   "url": "https://f-keys.com/papers/human-attestation-protocol-confrontation-clause-compliance/",
+   "datePublished": "2026-04-24",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19726407",
+   "sameAs": "https://doi.org/10.5281/zenodo.19726407",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "When an automated Modulign classification is offered as evidence in a criminal proceeding, the Confrontation Clause of the Sixth Amendment requires that the defendant be able to confront the witness against them. An algorithm cannot be cross-examined. This paper specifies the Human Attestation Protocol (HAP): the formal procedure by which a human witness provides the testimony necessary to satisfy Crawford v. Washington (541 U.S. 36, 2004), Melendez-Diaz v. Massachusetts (557 U.S. 305, 2009), and Bullcoming v. New Mexico (564 U.S. 647, 2011) when automated classifications are offered in criminal proceedings. The protocol identifies three mandatory human roles&mdash;the Certifier, the Operator, and the Interpreter&mdash;specifies what each must attest to, maps each attestation to the constitutional and evidentiary requirements it satisfies, and defines the documentation that must accompany the testimony. The protocol also addresses the special case of fully autonomous (:A-level) classifiers and the limitations of the human attestation pathway for black-box systems.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/human-attestation-protocol-confrontation-clause-compliance.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "ai-generated-evidence-admissibility-formal-classification": {
+  "title": "AI-Generated Evidence Admissibility:  A Formal Classification Framework for Synthetic Content",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-18 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19642437",
+  "pdf": "/papers/pdf/ai-generated-evidence-admissibility-formal-classification.pdf",
+  "description": "Courts in the United States and internationally are now regularly confronted with evidence alleged to be AI-generated, AI-enhanced, or of uncertain synthetic origin — and they lack a formal framework adequate to the problem. Existing evidentiary doctrine evaluates authentic",
+  "abstract": "<p>Courts in the United States and internationally are now regularly confronted with evidence alleged to be AI-generated, AI-enhanced, or of uncertain synthetic origin — and they lack a formal framework adequate to the problem. Existing evidentiary doctrine evaluates authenticity through procedural compliance: chain-of-custody documentation, expert testimony, and forensic analysis of content properties. These mechanisms were designed for physical and digital evidence that has an observable causal history. They are structurally inadequate for synthetic content, whose causal history traces to a generative model’s parameters rather than to any observable state of affairs.</p>\n<p>This paper argues that the problem is not one of labeling or detection but of classification architecture — the formal system by which evidence is categorized according to its epistemic relationship to observable reality. Current governance frameworks, including proposed Federal Rule of Evidence 707, the EU AI Act, and the C2PA technical standard, treat synthetic origin as a property that can be attached to content through metadata. This paper proposes an alternative approach: a formal classification grammar in which synthetic origin is encoded in the content’s address structure — its identity within the classification system — rather than appended to it as a separable tag.</p>\n<p>The paper instantiates this approach through the Modulign Standard, a Dimensional Address Grammar for Observable Reality (DAG-OR) whose VR/·:SYN classification signature functions as a formal epistemic primitive. Within the address grammar, content whose causal history traces to a generative model rather than to an observable state of affairs receives an address — VR/·:SYN — that is structurally inseparable from its identity in the system. This paper demonstrates that content so classified cannot satisfy the authentication predicate of Federal Rule of Evidence 901(b)(9) as observational evidence about the reality it depicts — not because any rule prohibits its admission, but because its address structure formally encodes the absence of the causal chain that observational authentication requires. The content remains admissible as evidence of the artifact’s own existence and provenance — the distinction is between what the content depicts and what the content is.</p>\n<p>The paper further distinguishes AI-generation cases from AI-enhancement cases, a distinction courts have frequently conflated, and proposes a formal evidentiary framework that resolves both categories. It addresses the constitutional implications for criminal proceedings under the Confrontation Clause and Due Process Clause, identifies the separation-of-powers considerations inherent in judicial reliance on a private classification standard, engages the enforcement and data-protection dimensions of the EU AI Act, and proposes an adoption pathway. The Modulign Standard is a published specification; it has not yet been independently validated, adopted by a standards body, or tested in adversarial proceedings. The paper’s claim is that the formal architecture is logically sound and that the adoption and validation pathway is feasible — not that the infrastructure is already operational.</p>",
+  "cite": "Gonzalez, V. (2026). AI-Generated Evidence Admissibility:  A Formal Classification Framework for Synthetic Content.\n  Zenodo. https://doi.org/10.5281/zenodo.19642437",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/ai-generated-evidence-admissibility-formal-classification/",
+   "headline": "AI-Generated Evidence Admissibility:  A Formal Classification Framework for Synthetic Content",
+   "url": "https://f-keys.com/papers/ai-generated-evidence-admissibility-formal-classification/",
+   "datePublished": "2026-04-18",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19642437",
+   "sameAs": "https://doi.org/10.5281/zenodo.19642437",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Courts in the United States and internationally are now regularly confronted with evidence alleged to be AI-generated, AI-enhanced, or of uncertain synthetic origin &mdash; and they lack a formal framework adequate to the problem. Existing evidentiary doctrine evaluates authenticity through procedural compliance: chain-of-custody documentation, expert testimony, and forensic analysis of content properties. These mechanisms were designed for physical and digital evidence that has an observable causal history. They are structurally inadequate for synthetic content, whose causal history traces to a generative model&rsquo;s parameters rather than to any observable state of affairs. This paper argues that the problem is not one of labeling or detection but of classification architecture &mdash; the formal system by which evidence is categorized according to its epistemic relationship to observable reality. Current governance frameworks, including proposed Federal Rule of Evidence 707, the EU AI Act, and the C2PA technical standard, treat synthetic origin as a property that can be attached to content through metadata. This paper proposes an alternative approach: a formal classification grammar in which synthetic origin is encoded in the content&rsquo;s address structure &mdash; its identity within the classification system &mdash; rather than appended to it as a separable tag. The paper instantiates this approach through the Modulign Standard, a Dimensional Address Grammar for Observable Reality (DAG-OR) whose VR/&middot;:SYN classification signature functions as a formal epistemic primitive. Within the address grammar, content whose causal history traces to a generative model rather than to an observable state of affairs receives an address &mdash; VR/&middot;:SYN &mdash; th",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/ai-generated-evidence-admissibility-formal-classification.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "chain-custody-formalisation-digital-forensics-modulign": {
+  "title": "Chain of Custody Formalisation in Digital Forensics: The Modulign ^EVID Architecture as a Registry-Based Evidentiary Framework",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-18 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19642385",
+  "pdf": "/papers/pdf/chain-custody-formalisation-digital-forensics-modulign.pdf",
+  "description": "Digital chain of custody remains a frequently litigated and consequential vulnerability in forensic evidence proceedings. Existing frameworks — NIST SP 800-86, ISO/IEC 27037, the ACPO Good Practice Guide — establish procedural requirements for evidence handling but sh",
+  "abstract": "<p>Digital chain of custody remains a frequently litigated and consequential vulnerability in forensic evidence proceedings. Existing frameworks — NIST SP 800-86, ISO/IEC 27037, the ACPO Good Practice Guide — establish procedural requirements for evidence handling but share a foundational architectural feature: chain of custody is implemented as a procedural record appended to evidence after collection, making its integrity dependent on the conduct of collecting officers and the reliability of documentary processes external to the evidence itself. This paper argues that the Modulign Standard — a Dimensional Address Grammar for Observable Reality (DAG-OR) — addresses this vulnerability at its structural root by integrating chain-of-custody documentation into the evidence-grade registration event itself, rather than maintaining it as a separable procedural layer.</p>\n<p>Under the Modulign ^EVID protocol, chain of custody is not a procedural record attached to an observation after the fact: it is architecturally embedded in the observation’s classification act. The append-only ledger, cryptographic signature chain, and observer competence gate collectively make chain-of-custody documentation a structural property of evidence-grade registration within the Modulign system rather than a compliance artefact maintained alongside it. The paper demonstrates that Modulign-classified digital evidence provides a strong formal basis for satisfying the authentication requirements of Federal Rule of Evidence 901(b)(9), supports compliance with the integrity requirements of ISO/IEC 27037, and materially strengthens defensibility under the preservation obligations of Zubulake v. UBS Warburg (S.D.N.Y. 2003) and Federal Rule of Civil Procedure 37(e) — through architectural properties rather than procedural compliance steps alone.</p>\n<p>The Modulign Standard is a published specification. It has not yet been independently validated through empirical testing, adopted by a recognised standards body, or subjected to adversarial scrutiny in legal proceedings. This paper’s claim is that the formal architecture is logically sound, that it addresses a genuine and recurring vulnerability in digital evidence practice, and that it is designed to operate within — not to replace — existing evidentiary doctrine.</p>",
+  "cite": "Gonzalez, V. (2026). Chain of Custody Formalisation in Digital Forensics: The Modulign ^EVID Architecture as a Registry-Based Evidentiary Framework.\n  Zenodo. https://doi.org/10.5281/zenodo.19642385",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/chain-custody-formalisation-digital-forensics-modulign/",
+   "headline": "Chain of Custody Formalisation in Digital Forensics: The Modulign ^EVID Architecture as a Registry-Based Evidentiary Framework",
+   "url": "https://f-keys.com/papers/chain-custody-formalisation-digital-forensics-modulign/",
+   "datePublished": "2026-04-18",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19642385",
+   "sameAs": "https://doi.org/10.5281/zenodo.19642385",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Digital chain of custody remains a frequently litigated and consequential vulnerability in forensic evidence proceedings. Existing frameworks &mdash; NIST SP 800-86, ISO/IEC 27037, the ACPO Good Practice Guide &mdash; establish procedural requirements for evidence handling but share a foundational architectural feature: chain of custody is implemented as a procedural record appended to evidence after collection, making its integrity dependent on the conduct of collecting officers and the reliability of documentary processes external to the evidence itself. This paper argues that the Modulign Standard &mdash; a Dimensional Address Grammar for Observable Reality (DAG-OR) &mdash; addresses this vulnerability at its structural root by integrating chain-of-custody documentation into the evidence-grade registration event itself, rather than maintaining it as a separable procedural layer. Under the Modulign ^EVID protocol, chain of custody is not a procedural record attached to an observation after the fact: it is architecturally embedded in the observation&rsquo;s classification act. The append-only ledger, cryptographic signature chain, and observer competence gate collectively make chain-of-custody documentation a structural property of evidence-grade registration within the Modulign system rather than a compliance artefact maintained alongside it. The paper demonstrates that Modulign-classified digital evidence provides a strong formal basis for satisfying the authentication requirements of Federal Rule of Evidence 901(b)(9), supports compliance with the integrity requirements of ISO/IEC 27037, and materially strengthens defensibility under the preservation obligations of Zubulake v. UBS Warburg (S.D.N.Y. 2003) and Federal Rule of Civil Procedure 37(e) &mdash; through arch",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/chain-custody-formalisation-digital-forensics-modulign.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "classification-deficit-article-50-eu-ai": {
+  "title": "THE CLASSIFICATION DEFICIT Article 50 of the EU AI Act, the Epistemic Gap It Cannot Close, and the Formal Standard That Does",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-14 · Preprint · CC-BY-4.0",
+  "also": "Also deposited as <a href=\"https://doi.org/10.5281/zenodo.19578571\">10.5281/zenodo.19578571</a>",
+  "doi": "10.5281/zenodo.19578570",
+  "pdf": "/papers/pdf/classification-deficit-article-50-eu-ai.pdf",
+  "description": "The evidentiary problem of AI-generated content is not a disclosure problem. It is an epistemological one. Every major governance framework — the EU AI Act's Article 50, proposed FRE Rule 707, the Take It Down Act, platform watermarking policies — addresses synthetic",
+  "abstract": "<p>The evidentiary problem of AI-generated content is not a disclosure problem. It is an epistemological one. Every major governance framework — the EU AI Act's Article 50, proposed FRE Rule 707, the Take It Down Act, platform watermarking policies — addresses synthetic content governance as a labelling problem: if generated content is properly disclosed, tagged, or marked, downstream harms can be managed. This Article argues that framing is structurally mistaken. The relevant distinction between observed and generated content is not a property that can be attached to content after production; it is a classification of epistemic status — specifically, the presence or absence of the constitutive causal connection to observable reality that makes content capable of anchoring knowledge claims. No label, watermark, or disclosure requirement can restore what is structurally absent. This Article traces the history of evidentiary authentication through three transitions — physical artefact, photograph, digital file — demonstrating that each produced an authentication gap that law addressed procedurally rather than formally. The current transition to AI-generated content represents a structural rupture, not merely a further step in the sequence: synthetic content lacks not a causal chain that can be documented but the causal chain that makes evidence epistemically significant. Five categories of evidentiary failure produced by this rupture are identified and analysed: identity attribution without observational grounding (the Taylor Swift deepfakes), authority attribution without testimonial grounding (the Biden robocall), harm attribution without causal grounding (the AI-CSAM crisis), authentication without classification infrastructure (the deepfake defense), and authorship attribution without creative grounding (the AI authorship problem). The Modulign Standard v3.0 — a published open specification for Dimensional Address Grammar for Observable Reality (DAG-OR) — provides the formal infrastructure that closes the classification deficit. Its VR/·:SYN classification primitive is the first formal epistemic primitive for synthetic content, encoding the causal deficit at the classification level rather than as metadata. Its Address-Theoretic Non-Accidentality Principle (ATNA) provides the first structural dissolution of the Gettier problem as applied to observational evidence, guaranteeing that a properly classified observation cannot be accidentally true. Its confidence threshold architecture maps emergently onto legal standards of proof. Its ^EVID append-only ledger constitutes the chain of custody from the moment of classification. A clause-by-clause analysis of Article 50 identifies five structural gaps that DAG-OR closes without displacing the regulation. Proposed FRE Rule 901(b)(11) amendment language is provided. A unified four-step implementation framework concludes the Article.</p>",
+  "cite": "Gonzalez, V. (2026). THE CLASSIFICATION DEFICIT Article 50 of the EU AI Act, the Epistemic Gap It Cannot Close, and the Formal Standard That Does.\n Zenodo. https://doi.org/10.5281/zenodo.19578570",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/classification-deficit-article-50-eu-ai/",
+   "headline": "THE CLASSIFICATION DEFICIT Article 50 of the EU AI Act, the Epistemic Gap It Cannot Close, and the Formal Standard That Does",
+   "url": "https://f-keys.com/papers/classification-deficit-article-50-eu-ai/",
+   "datePublished": "2026-04-14",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19578570",
+   "sameAs": "https://doi.org/10.5281/zenodo.19578570",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "The evidentiary problem of AI-generated content is not a disclosure problem. It is an epistemological one. Every major governance framework &mdash; the EU AI Act's Article 50, proposed FRE Rule 707, the Take It Down Act, platform watermarking policies &mdash; addresses synthetic content governance as a labelling problem: if generated content is properly disclosed, tagged, or marked, downstream harms can be managed. This Article argues that framing is structurally mistaken. The relevant distinction between observed and generated content is not a property that can be attached to content after production; it is a classification of epistemic status &mdash; specifically, the presence or absence of the constitutive causal connection to observable reality that makes content capable of anchoring knowledge claims. No label, watermark, or disclosure requirement can restore what is structurally absent. This Article traces the history of evidentiary authentication through three transitions &mdash; physical artefact, photograph, digital file &mdash; demonstrating that each produced an authentication gap that law addressed procedurally rather than formally. The current transition to AI-generated content represents a structural rupture, not merely a further step in the sequence: synthetic content lacks not a causal chain that can be documented but the causal chain that makes evidence epistemically significant. Five categories of evidentiary failure produced by this rupture are identified and analysed: identity attribution without observational grounding (the Taylor Swift deepfakes), authority attribution without testimonial grounding (the Biden robocall), harm attribution without causal grounding (the AI-CSAM crisis), authentication without classification infrastructure (the&nbsp; dee",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/classification-deficit-article-50-eu-ai.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "modulign-evidence": {
+  "title": "Modulign As Evidence",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-03-31 · Report · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19351250",
+  "pdf": "/papers/pdf/modulign-evidence.pdf",
+  "description": "This treatise applies the Modulign Standard v3.0 — a Dimensional Address Grammar for Observable Reality (DAG-OR) — as a formal evidentiary and legal codex framework. It establishes four foundational propositions. First, that Modulign-classified observations satisfy th",
+  "abstract": "<p>This treatise applies the Modulign Standard v3.0 — a Dimensional Address Grammar for Observable Reality (DAG-OR) — as a formal evidentiary and legal codex framework. It establishes four foundational propositions. First, that Modulign-classified observations satisfy the foundational admissibility criteria of existing legal systems, including authentication, chain of custody, foundation for expert testimony, and best evidence requirements. Second, that the ^EVID meta flag and append-only ledger constitute a formally sound chain of custody instrument, satisfying both common law and civil law integrity standards. Third, that the legal inferences derivable from ^EVID-grade Modulign classifications meet or exceed the evidentiary standards required for judicial finding of fact, probable cause, regulatory enforcement, and international arbitration. Fourth, that first-iteration codex achievements — including Modulign-native crime scene documentation, medical evidence grading, environmental enforcement, and digital forensics — are immediately operational under this framework without legislative revision. This is not a proposal for a new legal standard. It is a demonstration that the standard already exists within existing law, waiting for a classification system adequate to activate it.</p>",
+  "cite": "Gonzalez, V. (2026). Modulign As Evidence.\n Zenodo. https://doi.org/10.5281/zenodo.19351250",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/modulign-evidence/",
+   "headline": "Modulign As Evidence",
+   "url": "https://f-keys.com/papers/modulign-evidence/",
+   "datePublished": "2026-03-31",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19351250",
+   "sameAs": "https://doi.org/10.5281/zenodo.19351250",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This treatise applies the Modulign Standard v3.0 &mdash; a Dimensional Address Grammar for Observable Reality (DAG-OR) &mdash; as a formal evidentiary and legal codex framework. It establishes four foundational propositions. First, that Modulign-classified observations satisfy the foundational admissibility criteria of existing legal systems, including authentication, chain of custody, foundation for expert testimony, and best evidence requirements. Second, that the ^EVID meta flag and append-only ledger constitute a formally sound chain of custody instrument, satisfying both common law and civil law integrity standards. Third, that the legal inferences derivable from ^EVID-grade Modulign classifications meet or exceed the evidentiary standards required for judicial finding of fact, probable cause, regulatory enforcement, and international arbitration. Fourth, that first-iteration codex achievements &mdash; including Modulign-native crime scene documentation, medical evidence grading, environmental enforcement, and digital forensics &mdash; are immediately operational under this framework without legislative revision. This is not a proposal for a new legal standard. It is a demonstration that the standard already exists within existing law, waiting for a classification system adequate to activate it.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/modulign-evidence.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "synthetic-content-epistemic-category": {
+  "title": "Synthetic Content As Epistemic Category",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-03-31 · Working paper · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19351055",
+  "pdf": "/papers/pdf/synthetic-content-epistemic-category.pdf",
+  "description": "This white paper is a companion document to \"Structural Dissolution of the  Gettier Problem through Address-Theoretic Epistemology\" (Gonzalez, under  review at Analysis). That paper establishes the formal epistemological  foundation. This paper applies it to the mo",
+  "abstract": "<p>This white paper is a companion document to \"Structural Dissolution of the Gettier Problem through Address-Theoretic Epistemology\" (Gonzalez, under review at Analysis). That paper establishes the formal epistemological foundation. This paper applies it to the most urgent practical problem in AI governance: the absence of a formal epistemic distinction between observed and generated content.</p>",
+  "cite": "Gonzalez, V. (2026). Synthetic Content As Epistemic Category.\n Zenodo. https://doi.org/10.5281/zenodo.19351055",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/synthetic-content-epistemic-category/",
+   "headline": "Synthetic Content As Epistemic Category",
+   "url": "https://f-keys.com/papers/synthetic-content-epistemic-category/",
+   "datePublished": "2026-03-31",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19351055",
+   "sameAs": "https://doi.org/10.5281/zenodo.19351055",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This white paper is a companion document to \"Structural Dissolution of the&nbsp; Gettier Problem through Address-Theoretic Epistemology\" (Gonzalez, under&nbsp; review at Analysis). That paper establishes the formal epistemological&nbsp; foundation. This paper applies it to the most urgent practical problem in AI&nbsp; governance: the absence of a formal epistemic distinction between observed and&nbsp; generated content.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/synthetic-content-epistemic-category.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "modulign-correction-protocol-formal-specification-append": {
+  "title": "The Modulign Correction Protocol: Formal Specification for Append-Only Error Resolution in DAG-OR",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-24 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19726401",
+  "pdf": "/papers/pdf/modulign-correction-protocol-formal-specification-append.pdf",
+  "description": "The Modulign Observation Registry is append-only: no entry is ever modified or deleted after commit. This invariant is foundational to the system's chain-of-custody argument, its legal applications, and its epistemic integrity. But classification errors occur. Instruments miscali",
+  "abstract": "<p>The Modulign Observation Registry is append-only: no entry is ever modified or deleted after commit. This invariant is foundational to the system's chain-of-custody argument, its legal applications, and its epistemic integrity. But classification errors occur. Instruments miscalibrate. Domain boundaries are misapplied. Observations are mischaracterized. An append-only system that cannot address error is not rigorous—it is brittle. This paper specifies the Modulign Correction Protocol (MCP): the formal mechanism by which erroneous classifications are identified, annotated, and superseded without violating the Permanence invariant (Invariant 2), the append-only constraint, or the provenance integrity requirement (Invariant 9). The protocol defines five correction types, mandatory fields for correction entries, authorization rules, discoverability requirements, dispute resolution procedures, and the specific obligations that arise when corrected classifications are involved in active legal proceedings.</p>",
+  "cite": "Gonzalez, V. (2026). The Modulign Correction Protocol: Formal Specification for Append-Only Error Resolution in DAG-OR.\n  Zenodo. https://doi.org/10.5281/zenodo.19726401",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/modulign-correction-protocol-formal-specification-append/",
+   "headline": "The Modulign Correction Protocol: Formal Specification for Append-Only Error Resolution in DAG-OR",
+   "url": "https://f-keys.com/papers/modulign-correction-protocol-formal-specification-append/",
+   "datePublished": "2026-04-24",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19726401",
+   "sameAs": "https://doi.org/10.5281/zenodo.19726401",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "The Modulign Observation Registry is append-only: no entry is ever modified or deleted after commit. This invariant is foundational to the system's chain-of-custody argument, its legal applications, and its epistemic integrity. But classification errors occur. Instruments miscalibrate. Domain boundaries are misapplied. Observations are mischaracterized. An append-only system that cannot address error is not rigorous&mdash;it is brittle. This paper specifies the Modulign Correction Protocol (MCP): the formal mechanism by which erroneous classifications are identified, annotated, and superseded without violating the Permanence invariant (Invariant 2), the append-only constraint, or the provenance integrity requirement (Invariant 9). The protocol defines five correction types, mandatory fields for correction entries, authorization rules, discoverability requirements, dispute resolution procedures, and the specific obligations that arise when corrected classifications are involved in active legal proceedings.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/modulign-correction-protocol-formal-specification-append.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "architecture-epistemic-enforcement-empirical-implementation-universal": {
+  "title": "Architecture, Epistemic Enforcement, and Empirical Implementation of a Universal Classification System for Sensor-Heterogeneous Environments",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-18 · Journal article · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19642557",
+  "pdf": "/papers/pdf/architecture-epistemic-enforcement-empirical-implementation-universal.pdf",
+  "description": "I present the Modulign Standard v3.0, a Dimensional Address Grammar for Observable Reality (DAG-OR): a formal information architecture that assigns a canonical, permanent, cryptographically-anchored address to any observable phenomenon across any physical scale, medium, realm, an",
+  "abstract": "<p>I present the Modulign Standard v3.0, a Dimensional Address Grammar for Observable Reality (DAG-OR): a formal information architecture that assigns a canonical, permanent, cryptographically-anchored address to any observable phenomenon across any physical scale, medium, realm, and jurisdictional context. Unlike prior coordinate systems — GPS encodes location only, MIME types encode medium only, ISO 8601 encodes time only, and domain-specific ontologies remain incommensurable across fields — DAG-OR provides a unified address tuple that simultaneously encodes domain, subdomain, geographic hierarchy, scale, medium, observer provenance, activity state, temporal context, causal relations, and epistemic grade within a single parseable string.</p>\n<p>This paper presents the system's formal architecture, proves its core structural properties — uniqueness, intersubjectivity, non-accidentality, and cryptographic integrity — and reports on a live implementation that has produced 155,334 classified observations drawn from heterogeneous sources spanning seismograph arrays, tidal gauges, ocean buoys, atmospheric monitors, wildfire trackers, space weather instruments, legislative corpora, encyclopedic databases, and human-scale video streams. Of these, 559 carry the ^EVID (evidence-grade) meta-flag, satisfying the system's formal chain-of-custody requirements enforced by database-level triggers implementing Invariant I8 of the formal logic document (Gonzalez 2026b).</p>\n<p>The paper's central theoretical contribution is the distinction between structural necessity and procedural obligation. Existing epistemic standards for observation — chain-of-custody requirements, observer competence mandates, classification consistency requirements — are procedural obligations: they instruct conduct, but conduct can deviate from instruction without architectural consequence. The Modulign Standard enforces these constraints structurally: the database raises an EVID VIOLATION exception before a non-compliant record is written. Epistemic compliance is not merely encouraged — it is architecturally necessary. This paper is a demonstration that such a system can be built and run.</p>",
+  "cite": "Gonzalez, V. (2026). Architecture, Epistemic Enforcement, and Empirical Implementation of a Universal Classification System for Sensor-Heterogeneous Environments.\n  Zenodo. https://doi.org/10.5281/zenodo.19642557",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/architecture-epistemic-enforcement-empirical-implementation-universal/",
+   "headline": "Architecture, Epistemic Enforcement, and Empirical Implementation of a Universal Classification System for Sensor-Heterogeneous Environments",
+   "url": "https://f-keys.com/papers/architecture-epistemic-enforcement-empirical-implementation-universal/",
+   "datePublished": "2026-04-18",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19642557",
+   "sameAs": "https://doi.org/10.5281/zenodo.19642557",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "I present the Modulign Standard v3.0, a Dimensional Address Grammar for Observable Reality (DAG-OR): a formal information architecture that assigns a canonical, permanent, cryptographically-anchored address to any observable phenomenon across any physical scale, medium, realm, and jurisdictional context. Unlike prior coordinate systems &mdash; GPS encodes location only, MIME types encode medium only, ISO 8601 encodes time only, and domain-specific ontologies remain incommensurable across fields &mdash; DAG-OR provides a unified address tuple that simultaneously encodes domain, subdomain, geographic hierarchy, scale, medium, observer provenance, activity state, temporal context, causal relations, and epistemic grade within a single parseable string. This paper presents the system's formal architecture, proves its core structural properties &mdash; uniqueness, intersubjectivity, non-accidentality, and cryptographic integrity &mdash; and reports on a live implementation that has produced 155,334 classified observations drawn from heterogeneous sources spanning seismograph arrays, tidal gauges, ocean buoys, atmospheric monitors, wildfire trackers, space weather instruments, legislative corpora, encyclopedic databases, and human-scale video streams. Of these, 559 carry the ^EVID (evidence-grade) meta-flag, satisfying the system's formal chain-of-custody requirements enforced by database-level triggers implementing Invariant I8 of the formal logic document (Gonzalez 2026b). The paper's central theoretical contribution is the distinction between structural necessity and procedural obligation. Existing epistemic standards for observation &mdash; chain-of-custody requirements, observer competence mandates, classification consistency requirements &mdash; are procedural obligation",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/architecture-epistemic-enforcement-empirical-implementation-universal.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "inter-rater-reliability-automated-modulign-standard": {
+  "title": "Inter-Rater Reliability of Automated Modulign Standard Classifiers",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-18 · Data paper · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19643322",
+  "pdf": "/papers/pdf/inter-rater-reliability-automated-modulign-standard.pdf",
+  "description": "This paper reports the first empirical inter-rater reliability study conducted on automated classifiers implementing the Modulign Standard v3.0 — a Dimensional Address Grammar for Observable Reality (DAG-OR). Two independently designed heuristic classifiers were applied to",
+  "abstract": "<p>This paper reports the first empirical inter-rater reliability study conducted on automated classifiers implementing the Modulign Standard v3.0 — a Dimensional Address Grammar for Observable Reality (DAG-OR). Two independently designed heuristic classifiers were applied to a corpus of N = 234 live observation streams registered in the canonical Modulign Observation Registry. Classifier 1 (ZengineCamBot) employs a sequential keyword scan with first-match resolution; Classifier 2 (ModulignReasonBot) employs a weighted token accumulation algorithm with domain vote aggregation and URL structural analysis as a separate evidence channel. The two algorithms are architecturally independent: same input, different classification logic, independent output. Overall domain-level agreement was 44.4% (n = 104/234). Agreement was strongly domaindependent: transport (TRN) achieved 100% agreement (n = 8/8), while natural environment (NAT) and urban (URB) domains each achieved approximately 42–43% agreement, with systematic disagreement concentrated at the NAT/ENV boundary. The dominant disagreement pattern — 43 NAT→ENV and 40 URB→ENV mismatches — identifies a structural boundary ambiguity in the current domain taxonomy rather than random classification error. These results constitute the first empirical validation data for any Modulign Standard implementation, establish a reproducibility baseline for the Classification Decision Protocol (CDP), and identify a specific amendment target for v3.1 of the Standard.</p>",
+  "cite": "Gonzalez, V. (2026). Inter-Rater Reliability of Automated Modulign Standard Classifiers.\n Zenodo. https://doi.org/10.5281/zenodo.19643322",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/inter-rater-reliability-automated-modulign-standard/",
+   "headline": "Inter-Rater Reliability of Automated Modulign Standard Classifiers",
+   "url": "https://f-keys.com/papers/inter-rater-reliability-automated-modulign-standard/",
+   "datePublished": "2026-04-18",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19643322",
+   "sameAs": "https://doi.org/10.5281/zenodo.19643322",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This paper reports the first empirical inter-rater reliability study conducted on automated classifiers implementing the Modulign Standard v3.0 &mdash; a Dimensional Address Grammar for Observable Reality (DAG-OR). Two independently designed heuristic classifiers were applied to a corpus of N = 234 live observation streams registered in the canonical Modulign Observation Registry. Classifier 1 (ZengineCamBot) employs a sequential keyword scan with first-match resolution; Classifier 2 (ModulignReasonBot) employs a weighted token accumulation algorithm with domain vote aggregation and URL structural analysis as a separate evidence channel. The two algorithms are architecturally independent: same input, different classification logic, independent output. Overall domain-level agreement was 44.4% (n = 104/234). Agreement was strongly domaindependent: transport (TRN) achieved 100% agreement (n = 8/8), while natural environment (NAT) and urban (URB) domains each achieved approximately 42&ndash;43% agreement, with systematic disagreement concentrated at the NAT/ENV boundary. The dominant disagreement pattern &mdash; 43 NAT&rarr;ENV and 40 URB&rarr;ENV mismatches &mdash; identifies a structural boundary ambiguity in the current domain taxonomy rather than random classification error. These results constitute the first empirical validation data for any Modulign Standard implementation, establish a reproducibility baseline for the Classification Decision Protocol (CDP), and identify a specific amendment target for v3.1 of the Standard.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/inter-rater-reliability-automated-modulign-standard.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "pseudoisochromatic-plate-design-type-recoverable-from": {
+  "title": "Pseudoisochromatic plate design type is recoverable from delivered colour and dot geometry alone",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-08-10 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21876790",
+  "pdf": "/papers/pdf/pseudoisochromatic-plate-design-type-recoverable-from.pdf",
+  "description": "Pseudoisochromatic plates fall into design types characterised by Hardy, Rand and Rittler: demonstration, transformation, vanishing and hidden digit. The type governs what a plate measures and is ordinarily read from the test's own documentation. This note asks how much of it can",
+  "abstract": "<p>Pseudoisochromatic plates fall into design types characterised by Hardy, Rand and Rittler: demonstration, transformation, vanishing and hidden digit. The type governs what a plate measures and is ordinarily read from the test's own documentation. This note asks how much of it can be recovered from the delivered stimulus instead.</p>\n<p>Eleven Ishihara-based plates from a currently deployed web-based screener were measured. Fills are declared in the delivered markup and dot geometry was recovered from the SVG path data, giving 7,400 dots; the reported statistic rests on the 420 to 694 figure/ground border pairs found on each plate. Figure and ground were separated by the spatial compactness of each colour class, which succeeds where assignment by dot count fails on six of the eleven plates. Neighbouring figure/ground dot pairs were then tested for alignment with the dichromatic confusion lines in CIE 1931 xy.</p>\n<p>Three groups separate on that single quantity. The demonstration plate returns an aligned fraction of 0% on both red-green axes. Transformation and vanishing plates return 37 to 100% for protan and 50 to 85% for deutan, and do not separate from one another, since both types place the figure/ground boundary along a confusion direction. The hidden digit plate returns 27% for protan and 5% for deutan, the inverted arrangement appearing directly in the measurement. Unsupervised recovery of the figure/ground assignment itself was also attempted and fails: recall reaches 100% on ten plates while precision falls to 38 to 63% on the vanishing plates, with no confidence signal distinguishing successes from failures.</p>\n<p>Limitations are stated in full in the manuscript: one test, one manufacturer, eleven plates; colours measured as declared in markup rather than as emitted by a display; no observers tested; and three cited works characterised from their abstracts rather than their full texts.</p>",
+  "cite": "Gonzalez, V. (2026). Pseudoisochromatic plate design type is recoverable from delivered colour and dot geometry alone.\n  Zenodo. https://doi.org/10.5281/zenodo.21876790",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/pseudoisochromatic-plate-design-type-recoverable-from/",
+   "headline": "Pseudoisochromatic plate design type is recoverable from delivered colour and dot geometry alone",
+   "url": "https://f-keys.com/papers/pseudoisochromatic-plate-design-type-recoverable-from/",
+   "datePublished": "2026-08-10",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21876790",
+   "sameAs": "https://doi.org/10.5281/zenodo.21876790",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Pseudoisochromatic plates fall into design types characterised by Hardy, Rand and Rittler: demonstration, transformation, vanishing and hidden digit. The type governs what a plate measures and is ordinarily read from the test's own documentation. This note asks how much of it can be recovered from the delivered stimulus instead. Eleven Ishihara-based plates from a currently deployed web-based screener were measured. Fills are declared in the delivered markup and dot geometry was recovered from the SVG path data, giving 7,400 dots; the reported statistic rests on the 420 to 694 figure/ground border pairs found on each plate. Figure and ground were separated by the spatial compactness of each colour class, which succeeds where assignment by dot count fails on six of the eleven plates. Neighbouring figure/ground dot pairs were then tested for alignment with the dichromatic confusion lines in CIE 1931 xy. Three groups separate on that single quantity. The demonstration plate returns an aligned fraction of 0% on both red-green axes. Transformation and vanishing plates return 37 to 100% for protan and 50 to 85% for deutan, and do not separate from one another, since both types place the figure/ground boundary along a confusion direction. The hidden digit plate returns 27% for protan and 5% for deutan, the inverted arrangement appearing directly in the measurement. Unsupervised recovery of the figure/ground assignment itself was also attempted and fails: recall reaches 100% on ten plates while precision falls to 38 to 63% on the vanishing plates, with no confidence signal distinguishing successes from failures. Limitations are stated in full in the manuscript: one test, one manufacturer, eleven plates; colours measured as declared in markup rather than as emitted by a display;",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/pseudoisochromatic-plate-design-type-recoverable-from.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "procedural-method-generating-pseudoisochromatic-plates-browser": {
+  "title": "A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-07-11 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21310577",
+  "pdf": "/papers/pdf/procedural-method-generating-pseudoisochromatic-plates-browser.pdf",
+  "description": "Background. Pseudoisochromatic plate tests, exemplified by the Ishihara plates, remain the most widely used screen for red-green color vision deficiency. Online reproductions are now abundant, but most reuse a small set of fixed, scanned plate images, and few state clearly what a",
+  "abstract": "<p><strong>Background.</strong> Pseudoisochromatic plate tests, exemplified by the Ishihara plates, remain the most widely used screen for red-green color vision deficiency. Online reproductions are now abundant, but most reuse a small set of fixed, scanned plate images, and few state clearly what a consumer display can and cannot measure.</p>\n<p><strong>Method.</strong> This paper specifies <em>Procedural Pseudoisochromatic Plate Generation</em> (PPPG), a method for generating pseudoisochromatic plates entirely in the web browser at run time. A target figure is rendered as a binary mask; a spatial-hash dot-packing routine fills the plate with non-overlapping dots; each dot is colored so that figure and background are constructed to differ predominantly along a red-green or blue-yellow (tritan) confusion direction; and dot lightness is randomized within a shared band on every run so that no <em>designed</em> luminance cue distinguishes figure from ground. No plate is stored as an image, and no two runs are identical.</p>\n<p><strong>Limitations.</strong> The method's ceiling is not its design but the display. On an uncalibrated, three-primary emissive screen with unknown transfer function and 8-bit-per-channel quantization, the intended chromatic relationships are not the relationships seen; the deficiency is further compounded by <em>observer metamerism</em>, because a match constructed for the standard observer is not guaranteed to hold for the anomalous observer being screened. The method therefore constitutes a <em>screening</em> stimulus generator, not a measurement instrument, and cannot classify deficiency type or grade severity.</p>\n<p><strong>Contribution.</strong> The contribution is not a new psychophysical model of color vision. It is (1) an openly specified, reproducible stimulus-generation pipeline whose assumptions and implementation are fully inspectable, and which removes the memorization and luminance-cue weaknesses of fixed-image online tests; and (2) an explicit account of the calibration limits that bound any screen-based color screen. No clinical validation study was performed, and none is claimed.</p>",
+  "cite": "Gonzalez, V. (2026). A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening.\n  Zenodo. https://doi.org/10.5281/zenodo.21310577",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/procedural-method-generating-pseudoisochromatic-plates-browser/",
+   "headline": "A Procedural Method for Generating Pseudoisochromatic Plates in the Browser, and the Calibration Limits of Screen-Based Colour-Vision Screening",
+   "url": "https://f-keys.com/papers/procedural-method-generating-pseudoisochromatic-plates-browser/",
+   "datePublished": "2026-07-11",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21310577",
+   "sameAs": "https://doi.org/10.5281/zenodo.21310577",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Background. Pseudoisochromatic plate tests, exemplified by the Ishihara plates, remain the most widely used screen for red-green color vision deficiency. Online reproductions are now abundant, but most reuse a small set of fixed, scanned plate images, and few state clearly what a consumer display can and cannot measure. Method. This paper specifies Procedural Pseudoisochromatic Plate Generation (PPPG), a method for generating pseudoisochromatic plates entirely in the web browser at run time. A target figure is rendered as a binary mask; a spatial-hash dot-packing routine fills the plate with non-overlapping dots; each dot is colored so that figure and background are constructed to differ predominantly along a red-green or blue-yellow (tritan) confusion direction; and dot lightness is randomized within a shared band on every run so that no designed luminance cue distinguishes figure from ground. No plate is stored as an image, and no two runs are identical. Limitations. The method's ceiling is not its design but the display. On an uncalibrated, three-primary emissive screen with unknown transfer function and 8-bit-per-channel quantization, the intended chromatic relationships are not the relationships seen; the deficiency is further compounded by observer metamerism , because a match constructed for the standard observer is not guaranteed to hold for the anomalous observer being screened. The method therefore constitutes a screening stimulus generator, not a measurement instrument, and cannot classify deficiency type or grade severity. Contribution. The contribution is not a new psychophysical model of color vision. It is (1) an openly specified, reproducible stimulus-generation pipeline whose assumptions and implementation are fully inspectable, and which removes the me",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/procedural-method-generating-pseudoisochromatic-plates-browser.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "potica-america-naming-transmission-printed-record": {
+  "title": "Potica in America: Naming, Transmission, and the Printed Record of a Diaspora Pastry",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-07-11 · Preprint · CC-BY-4.0",
+  "doi": "10.5281/zenodo.21302923",
+  "pdf": "/papers/pdf/potica-america-naming-transmission-printed-record.pdf",
+  "description": "This paper documents the survival of the South Slavic rolled pastry potica/povitica across more than a century in the United States, read through its printed record: community cookbooks, fraternal publications, commercial bakery archives, and mediated recipes. Its principal origi",
+  "abstract": "<p>This paper documents the survival of the South Slavic rolled pastry potica/povitica across more than a century in the United States, read through its printed record: community cookbooks, fraternal publications, commercial bakery archives, and mediated recipes. Its principal original claim is that the two dominant American names for the pastry constitute a settlement isogloss — potica marking communities founded by Slovene migration (Cleveland; Minnesota's Iron Range), povitica marking Croatian-founded communities (Kansas City's Strawberry Hill), with mixed usage in mixed settlements (Butte, Montana) — so that the pastry's name fossilizes the demography of the 1880–1930 labor migrations.</p>\n<p>The paper traces the documentary chain from the earliest written mentions (Trubar, 1575/1577) and the oldest recipe (Valvasor, 1689) through the mid-twentieth-century American community-cookbook literature, analyzed here as survival technology deployed at the point of third-generation transmission failure, and into the commercial and global era: mail-order bakeries as diaspora infrastructure and the 2014 Great British Bake Off technical challenge as the pastry's globalization moment. Every substantive claim carries an explicit epistemic label (Verified / Hypothesis / Open Question / Metaphor), and the isogloss claim is stated with its refutation condition.</p>\n<p>The paper incorporates a July 2026 survey of active United States commercial producers of potica and povitica, maintained as a living census at https://www.poticas.com/makers/.</p>",
+  "cite": "Gonzalez, V. (2026). Potica in America: Naming, Transmission, and the Printed Record of a Diaspora Pastry.\n  Zenodo. https://doi.org/10.5281/zenodo.21302923",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/potica-america-naming-transmission-printed-record/",
+   "headline": "Potica in America: Naming, Transmission, and the Printed Record of a Diaspora Pastry",
+   "url": "https://f-keys.com/papers/potica-america-naming-transmission-printed-record/",
+   "datePublished": "2026-07-11",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.21302923",
+   "sameAs": "https://doi.org/10.5281/zenodo.21302923",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This paper documents the survival of the South Slavic rolled pastry potica/povitica across more than a century in the United States, read through its printed record: community cookbooks, fraternal publications, commercial bakery archives, and mediated recipes. Its principal original claim is that the two dominant American names for the pastry constitute a settlement isogloss &mdash; potica marking communities founded by Slovene migration (Cleveland; Minnesota's Iron Range), povitica marking Croatian-founded communities (Kansas City's Strawberry Hill), with mixed usage in mixed settlements (Butte, Montana) &mdash; so that the pastry's name fossilizes the demography of the 1880&ndash;1930 labor migrations. The paper traces the documentary chain from the earliest written mentions (Trubar, 1575/1577) and the oldest recipe (Valvasor, 1689) through the mid-twentieth-century American community-cookbook literature, analyzed here as survival technology deployed at the point of third-generation transmission failure, and into the commercial and global era: mail-order bakeries as diaspora infrastructure and the 2014 Great British Bake Off technical challenge as the pastry's globalization moment. Every substantive claim carries an explicit epistemic label (Verified / Hypothesis / Open Question / Metaphor), and the isogloss claim is stated with its refutation condition. The paper incorporates a July 2026 survey of active United States commercial producers of potica and povitica, maintained as a living census at https://www.poticas.com/makers/.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/potica-america-naming-transmission-printed-record.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "version-3-1-amendment-document": {
+  "title": "Version 3.1 Amendment Document",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-18 · Technical note · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19644043",
+  "pdf": "/papers/pdf/version-3-1-amendment-document.pdf",
+  "description": "This document specifies all amendments to the Modulign Standard that constitute version 3.1. It is a formal amendment document — not a replacement of the v3.0 specification. All v3.0 provisions not explicitly amended remain in force. The v3.1 complete specification incorpor",
+  "abstract": "<p>This document specifies all amendments to the Modulign Standard that constitute version 3.1. It is a formal amendment document — not a replacement of the v3.0 specification. All v3.0 provisions not explicitly amended remain in force. The v3.1 complete specification incorporates all v3.0 provisions together with the amendments herein.</p>\n<p>Version 3.1 was prompted by three categories of finding:</p>\n<p>First: Empirical inter-rater reliability data (Gonzalez, V. 2026g, DOI: 10.5281/zenodo.19643322) revealed systematic disagreement at a domain boundary that the v3.0 specification did not explicitly define. Cross-reference with operational registry data confirmed that two domain codes — ENV and BIO — were operationally implemented and classifying live observations but were absent from the formal v3.0 domain taxonomy. This amendment formalises those domains retroactively.</p>\n<p>Second: The v3.0 specification and companion papers contained inline version strings (\"v3.0\", \"Version 3.0\", \"Modulign Standard v3.0\") in running prose, creating a maintenance burden. Version 3.1 removes all inline versioning from running text. The Standard is henceforth referred to in prose as \"the Modulign Standard\" without version qualification. Version strings appear only in document headers, footers, and the canonical version history table.</p>\n<p>Third: The sensorhetero companion paper (Gonzalez, V. 2026d) contained an internal inconsistency in its segment cardinality table, which listed nine domains excluding ENV and BIO while the domain coverage table in the same paper listed ENV and BIO among the active domains. This amendment resolves that inconsistency by formalising ENV and BIO. A v1.0.1 errata note is appended to the sensorhetero paper.</p>",
+  "cite": "Gonzalez, V. (2026). Version 3.1 Amendment Document.\n  Zenodo. https://doi.org/10.5281/zenodo.19644043",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/version-3-1-amendment-document/",
+   "headline": "Version 3.1 Amendment Document",
+   "url": "https://f-keys.com/papers/version-3-1-amendment-document/",
+   "datePublished": "2026-04-18",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19644043",
+   "sameAs": "https://doi.org/10.5281/zenodo.19644043",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "This document specifies all amendments to the Modulign Standard that constitute version 3.1. It is a formal amendment document &mdash; not a replacement of the v3.0 specification. All v3.0 provisions not explicitly amended remain in force. The v3.1 complete specification incorporates all v3.0 provisions together with the amendments herein. Version 3.1 was prompted by three categories of finding: First: Empirical inter-rater reliability data (Gonzalez, V. 2026g, DOI: 10.5281/zenodo.19643322) revealed systematic disagreement at a domain boundary that the v3.0 specification did not explicitly define. Cross-reference with operational registry data confirmed that two domain codes &mdash; ENV and BIO &mdash; were operationally implemented and classifying live observations but were absent from the formal v3.0 domain taxonomy. This amendment formalises those domains retroactively. Second: The v3.0 specification and companion papers contained inline version strings (\"v3.0\", \"Version 3.0\", \"Modulign Standard v3.0\") in running prose, creating a maintenance burden. Version 3.1 removes all inline versioning from running text. The Standard is henceforth referred to in prose as \"the Modulign Standard\" without version qualification. Version strings appear only in document headers, footers, and the canonical version history table. Third: The sensorhetero companion paper (Gonzalez, V. 2026d) contained an internal inconsistency in its segment cardinality table, which listed nine domains excluding ENV and BIO while the domain coverage table in the same paper listed ENV and BIO among the active domains. This amendment resolves that inconsistency by formalising ENV and BIO. A v1.0.1 errata note is appended to the sensorhetero paper.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/version-3-1-amendment-document.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ },
+ "public-commitment-document": {
+  "title": "Public Commitment Document",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-04-13 · Working paper · CC-BY-4.0",
+  "doi": "10.5281/zenodo.19559689",
+  "pdf": "/papers/pdf/public-commitment-document.pdf",
+  "description": "Modulign is a classification standard — a grammar for assigning addresses to observable phenomena. It does not operate cameras. It does not collect surveillance footage. It does not monitor individuals. It does not build profiles of people's movements, behaviors, or associations.",
+  "abstract": "<p>Modulign is a classification standard — a grammar for assigning addresses to observable phenomena. It does not operate cameras. It does not collect surveillance footage. It does not monitor individuals. It does not build profiles of people's movements, behaviors, or associations.</p>",
+  "cite": "Gonzalez, V. (2026). Public Commitment Document.\n  Zenodo. https://doi.org/10.5281/zenodo.19559689",
+  "ld": {
+   "@context": "https://schema.org",
+   "@type": "ScholarlyArticle",
+   "@id": "https://f-keys.com/papers/public-commitment-document/",
+   "headline": "Public Commitment Document",
+   "url": "https://f-keys.com/papers/public-commitment-document/",
+   "datePublished": "2026-04-13",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "identifier": "https://doi.org/10.5281/zenodo.19559689",
+   "sameAs": "https://doi.org/10.5281/zenodo.19559689",
+   "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+   },
+   "abstract": "Modulign is a classification standard — a grammar for assigning addresses to observable phenomena. It does not operate cameras. It does not collect surveillance footage. It does not monitor individuals. It does not build profiles of people's movements, behaviors, or associations.",
+   "isPartOf": {
+    "@type": "Collection",
+    "name": "F-Keys papers",
+    "url": "https://f-keys.com/papers/"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://f-keys.com/papers/pdf/public-commitment-document.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  }
+ }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On — Vince Gonzalez</title>
+<meta name="description" content="Separating a theorem&#x27;s statement dependencies from its proof dependencies bounds how much classical dependence a formal library could shed. Across Mathlib, 13.1% of theorems have a choice-free statement and a choice-dependent proof; nothing outside that band can be removed under">
+<meta name="author" content="Vince Gonzalez">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epistemend.org/papers/eligibility-discriminates-among-theorems-not-among/">
+<link rel="stylesheet" href="/assets/mac.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://epistemend.org/papers/eligibility-discriminates-among-theorems-not-among/",
+  "headline": "Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On",
+  "url": "https://epistemend.org/papers/eligibility-discriminates-among-theorems-not-among/",
+  "datePublished": "2026-08-11",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "identifier": "https://doi.org/10.5281/zenodo.21884471",
+  "sameAs": "https://doi.org/10.5281/zenodo.21884471",
+  "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+  },
+  "abstract": "Separating a theorem's statement dependencies from its proof dependencies bounds how much classical dependence a formal library could shed. Across Mathlib, 13.1% of theorems have a choice-free statement and a choice-dependent proof; nothing outside that band can be removed under any argument. The measure is informative because most theorems fail it: 78.6% of the theorems that reach Classical.choice are bound by what they say. This note reports that the same measure stops discriminating exactly where it would be used. Runs of constants that dominate the same theorems are collapsed into single sites, each named by one of its members (&sect;2). Applied to the 327,981 sites that dominate those theorems in the dependency graph, 22.88% are eligible overall, but the rate is not uniform in the thing that matters. Among sites dominating a single theorem it is 16.04%. Among sites dominating two or more it is above 99%, rising monotonically with size, and among the 25 sites dominating 500 theorems or more it is 100%. The transition is a cliff between one and two, not a gradient. A site that is load-bearing for more than one theorem is eligible with near-certainty, so eligibility cannot be used to choose which load-bearing site to attack. The reason is structural. A constant many theorems route through is a general-purpose lemma or instance, general-purpose declarations are stated in general terms, and general terms are choice-free. The property that makes a constant important is the property that makes it eligible. The clearest witness sits at the top of the ranking: Classical.propDecidable, whose type Decidable a is choice-free, is therefore eligible, dominates 91,858 theorems, and cannot be made constructive, because deciding an arbitrary proposition is the classical assumption. This is a negative result about the measure, not about the constants. It does not say the eligible sit",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Epistemend papers",
+    "url": "https://epistemend.org/papers/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://epistemend.org/papers/pdf/eligibility-discriminates-among-theorems-not-among.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<div class="menubar">
+  <span class="mark chicago">&#8251;</span>
+  <a class="chicago" href="/">Epistemend</a>
+  <a class="on" href="/papers/">Papers</a>
+  <a href="/programs/">Programs</a>
+  <a href="/measurement/">Measurement</a>
+  <a href="/record/">Record</a>
+  <a href="/cv/">CV</a>
+  <span class="right chicago">Research</span>
+</div>
+<div class="desktop">
+  <section class="win wide" aria-label="Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On">
+  <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="title chicago">Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On</span></div>
+  <div class="body"><div class="doc paper">
+<h1>Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On</h1>
+<p class="by">Vince Gonzalez ·
+<a href="https://orcid.org/0009-0005-3640-014X">ORCID 0009-0005-3640-014X</a> ·
+2026-08-11 · Preprint · CC-BY-4.0</p>
+<nav class="jump" aria-label="This paper">
+<a href="/papers/pdf/eligibility-discriminates-among-theorems-not-among.pdf">Read the PDF</a>
+<a href="https://doi.org/10.5281/zenodo.21884471" rel="noopener">DOI: 10.5281/zenodo.21884471</a>
+<a href="/papers/">All papers</a>
+</nav>
+<h2>Abstract</h2>
+<p>Separating a theorem's statement dependencies from its proof dependencies bounds how much classical dependence a formal library could shed. Across Mathlib, 13.1% of theorems have a choice-free statement and a choice-dependent proof; nothing outside that band can be removed under any argument. The measure is informative because most theorems fail it: 78.6% of the theorems that reach Classical.choice are bound by what they say.</p>
+<p>This note reports that the same measure stops discriminating exactly where it would be used. Runs of constants that dominate the same theorems are collapsed into single sites, each named by one of its members (&sect;2). Applied to the 327,981 sites that dominate those theorems in the dependency graph, 22.88% are eligible overall, but the rate is not uniform in the thing that matters. Among sites dominating a single theorem it is 16.04%. Among sites dominating two or more it is above 99%, rising monotonically with size, and among the 25 sites dominating 500 theorems or more it is 100%.</p>
+<p>The transition is a cliff between one and two, not a gradient. A site that is load-bearing for more than one theorem is eligible with near-certainty, so eligibility cannot be used to choose which load-bearing site to attack.</p>
+<p>The reason is structural. A constant many theorems route through is a general-purpose lemma or instance, general-purpose declarations are stated in general terms, and general terms are choice-free. The property that makes a constant important is the property that makes it eligible. The clearest witness sits at the top of the ranking: Classical.propDecidable, whose type Decidable a is choice-free, is therefore eligible, dominates 91,858 theorems, and cannot be made constructive, because deciding an arbitrary proposition is the classical assumption.</p>
+<p>This is a negative result about the measure, not about the constants. It does not say the eligible sites are unfixable; it says the test does not separate the fixable from the unfixable at the level where a repair would be chosen.</p>
+<p>Measured on Lean 4.32.1 with Mathlib v4.32.1. The reproduction archive recomputes every table from bundled data with no Lean toolchain.</p>
+<h2>Cite it</h2>
+<pre>Gonzalez, V. (2026). Eligibility Discriminates Among Theorems and Not Among the Constants They Rest On.
+  Zenodo. https://doi.org/10.5281/zenodo.21884471</pre>
+<p class="back">The business &mdash; software, websites and the tools that check them &mdash; is at <a href="https://f-keys.com" rel="noopener">f-keys.com</a>.</p>
+</div></div>
+</section>
+</div>
+</body>
+</html>

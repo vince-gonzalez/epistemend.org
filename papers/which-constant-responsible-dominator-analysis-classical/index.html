@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib — Vince Gonzalez</title>
+<meta name="description" content="61.2% of Mathlib&#x27;s theorems depend on Classical.choice. Asking which constant is responsible for that dependence is a different question from asking which constants a proof touches, and the two answers differ by a factor of 58 on the first case examined: 116,766 theorems reach th">
+<meta name="author" content="Vince Gonzalez">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epistemend.org/papers/which-constant-responsible-dominator-analysis-classical/">
+<link rel="stylesheet" href="/assets/mac.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://epistemend.org/papers/which-constant-responsible-dominator-analysis-classical/",
+  "headline": "Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib",
+  "url": "https://epistemend.org/papers/which-constant-responsible-dominator-analysis-classical/",
+  "datePublished": "2026-08-11",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "identifier": "https://doi.org/10.5281/zenodo.21883963",
+  "sameAs": "https://doi.org/10.5281/zenodo.21883963",
+  "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+  },
+  "abstract": "61.2% of Mathlib's theorems depend on Classical.choice. Asking which constant is responsible for that dependence is a different question from asking which constants a proof touches, and the two answers differ by a factor of 58 on the first case examined: 116,766 theorems reach the order lemma lt_or_eq_of_le, and 2,018 would stop being classical if it were rebuilt constructively. The rest have another route. The distinction is exactly dominance. In the dependency graph reversed and rooted at the axiom, severing a constant frees precisely the theorems it dominates, so one dominator tree answers for all 766,564 constants what a separate reachability computation answers for one. Built with the iterative algorithm of Cooper, Harvey and Kennedy, it converges in three passes and reproduces six independently computed severing counts exactly. Two results follow. First, 60.1% of classically dependent theorems have no responsible constant at all: their immediate dominator is the axiom itself, so no single declaration gates them and no local repair can reach them. Second, the 39.9% that do have one concentrate in a way that a mathematics library is not usually described in. Outside classical logic itself, the largest sites are a functor category instance (5,271 theorems), hash-map well-formedness in the standard library (4,899), the powerset Boolean algebra (3,430) and string-to-list conversion (1,111). Classical dependence in Mathlib accumulates in its infrastructure rather than in its mathematics. The dominator construction is standard and is used this way in memory profilers and bundle-size tooling; what appears to be new is its application to a proof-dependency graph rooted at an axiom, and the reading of the resulting subtree sizes as removability weights. Measured on Lean 4.3",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Epistemend papers",
+    "url": "https://epistemend.org/papers/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://epistemend.org/papers/pdf/which-constant-responsible-dominator-analysis-classical.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<div class="menubar">
+  <span class="mark chicago">&#8251;</span>
+  <a class="chicago" href="/">Epistemend</a>
+  <a class="on" href="/papers/">Papers</a>
+  <a href="/programs/">Programs</a>
+  <a href="/measurement/">Measurement</a>
+  <a href="/record/">Record</a>
+  <a href="/cv/">CV</a>
+  <span class="right chicago">Research</span>
+</div>
+<div class="desktop">
+  <section class="win wide" aria-label="Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib">
+  <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="title chicago">Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib</span></div>
+  <div class="body"><div class="doc paper">
+<h1>Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib</h1>
+<p class="by">Vince Gonzalez ·
+<a href="https://orcid.org/0009-0005-3640-014X">ORCID 0009-0005-3640-014X</a> ·
+2026-08-11 · Preprint · CC-BY-4.0</p>
+<nav class="jump" aria-label="This paper">
+<a href="/papers/pdf/which-constant-responsible-dominator-analysis-classical.pdf">Read the PDF</a>
+<a href="https://doi.org/10.5281/zenodo.21883963" rel="noopener">DOI: 10.5281/zenodo.21883963</a>
+<a href="/papers/">All papers</a>
+</nav>
+<h2>Abstract</h2>
+<p>61.2% of Mathlib's theorems depend on Classical.choice. Asking which constant is responsible for that dependence is a different question from asking which constants a proof touches, and the two answers differ by a factor of 58 on the first case examined: 116,766 theorems reach the order lemma lt_or_eq_of_le, and 2,018 would stop being classical if it were rebuilt constructively. The rest have another route.</p>
+<p>The distinction is exactly dominance. In the dependency graph reversed and rooted at the axiom, severing a constant frees precisely the theorems it dominates, so one dominator tree answers for all 766,564 constants what a separate reachability computation answers for one. Built with the iterative algorithm of Cooper, Harvey and Kennedy, it converges in three passes and reproduces six independently computed severing counts exactly.</p>
+<p>Two results follow. First, 60.1% of classically dependent theorems have no responsible constant at all: their immediate dominator is the axiom itself, so no single declaration gates them and no local repair can reach them. Second, the 39.9% that do have one concentrate in a way that a mathematics library is not usually described in. Outside classical logic itself, the largest sites are a functor category instance (5,271 theorems), hash-map well-formedness in the standard library (4,899), the powerset Boolean algebra (3,430) and string-to-list conversion (1,111). Classical dependence in Mathlib accumulates in its infrastructure rather than in its mathematics.</p>
+<p>The dominator construction is standard and is used this way in memory profilers and bundle-size tooling; what appears to be new is its application to a proof-dependency graph rooted at an axiom, and the reading of the resulting subtree sizes as removability weights.</p>
+<p>Measured on Lean 4.32.1 with Mathlib v4.32.1: 766,564 declarations, 29,469,817 dependency edges. The pipeline is validated against the author's previously published figures before any new number is reported, reproducing 324,510 theorems reaching Classical.choice against a published 324,808, and the eligibility ceiling at 13.1%.</p>
+<p>The reproduction archive recomputes every table from bundled data with no Lean toolchain; the Lean sources that regenerate the graph are included.</p>
+<h2>Cite it</h2>
+<pre>Gonzalez, V. (2026). Which Constant Is Responsible? Dominator Analysis of Classical Dependence in Mathlib.
+  Zenodo. https://doi.org/10.5281/zenodo.21883963</pre>
+<p class="back">The business &mdash; software, websites and the tools that check them &mdash; is at <a href="https://f-keys.com" rel="noopener">f-keys.com</a>.</p>
+</div></div>
+</section>
+</div>
+</body>
+</html>

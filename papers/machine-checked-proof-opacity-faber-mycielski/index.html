@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A machine-checked proof of opacity for a Faber–Mycielski barrier — Vince Gonzalez</title>
+<meta name="description" content="An opaque set for the unit disc is a set meeting every straight line that meets the disc. I report a formal verification, in Lean 4 with mathlib, that the three-piece Faber–Mycielski barrier is opaque. The main theorem barrier_isOpaque is proved with no sorry and depends on">
+<meta name="author" content="Vince Gonzalez">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epistemend.org/papers/machine-checked-proof-opacity-faber-mycielski/">
+<link rel="stylesheet" href="/assets/mac.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://epistemend.org/papers/machine-checked-proof-opacity-faber-mycielski/",
+  "headline": "A machine-checked proof of opacity for a Faber–Mycielski barrier",
+  "url": "https://epistemend.org/papers/machine-checked-proof-opacity-faber-mycielski/",
+  "datePublished": "2026-07-30",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "identifier": "https://doi.org/10.5281/zenodo.21701338",
+  "sameAs": "https://doi.org/10.5281/zenodo.21701338",
+  "author": {
+    "@type": "Person",
+    "name": "Vince Gonzalez",
+    "identifier": "https://orcid.org/0009-0005-3640-014X",
+    "sameAs": "https://orcid.org/0009-0005-3640-014X"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "F-Keys",
+    "url": "https://f-keys.com/"
+  },
+  "abstract": "An opaque set for the unit disc is a set meeting every straight line that meets the disc. I report a formal verification, in Lean 4 with mathlib, that the three-piece Faber&ndash;Mycielski barrier is opaque. The main theorem barrier_isOpaque is proved with no sorry and depends only on the three standard axioms propext, Classical.choice, Quot.sound; in particular the axiom audit shows no sorryAx, so no gap remains anywhere in its dependency tree. The formalization is conditional in one explicit and deliberate respect: the two chord parameters enter as hypotheses (the feet lie on their chords), certified externally by interval arithmetic rather than inside the kernel. I am aware of no prior formalization of an opaque-set result &mdash; a search of the Archive of Formal Proofs topic listings, mathlib, and public Lean/Coq/Isabelle repositories found none &mdash; and I claim no new bound and no optimality here, only that a specific classical opacity argument now has a machine-checked proof. The reduction underlying it is formalized for an arbitrary subset of the plane, not merely the disc, so it applies unchanged to squares, polygons and any other body.",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Epistemend papers",
+    "url": "https://epistemend.org/papers/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://epistemend.org/papers/pdf/machine-checked-proof-opacity-faber-mycielski.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<div class="menubar">
+  <span class="mark chicago">&#8251;</span>
+  <a class="chicago" href="/">Epistemend</a>
+  <a class="on" href="/papers/">Papers</a>
+  <a href="/programs/">Programs</a>
+  <a href="/measurement/">Measurement</a>
+  <a href="/record/">Record</a>
+  <a href="/cv/">CV</a>
+  <span class="right chicago">Research</span>
+</div>
+<div class="desktop">
+  <section class="win wide" aria-label="A machine-checked proof of opacity for a Faber–Mycielski barrier">
+  <div class="titlebar"><span class="closebox" aria-hidden="true"></span><span class="title chicago">A machine-checked proof of opacity for a Faber–Mycielski barrier</span></div>
+  <div class="body"><div class="doc paper">
+<h1>A machine-checked proof of opacity for a Faber–Mycielski barrier</h1>
+<p class="by">Vince Gonzalez ·
+<a href="https://orcid.org/0009-0005-3640-014X">ORCID 0009-0005-3640-014X</a> ·
+2026-07-30 · Preprint · CC-BY-4.0</p>
+<nav class="jump" aria-label="This paper">
+<a href="/papers/pdf/machine-checked-proof-opacity-faber-mycielski.pdf">Read the PDF</a>
+<a href="https://doi.org/10.5281/zenodo.21701338" rel="noopener">DOI: 10.5281/zenodo.21701338</a>
+<a href="/papers/">All papers</a>
+</nav>
+<h2>Abstract</h2>
+<p>An opaque set for the unit disc is a set meeting every straight line that meets the disc. I report a formal verification, in Lean 4 with mathlib, that the three-piece Faber–Mycielski barrier is opaque. The main theorem barrier_isOpaque is proved with no sorry and depends only on the three standard axioms propext, Classical.choice, Quot.sound; in particular the axiom audit shows no sorryAx, so no gap remains anywhere in its dependency tree. The formalization is conditional in one explicit and deliberate respect: the two chord parameters enter as hypotheses (the feet lie on their chords), certified externally by interval arithmetic rather than inside the kernel. I am aware of no prior formalization of an opaque-set result — a search of the Archive of Formal Proofs topic listings, mathlib, and public Lean/Coq/Isabelle repositories found none — and I claim no new bound and no optimality here, only that a specific classical opacity argument now has a machine-checked proof. The reduction underlying it is formalized for an arbitrary subset of the plane, not merely the disc, so it applies unchanged to squares, polygons and any other body.</p>
+<h2>Cite it</h2>
+<pre>Gonzalez, V. (2026). A machine-checked proof of opacity for a Faber–Mycielski barrier.
+ Zenodo. https://doi.org/10.5281/zenodo.21701338</pre>
+<p class="back">The business &mdash; software, websites and the tools that check them &mdash; is at <a href="https://f-keys.com" rel="noopener">f-keys.com</a>.</p>
+</div></div>
+</section>
+</div>
+</body>
+</html>
