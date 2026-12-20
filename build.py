@@ -34,7 +34,7 @@ NAME = "Vince Gonzalez"
 # (label, href, menu-key, gloss in the contents list)
 MENU = [
     ("Epistemend", "/", "home", ""),
-    ("Voynich", "/voynich/", "voynich", "An alphabet for a book nobody can read"),
+    ("Voynich", "/voynich/", "voynich", "The signs, their names and how to type them"),
     ("Papers", "/papers/", "papers", "The deposited work"),
     ("Programs", "/programs/", "programs", "The research behind the papers"),
     ("Measurement", "/measurement/", "measurement", "What the platform actually does"),
@@ -129,55 +129,41 @@ def voynich_page():
             families[family] = []
             order.append(family)
         families[family].append(
-            '<li><span class="gz" aria-hidden="true">%s</span>'
-            '<span class="n">%s</span><code>%s</code></li>'
-            % (esc(keys), esc(name), esc(keys)))
+            '<li><button type="button" data-k="%s" data-n="%s">'
+            '<span class="gz" aria-hidden="true">%s</span>'
+            '<span class="n">%s</span><code>%s</code></button></li>'
+            % (esc(keys), esc(name), esc(keys), esc(name), esc(keys)))
     tables = "\n".join('<h3>%s</h3>\n<ul class="signs">\n%s\n</ul>'
                        % (esc(fam), "\n".join(families[fam])) for fam in order)
-    tries = "\n".join('<button class="btn" type="button" data-say="%s">%s</button>'
-                      % (esc(t), esc(t)) for t in
-                      ("hello world", "not a recipe", "send help"))
     inner = """<div class="doc">
 <p class="kicker">The Gonzalez Voynich Alphabet</p>
-<h1>Write in the script nobody can read</h1>
-<div id="vgift" hidden>
-<p>Someone wrote you this.</p>
-<button class="btn main" id="vreveal" type="button">What does it say?</button>
-</div>
-<div class="maker">
+<h1>The signs of the Voynich manuscript, named and typed</h1>
 %s
-<label for="vtext">Your words</label>
-<textarea id="vtext" rows="2" maxlength="140" spellcheck="false"></textarea>
-<div class="vrow"><span class="try">Or try</span>
-%s
-</div>
-</div>
+<label for="vtext">Type, or press a sign in the table below</label>
+<textarea id="vtext" class="gz" rows="2" maxlength="140" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
 <canvas id="vpic" width="1200" height="675" role="img" aria-label="A line of Voynich signs."></canvas>
-<div class="maker">
 <div class="vrow">
 <button class="btn main" id="vcopy" type="button">Copy picture</button>
 <button class="btn" id="vshare" type="button" hidden>Share picture</button>
 <button class="btn" id="vsave" type="button">Save picture</button>
-<button class="btn" id="vpost" type="button">Open a post on X</button>
-<button class="btn" id="valt" type="button">Copy image description</button>
+<button class="btn" id="vlink" type="button">Copy link</button>
 </div>
 <div class="vrow">
 <label><input type="checkbox" id="vdark"> Dark picture</label>
-<label><input type="checkbox" id="vexact"> Type exact signs</label>
-</div>
 </div>
 <p id="vsay" role="status"></p>
-<p class="note">This spells your words by shape. It is not a translation.
-Nobody has a confirmed one. The letters b, d and w, and the figures 0, 1 and 6, have no key
-of their own, so they borrow the nearest shape. Nothing you type is sent to this
-site or stored.</p>
+<p class="note">The keys follow shape, not sound. English typed here is not turned
+into Voynich; a letter that no sign looks like types nothing. Nothing you type is
+sent to this site or stored.</p>
 
 <h2>What it is</h2>
-<p>The Voynich manuscript (Yale University, Beinecke MS&nbsp;408) is written in a
-script that has not been read. Anyone who wants to write about it needs a way to
-name its signs, type them and print them. The alphabet does those three things.
-Each of its 87 signs is named by the pen strokes it is made of, and typed with
-the key it looks most like. It takes no position on what the signs stand for.</p>
+<p>A way to name, type and print the signs of Yale University&rsquo;s Beinecke
+MS&nbsp;408. A name is the sign&rsquo;s pen strokes, read left to right and top to
+bottom: Ring-minim is a ring and a minim, Stem-crook a stem and a crook, and a
+gallows can stand on a bench.</p>
+<p>It describes shapes. It does not say what any sign means or how it sounds, or
+that two signs drawn apart meant different things. Rare signs may still turn up,
+and the set can grow. It is not a transcription and not a reading.</p>
 <nav class="jump" aria-label="Get the alphabet">
 <a href="/papers/gonzalez-voynich-alphabet/">The paper</a>
 <a href="%s" rel="noopener">The free font, Gonzaleph</a>
@@ -186,26 +172,27 @@ the key it looks most like. It takes no position on what the signs stand for.</p
 </nav>
 
 <h2>The 87 signs</h2>
-<p>Each sign, its name, and what to type with &ldquo;Type exact signs&rdquo; on,
-or in any program with the font installed.</p>
+<p>Each sign, its name and what to type. Some take one key; the joined ones are
+typed as their parts. Press a sign to add it above. The extended gallows, which
+stretch across other signs, can be typed but are not counted here.</p>
 %s
 <p class="note">The font is under the <a href="/voynich/OFL.txt">SIL Open Font
 License 1.1</a>. The tables are CC&nbsp;BY&nbsp;4.0.</p>
 %s
-</div>""" % (initial("intro", "Type anything. The page draws it in the signs of "
-                     "the Voynich manuscript, as a picture you can post anywhere."),
-             tries, GVA_FONT, GVA_DOI, GVA_DOI, tables, back())
-    return shell("Write in Voynich — the Gonzalez Voynich Alphabet",
-                 "Type anything and get it drawn in the signs of the Voynich "
-                 "manuscript. 87 signs named by their pen strokes, a free font, "
-                 "and no claim about what any of them mean.",
+</div>""" % (initial("intro", "Set the signs on a page, then copy the picture "
+                     "or the link."),
+             GVA_FONT, GVA_DOI, GVA_DOI, tables, back())
+    return shell("The Gonzalez Voynich Alphabet — signs, names and keys",
+                 "A working alphabet for the script of the Voynich manuscript: 87 "
+                 "signs named by their pen strokes and typed by their shape, with a "
+                 "free font. No reading is proposed.",
                  "voynich", leaf("The Gonzalez Voynich Alphabet", inner),
                  head=VOYNICH_JS + CARD)
 
 
 # The preview a shared link shows.
-CARD = """<meta property="og:title" content="Write in the script nobody can read">
-<meta property="og:description" content="Type anything. Get it drawn in the signs of the Voynich manuscript.">
+CARD = """<meta property="og:title" content="The Gonzalez Voynich Alphabet">
+<meta property="og:description" content="87 signs, named by their pen strokes and typed by their shape. No reading is proposed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://epistemend.org/voynich/">
 <meta property="og:image" content="https://epistemend.org/assets/voynich-card.png">
@@ -222,22 +209,17 @@ def landing():
     feature = leaf("The Gonzalez Voynich Alphabet", """<div class="doc">
 <p class="kicker">The Gonzalez Voynich Alphabet</p>
 <h2 class="feature">An alphabet for a book nobody can read</h2>
-<p class="specimen gz" id="vshow" aria-hidden="true">%s</p>
+<p class="specimen gz" aria-hidden="true">%s</p>
 %s
-<form class="vform" id="vgate" action="/voynich/">
-<label for="vname">Write your name in it</label>
-<input id="vname" type="text" maxlength="140" autocomplete="off" spellcheck="false">
-<button class="btn main" type="submit">Make the picture</button>
-</form>
 <nav class="jump" aria-label="The alphabet">
-<a href="/voynich/">The alphabet</a>
+<a href="/voynich/">See the signs and type them</a>
 <a href="/papers/gonzalez-voynich-alphabet/">The paper</a>
 <a href="%s" rel="noopener">The free font</a>
 </nav>
-</div>""" % (esc(GVA_LINE), initial("lede", """The Voynich manuscript is about six
-hundred years old, and no one has read a word of it. This alphabet gives each of
-its signs a name and a key. It has 87 signs, named by their pen strokes, and no
-sound or meaning is claimed for any of them."""), GVA_FONT))
+</div>""" % (esc(GVA_LINE), initial("lede", """The script of the Voynich manuscript
+has not been read. This is a working alphabet for it: 87 signs, each named by the
+pen strokes it is made of and typed by its shape. It names shapes. It does not
+read them."""), GVA_FONT))
     body = feature + "\n" + leaf("About the Author", """<div class="doc">
 <p class="kicker">About the Author</p>
 <h1>Vince Gonzalez</h1>
@@ -263,7 +245,7 @@ itself?</em>"""), contents, back()))
                  "formal mathematics, certified bounds in discrete geometry, formal "
                  "epistemology, colour-vision methodology, and the Gonzalez Voynich "
                  "Alphabet. Open access, every work with a DOI.",
-                 "home", body, head=VOYNICH_JS)
+                 "home", body)
 
 
 # ------------------------------------------------------------ papers

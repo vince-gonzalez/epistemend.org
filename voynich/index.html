@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Write in Voynich — the Gonzalez Voynich Alphabet</title>
-<meta name="description" content="Type anything and get it drawn in the signs of the Voynich manuscript. 87 signs named by their pen strokes, a free font, and no claim about what any of them mean.">
+<title>The Gonzalez Voynich Alphabet — signs, names and keys</title>
+<meta name="description" content="A working alphabet for the script of the Voynich manuscript: 87 signs named by their pen strokes and typed by their shape, with a free font. No reading is proposed.">
 <meta name="author" content="Vince Gonzalez">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://epistemend.org/voynich/">
 <link rel="stylesheet" href="/assets/vellum.css">
 <script src="/assets/voynich.js" defer></script>
-<meta property="og:title" content="Write in the script nobody can read">
-<meta property="og:description" content="Type anything. Get it drawn in the signs of the Voynich manuscript.">
+<meta property="og:title" content="The Gonzalez Voynich Alphabet">
+<meta property="og:description" content="87 signs, named by their pen strokes and typed by their shape. No reading is proposed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://epistemend.org/voynich/">
 <meta property="og:image" content="https://epistemend.org/assets/voynich-card.png">
@@ -35,47 +35,33 @@
 <span class="prick" aria-hidden="true"></span>
 <div class="doc">
 <p class="kicker">The Gonzalez Voynich Alphabet</p>
-<h1>Write in the script nobody can read</h1>
-<div id="vgift" hidden>
-<p>Someone wrote you this.</p>
-<button class="btn main" id="vreveal" type="button">What does it say?</button>
-</div>
-<div class="maker">
-<div class="hang"><span class="flourish" aria-hidden="true"></span><p class="intro initial">Type anything. The page draws it in the signs of the Voynich manuscript, as a picture you can post anywhere.</p></div>
-<label for="vtext">Your words</label>
-<textarea id="vtext" rows="2" maxlength="140" spellcheck="false"></textarea>
-<div class="vrow"><span class="try">Or try</span>
-<button class="btn" type="button" data-say="hello world">hello world</button>
-<button class="btn" type="button" data-say="not a recipe">not a recipe</button>
-<button class="btn" type="button" data-say="send help">send help</button>
-</div>
-</div>
+<h1>The signs of the Voynich manuscript, named and typed</h1>
+<div class="hang"><span class="flourish" aria-hidden="true"></span><p class="intro initial">Set the signs on a page, then copy the picture or the link.</p></div>
+<label for="vtext">Type, or press a sign in the table below</label>
+<textarea id="vtext" class="gz" rows="2" maxlength="140" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
 <canvas id="vpic" width="1200" height="675" role="img" aria-label="A line of Voynich signs."></canvas>
-<div class="maker">
 <div class="vrow">
 <button class="btn main" id="vcopy" type="button">Copy picture</button>
 <button class="btn" id="vshare" type="button" hidden>Share picture</button>
 <button class="btn" id="vsave" type="button">Save picture</button>
-<button class="btn" id="vpost" type="button">Open a post on X</button>
-<button class="btn" id="valt" type="button">Copy image description</button>
+<button class="btn" id="vlink" type="button">Copy link</button>
 </div>
 <div class="vrow">
 <label><input type="checkbox" id="vdark"> Dark picture</label>
-<label><input type="checkbox" id="vexact"> Type exact signs</label>
-</div>
 </div>
 <p id="vsay" role="status"></p>
-<p class="note">This spells your words by shape. It is not a translation.
-Nobody has a confirmed one. The letters b, d and w, and the figures 0, 1 and 6, have no key
-of their own, so they borrow the nearest shape. Nothing you type is sent to this
-site or stored.</p>
+<p class="note">The keys follow shape, not sound. English typed here is not turned
+into Voynich; a letter that no sign looks like types nothing. Nothing you type is
+sent to this site or stored.</p>
 
 <h2>What it is</h2>
-<p>The Voynich manuscript (Yale University, Beinecke MS&nbsp;408) is written in a
-script that has not been read. Anyone who wants to write about it needs a way to
-name its signs, type them and print them. The alphabet does those three things.
-Each of its 87 signs is named by the pen strokes it is made of, and typed with
-the key it looks most like. It takes no position on what the signs stand for.</p>
+<p>A way to name, type and print the signs of Yale University&rsquo;s Beinecke
+MS&nbsp;408. A name is the sign&rsquo;s pen strokes, read left to right and top to
+bottom: Ring-minim is a ring and a minim, Stem-crook a stem and a crook, and a
+gallows can stand on a bench.</p>
+<p>It describes shapes. It does not say what any sign means or how it sounds, or
+that two signs drawn apart meant different things. Rare signs may still turn up,
+and the set can grow. It is not a transcription and not a reading.</p>
 <nav class="jump" aria-label="Get the alphabet">
 <a href="/papers/gonzalez-voynich-alphabet/">The paper</a>
 <a href="https://github.com/vince-gonzalez/gonzaleph" rel="noopener">The free font, Gonzaleph</a>
@@ -84,115 +70,116 @@ the key it looks most like. It takes no position on what the signs stand for.</p
 </nav>
 
 <h2>The 87 signs</h2>
-<p>Each sign, its name, and what to type with &ldquo;Type exact signs&rdquo; on,
-or in any program with the font installed.</p>
+<p>Each sign, its name and what to type. Some take one key; the joined ones are
+typed as their parts. Press a sign to add it above. The extended gallows, which
+stretch across other signs, can be typed but are not counted here.</p>
 <h3>Rounds and hooks</h3>
 <ul class="signs">
-<li><span class="gz" aria-hidden="true">o</span><span class="n">Ring</span><code>o</code></li>
-<li><span class="gz" aria-hidden="true">a</span><span class="n">Ring-minim</span><code>a</code></li>
-<li><span class="gz" aria-hidden="true">9</span><span class="n">Ring-tail</span><code>9</code></li>
-<li><span class="gz" aria-hidden="true">8</span><span class="n">Ring-loop</span><code>8</code></li>
-<li><span class="gz" aria-hidden="true">j</span><span class="n">Slant-ring-loop</span><code>j</code></li>
-<li><span class="gz" aria-hidden="true">O</span><span class="n">Ring-bar</span><code>O</code></li>
-<li><span class="gz" aria-hidden="true">o^9</span><span class="n">Ring-bar-ring-tail</span><code>o^9</code></li>
-<li><span class="gz" aria-hidden="true">an</span><span class="n">Ring-minim-flick</span><code>an</code></li>
-<li><span class="gz" aria-hidden="true">e</span><span class="n">Hook</span><code>e</code></li>
-<li><span class="gz" aria-hidden="true">C</span><span class="n">Backhook</span><code>C</code></li>
-<li><span class="gz" aria-hidden="true">E</span><span class="n">Hook-hook</span><code>E</code></li>
-<li><span class="gz" aria-hidden="true">S</span><span class="n">Hook-backhook</span><code>S</code></li>
-<li><span class="gz" aria-hidden="true">4e</span><span class="n">Eye-hook</span><code>4e</code></li>
-<li><span class="gz" aria-hidden="true">q</span><span class="n">Hook-tail-foot</span><code>q</code></li>
+<li><button type="button" data-k="o" data-n="Ring"><span class="gz" aria-hidden="true">o</span><span class="n">Ring</span><code>o</code></button></li>
+<li><button type="button" data-k="a" data-n="Ring-minim"><span class="gz" aria-hidden="true">a</span><span class="n">Ring-minim</span><code>a</code></button></li>
+<li><button type="button" data-k="9" data-n="Ring-tail"><span class="gz" aria-hidden="true">9</span><span class="n">Ring-tail</span><code>9</code></button></li>
+<li><button type="button" data-k="8" data-n="Ring-loop"><span class="gz" aria-hidden="true">8</span><span class="n">Ring-loop</span><code>8</code></button></li>
+<li><button type="button" data-k="j" data-n="Slant-ring-loop"><span class="gz" aria-hidden="true">j</span><span class="n">Slant-ring-loop</span><code>j</code></button></li>
+<li><button type="button" data-k="O" data-n="Ring-bar"><span class="gz" aria-hidden="true">O</span><span class="n">Ring-bar</span><code>O</code></button></li>
+<li><button type="button" data-k="o^9" data-n="Ring-bar-ring-tail"><span class="gz" aria-hidden="true">o^9</span><span class="n">Ring-bar-ring-tail</span><code>o^9</code></button></li>
+<li><button type="button" data-k="an" data-n="Ring-minim-flick"><span class="gz" aria-hidden="true">an</span><span class="n">Ring-minim-flick</span><code>an</code></button></li>
+<li><button type="button" data-k="e" data-n="Hook"><span class="gz" aria-hidden="true">e</span><span class="n">Hook</span><code>e</code></button></li>
+<li><button type="button" data-k="C" data-n="Backhook"><span class="gz" aria-hidden="true">C</span><span class="n">Backhook</span><code>C</code></button></li>
+<li><button type="button" data-k="E" data-n="Hook-hook"><span class="gz" aria-hidden="true">E</span><span class="n">Hook-hook</span><code>E</code></button></li>
+<li><button type="button" data-k="S" data-n="Hook-backhook"><span class="gz" aria-hidden="true">S</span><span class="n">Hook-backhook</span><code>S</code></button></li>
+<li><button type="button" data-k="4e" data-n="Eye-hook"><span class="gz" aria-hidden="true">4e</span><span class="n">Eye-hook</span><code>4e</code></button></li>
+<li><button type="button" data-k="q" data-n="Hook-tail-foot"><span class="gz" aria-hidden="true">q</span><span class="n">Hook-tail-foot</span><code>q</code></button></li>
 </ul>
 <h3>Minims and slants</h3>
 <ul class="signs">
-<li><span class="gz" aria-hidden="true">i</span><span class="n">Minim</span><code>i</code></li>
-<li><span class="gz" aria-hidden="true">n</span><span class="n">Minim-flick</span><code>n</code></li>
-<li><span class="gz" aria-hidden="true">u</span><span class="n">Minim-foot-minim</span><code>u</code></li>
-<li><span class="gz" aria-hidden="true">v</span><span class="n">Peak</span><code>v</code></li>
-<li><span class="gz" aria-hidden="true">x</span><span class="n">Bar-slant-minim</span><code>x</code></li>
-<li><span class="gz" aria-hidden="true">K</span><span class="n">Minim-arm</span><code>K</code></li>
-<li><span class="gz" aria-hidden="true">&gt;</span><span class="n">Slant-slant</span><code>&gt;</code></li>
-<li><span class="gz" aria-hidden="true">7</span><span class="n">Bar-slant-bar</span><code>7</code></li>
-<li><span class="gz" aria-hidden="true">5</span><span class="n">Bar-minim-backhook</span><code>5</code></li>
-<li><span class="gz" aria-hidden="true">R</span><span class="n">Bar-minim-tail</span><code>R</code></li>
-<li><span class="gz" aria-hidden="true">L</span><span class="n">Minim-bar-ring-tail-peak</span><code>L</code></li>
-<li><span class="gz" aria-hidden="true">=</span><span class="n">Bar-step-bar-dot</span><code>=</code></li>
+<li><button type="button" data-k="i" data-n="Minim"><span class="gz" aria-hidden="true">i</span><span class="n">Minim</span><code>i</code></button></li>
+<li><button type="button" data-k="n" data-n="Minim-flick"><span class="gz" aria-hidden="true">n</span><span class="n">Minim-flick</span><code>n</code></button></li>
+<li><button type="button" data-k="u" data-n="Minim-foot-minim"><span class="gz" aria-hidden="true">u</span><span class="n">Minim-foot-minim</span><code>u</code></button></li>
+<li><button type="button" data-k="v" data-n="Peak"><span class="gz" aria-hidden="true">v</span><span class="n">Peak</span><code>v</code></button></li>
+<li><button type="button" data-k="x" data-n="Bar-slant-minim"><span class="gz" aria-hidden="true">x</span><span class="n">Bar-slant-minim</span><code>x</code></button></li>
+<li><button type="button" data-k="K" data-n="Minim-arm"><span class="gz" aria-hidden="true">K</span><span class="n">Minim-arm</span><code>K</code></button></li>
+<li><button type="button" data-k="&gt;" data-n="Slant-slant"><span class="gz" aria-hidden="true">&gt;</span><span class="n">Slant-slant</span><code>&gt;</code></button></li>
+<li><button type="button" data-k="7" data-n="Bar-slant-bar"><span class="gz" aria-hidden="true">7</span><span class="n">Bar-slant-bar</span><code>7</code></button></li>
+<li><button type="button" data-k="5" data-n="Bar-minim-backhook"><span class="gz" aria-hidden="true">5</span><span class="n">Bar-minim-backhook</span><code>5</code></button></li>
+<li><button type="button" data-k="R" data-n="Bar-minim-tail"><span class="gz" aria-hidden="true">R</span><span class="n">Bar-minim-tail</span><code>R</code></button></li>
+<li><button type="button" data-k="L" data-n="Minim-bar-ring-tail-peak"><span class="gz" aria-hidden="true">L</span><span class="n">Minim-bar-ring-tail-peak</span><code>L</code></button></li>
+<li><button type="button" data-k="=" data-n="Bar-step-bar-dot"><span class="gz" aria-hidden="true">=</span><span class="n">Bar-step-bar-dot</span><code>=</code></button></li>
 </ul>
 <h3>Arches</h3>
 <ul class="signs">
-<li><span class="gz" aria-hidden="true">r</span><span class="n">Arch-hook</span><code>r</code></li>
-<li><span class="gz" aria-hidden="true">s</span><span class="n">Bar-arch-hook</span><code>s</code></li>
-<li><span class="gz" aria-hidden="true">2</span><span class="n">Arch-bar</span><code>2</code></li>
-<li><span class="gz" aria-hidden="true">3</span><span class="n">Arch-backhook</span><code>3</code></li>
-<li><span class="gz" aria-hidden="true">@</span><span class="n">Backhook-backhook</span><code>@</code></li>
-<li><span class="gz" aria-hidden="true">Yr</span><span class="n">Arch-backhook-loop-tail</span><code>Yr</code></li>
+<li><button type="button" data-k="r" data-n="Arch-hook"><span class="gz" aria-hidden="true">r</span><span class="n">Arch-hook</span><code>r</code></button></li>
+<li><button type="button" data-k="s" data-n="Bar-arch-hook"><span class="gz" aria-hidden="true">s</span><span class="n">Bar-arch-hook</span><code>s</code></button></li>
+<li><button type="button" data-k="2" data-n="Arch-bar"><span class="gz" aria-hidden="true">2</span><span class="n">Arch-bar</span><code>2</code></button></li>
+<li><button type="button" data-k="3" data-n="Arch-backhook"><span class="gz" aria-hidden="true">3</span><span class="n">Arch-backhook</span><code>3</code></button></li>
+<li><button type="button" data-k="@" data-n="Backhook-backhook"><span class="gz" aria-hidden="true">@</span><span class="n">Backhook-backhook</span><code>@</code></button></li>
+<li><button type="button" data-k="Yr" data-n="Arch-backhook-loop-tail"><span class="gz" aria-hidden="true">Yr</span><span class="n">Arch-backhook-loop-tail</span><code>Yr</code></button></li>
 </ul>
 <h3>Loops and tails</h3>
 <ul class="signs">
-<li><span class="gz" aria-hidden="true">l</span><span class="n">Loop-tail</span><code>l</code></li>
-<li><span class="gz" aria-hidden="true">4</span><span class="n">Slant-bar-tail</span><code>4</code></li>
-<li><span class="gz" aria-hidden="true">m</span><span class="n">Minim-bar-loop-tail</span><code>m</code></li>
-<li><span class="gz" aria-hidden="true">y</span><span class="n">Hook-loop-tail</span><code>y</code></li>
-<li><span class="gz" aria-hidden="true">Y</span><span class="n">Hook-slant-tail</span><code>Y</code></li>
-<li><span class="gz" aria-hidden="true">P</span><span class="n">Tail-ring</span><code>P</code></li>
-<li><span class="gz" aria-hidden="true">$</span><span class="n">Flick-hook</span><code>$</code></li>
-<li><span class="gz" aria-hidden="true">^P</span><span class="n">Slant-loop</span><code>^P</code></li>
-<li><span class="gz" aria-hidden="true">Z</span><span class="n">Hook-bar-loop-slant</span><code>Z</code></li>
-<li><span class="gz" aria-hidden="true">T</span><span class="n">Hook-crook</span><code>T</code></li>
-<li><span class="gz" aria-hidden="true">&amp;</span><span class="n">Hook-tail-loop-loop-loop</span><code>&amp;</code></li>
-<li><span class="gz" aria-hidden="true">43</span><span class="n">Slant-bar-tail-arch-backhook</span><code>43</code></li>
+<li><button type="button" data-k="l" data-n="Loop-tail"><span class="gz" aria-hidden="true">l</span><span class="n">Loop-tail</span><code>l</code></button></li>
+<li><button type="button" data-k="4" data-n="Slant-bar-tail"><span class="gz" aria-hidden="true">4</span><span class="n">Slant-bar-tail</span><code>4</code></button></li>
+<li><button type="button" data-k="m" data-n="Minim-bar-loop-tail"><span class="gz" aria-hidden="true">m</span><span class="n">Minim-bar-loop-tail</span><code>m</code></button></li>
+<li><button type="button" data-k="y" data-n="Hook-loop-tail"><span class="gz" aria-hidden="true">y</span><span class="n">Hook-loop-tail</span><code>y</code></button></li>
+<li><button type="button" data-k="Y" data-n="Hook-slant-tail"><span class="gz" aria-hidden="true">Y</span><span class="n">Hook-slant-tail</span><code>Y</code></button></li>
+<li><button type="button" data-k="P" data-n="Tail-ring"><span class="gz" aria-hidden="true">P</span><span class="n">Tail-ring</span><code>P</code></button></li>
+<li><button type="button" data-k="$" data-n="Flick-hook"><span class="gz" aria-hidden="true">$</span><span class="n">Flick-hook</span><code>$</code></button></li>
+<li><button type="button" data-k="^P" data-n="Slant-loop"><span class="gz" aria-hidden="true">^P</span><span class="n">Slant-loop</span><code>^P</code></button></li>
+<li><button type="button" data-k="Z" data-n="Hook-bar-loop-slant"><span class="gz" aria-hidden="true">Z</span><span class="n">Hook-bar-loop-slant</span><code>Z</code></button></li>
+<li><button type="button" data-k="T" data-n="Hook-crook"><span class="gz" aria-hidden="true">T</span><span class="n">Hook-crook</span><code>T</code></button></li>
+<li><button type="button" data-k="&amp;" data-n="Hook-tail-loop-loop-loop"><span class="gz" aria-hidden="true">&amp;</span><span class="n">Hook-tail-loop-loop-loop</span><code>&amp;</code></button></li>
+<li><button type="button" data-k="43" data-n="Slant-bar-tail-arch-backhook"><span class="gz" aria-hidden="true">43</span><span class="n">Slant-bar-tail-arch-backhook</span><code>43</code></button></li>
 </ul>
 <h3>Stems and gallows</h3>
 <ul class="signs">
-<li><span class="gz" aria-hidden="true">|</span><span class="n">Stem</span><code>|</code></li>
-<li><span class="gz" aria-hidden="true">H</span><span class="n">Stem-arm-tick</span><code>H</code></li>
-<li><span class="gz" aria-hidden="true">?</span><span class="n">Stem-arch</span><code>?</code></li>
-<li><span class="gz" aria-hidden="true">k</span><span class="n">Stem-crook</span><code>k</code></li>
-<li><span class="gz" aria-hidden="true">t</span><span class="n">Crook-crook</span><code>t</code></li>
-<li><span class="gz" aria-hidden="true">f</span><span class="n">Stem-crook-turn</span><code>f</code></li>
-<li><span class="gz" aria-hidden="true">p</span><span class="n">Crook-crook-turn</span><code>p</code></li>
-<li><span class="gz" aria-hidden="true">^k</span><span class="n">Step-crook</span><code>^k</code></li>
-<li><span class="gz" aria-hidden="true">^^k</span><span class="n">Step-step-crook</span><code>^^k</code></li>
-<li><span class="gz" aria-hidden="true">^^p</span><span class="n">Hook-step-crook</span><code>^^p</code></li>
-<li><span class="gz" aria-hidden="true">^f</span><span class="n">Step-crook-turn-stem-stem</span><code>^f</code></li>
-<li><span class="gz" aria-hidden="true">^^f</span><span class="n">Loop-step-step-crook</span><code>^^f</code></li>
-<li><span class="gz" aria-hidden="true">^t</span><span class="n">Crook-crook-turn-stem-stem</span><code>^t</code></li>
-<li><span class="gz" aria-hidden="true">^p</span><span class="n">Crook-crook-turn-loop-loop</span><code>^p</code></li>
-<li><span class="gz" aria-hidden="true">^?</span><span class="n">Step-arch-dot-dot-dot</span><code>^?</code></li>
+<li><button type="button" data-k="|" data-n="Stem"><span class="gz" aria-hidden="true">|</span><span class="n">Stem</span><code>|</code></button></li>
+<li><button type="button" data-k="H" data-n="Stem-arm-tick"><span class="gz" aria-hidden="true">H</span><span class="n">Stem-arm-tick</span><code>H</code></button></li>
+<li><button type="button" data-k="?" data-n="Stem-arch"><span class="gz" aria-hidden="true">?</span><span class="n">Stem-arch</span><code>?</code></button></li>
+<li><button type="button" data-k="k" data-n="Stem-crook"><span class="gz" aria-hidden="true">k</span><span class="n">Stem-crook</span><code>k</code></button></li>
+<li><button type="button" data-k="t" data-n="Crook-crook"><span class="gz" aria-hidden="true">t</span><span class="n">Crook-crook</span><code>t</code></button></li>
+<li><button type="button" data-k="f" data-n="Stem-crook-turn"><span class="gz" aria-hidden="true">f</span><span class="n">Stem-crook-turn</span><code>f</code></button></li>
+<li><button type="button" data-k="p" data-n="Crook-crook-turn"><span class="gz" aria-hidden="true">p</span><span class="n">Crook-crook-turn</span><code>p</code></button></li>
+<li><button type="button" data-k="^k" data-n="Step-crook"><span class="gz" aria-hidden="true">^k</span><span class="n">Step-crook</span><code>^k</code></button></li>
+<li><button type="button" data-k="^^k" data-n="Step-step-crook"><span class="gz" aria-hidden="true">^^k</span><span class="n">Step-step-crook</span><code>^^k</code></button></li>
+<li><button type="button" data-k="^^p" data-n="Hook-step-crook"><span class="gz" aria-hidden="true">^^p</span><span class="n">Hook-step-crook</span><code>^^p</code></button></li>
+<li><button type="button" data-k="^f" data-n="Step-crook-turn-stem-stem"><span class="gz" aria-hidden="true">^f</span><span class="n">Step-crook-turn-stem-stem</span><code>^f</code></button></li>
+<li><button type="button" data-k="^^f" data-n="Loop-step-step-crook"><span class="gz" aria-hidden="true">^^f</span><span class="n">Loop-step-step-crook</span><code>^^f</code></button></li>
+<li><button type="button" data-k="^t" data-n="Crook-crook-turn-stem-stem"><span class="gz" aria-hidden="true">^t</span><span class="n">Crook-crook-turn-stem-stem</span><code>^t</code></button></li>
+<li><button type="button" data-k="^p" data-n="Crook-crook-turn-loop-loop"><span class="gz" aria-hidden="true">^p</span><span class="n">Crook-crook-turn-loop-loop</span><code>^p</code></button></li>
+<li><button type="button" data-k="^?" data-n="Step-arch-dot-dot-dot"><span class="gz" aria-hidden="true">^?</span><span class="n">Step-arch-dot-dot-dot</span><code>^?</code></button></li>
 </ul>
 <h3>Benches</h3>
 <ul class="signs">
-<li><span class="gz" aria-hidden="true">cc</span><span class="n">Bench</span><code>cc</code></li>
-<li><span class="gz" aria-hidden="true">c&#x27;c</span><span class="n">Plume on bench</span><code>c&#x27;c</code></li>
-<li><span class="gz" aria-hidden="true">c`c</span><span class="n">Backplume on bench</span><code>c`c</code></li>
-<li><span class="gz" aria-hidden="true">c-</span><span class="n">Hook-bar</span><code>c-</code></li>
-<li><span class="gz" aria-hidden="true">h</span><span class="n">Bar-hook</span><code>h</code></li>
-<li><span class="gz" aria-hidden="true">-</span><span class="n">Tick-bar</span><code>-</code></li>
-<li><span class="gz" aria-hidden="true">^c</span><span class="n">Hook on bar</span><code>^c</code></li>
-<li><span class="gz" aria-hidden="true">chh</span><span class="n">Bench-hook</span><code>chh</code></li>
-<li><span class="gz" aria-hidden="true">ih</span><span class="n">Minim-bench</span><code>ih</code></li>
+<li><button type="button" data-k="cc" data-n="Bench"><span class="gz" aria-hidden="true">cc</span><span class="n">Bench</span><code>cc</code></button></li>
+<li><button type="button" data-k="c&#x27;c" data-n="Plume on bench"><span class="gz" aria-hidden="true">c&#x27;c</span><span class="n">Plume on bench</span><code>c&#x27;c</code></button></li>
+<li><button type="button" data-k="c`c" data-n="Backplume on bench"><span class="gz" aria-hidden="true">c`c</span><span class="n">Backplume on bench</span><code>c`c</code></button></li>
+<li><button type="button" data-k="c-" data-n="Hook-bar"><span class="gz" aria-hidden="true">c-</span><span class="n">Hook-bar</span><code>c-</code></button></li>
+<li><button type="button" data-k="h" data-n="Bar-hook"><span class="gz" aria-hidden="true">h</span><span class="n">Bar-hook</span><code>h</code></button></li>
+<li><button type="button" data-k="-" data-n="Tick-bar"><span class="gz" aria-hidden="true">-</span><span class="n">Tick-bar</span><code>-</code></button></li>
+<li><button type="button" data-k="^c" data-n="Hook on bar"><span class="gz" aria-hidden="true">^c</span><span class="n">Hook on bar</span><code>^c</code></button></li>
+<li><button type="button" data-k="chh" data-n="Bench-hook"><span class="gz" aria-hidden="true">chh</span><span class="n">Bench-hook</span><code>chh</code></button></li>
+<li><button type="button" data-k="ih" data-n="Minim-bench"><span class="gz" aria-hidden="true">ih</span><span class="n">Minim-bench</span><code>ih</code></button></li>
 </ul>
 <h3>Gallows on a bench</h3>
 <ul class="signs">
-<li><span class="gz" aria-hidden="true">ckc</span><span class="n">Stem-crook on bench</span><code>ckc</code></li>
-<li><span class="gz" aria-hidden="true">ctc</span><span class="n">Crook-crook on bench</span><code>ctc</code></li>
-<li><span class="gz" aria-hidden="true">cfc</span><span class="n">Stem-crook-turn on bench</span><code>cfc</code></li>
-<li><span class="gz" aria-hidden="true">cpc</span><span class="n">Crook-crook-turn on bench</span><code>cpc</code></li>
-<li><span class="gz" aria-hidden="true">c-k</span><span class="n">Stem-crook on hook-bar</span><code>c-k</code></li>
-<li><span class="gz" aria-hidden="true">c-t</span><span class="n">Crook-crook on hook-bar</span><code>c-t</code></li>
-<li><span class="gz" aria-hidden="true">c-f</span><span class="n">Stem-crook-turn on hook-bar</span><code>c-f</code></li>
-<li><span class="gz" aria-hidden="true">c-p</span><span class="n">Crook-crook-turn on hook-bar</span><code>c-p</code></li>
-<li><span class="gz" aria-hidden="true">ckhh</span><span class="n">Stem-crook on bench-hook</span><code>ckhh</code></li>
-<li><span class="gz" aria-hidden="true">cthh</span><span class="n">Crook-crook on bench-hook</span><code>cthh</code></li>
-<li><span class="gz" aria-hidden="true">cfhh</span><span class="n">Stem-crook-turn on bench-hook</span><code>cfhh</code></li>
-<li><span class="gz" aria-hidden="true">cphh</span><span class="n">Crook-crook-turn on bench-hook</span><code>cphh</code></li>
-<li><span class="gz" aria-hidden="true">ckhhh</span><span class="n">Stem-crook on bench-hook-hook</span><code>ckhhh</code></li>
-<li><span class="gz" aria-hidden="true">i|ph</span><span class="n">Stem-crook on minim-bench</span><code>i|ph</code></li>
-<li><span class="gz" aria-hidden="true">i4ph</span><span class="n">Crook-crook on minim-bench</span><code>i4ph</code></li>
-<li><span class="gz" aria-hidden="true">ifh</span><span class="n">Stem-crook-turn on minim-bench</span><code>ifh</code></li>
-<li><span class="gz" aria-hidden="true">iph</span><span class="n">Crook-crook-turn on minim-bench</span><code>iph</code></li>
-<li><span class="gz" aria-hidden="true">c&#x27;cph</span><span class="n">Plume-crook-crook-turn on bench-hook</span><code>c&#x27;cph</code></li>
-<li><span class="gz" aria-hidden="true">_4pc</span><span class="n">Crook-crook on tick-bar-hook</span><code>_4pc</code></li>
+<li><button type="button" data-k="ckc" data-n="Stem-crook on bench"><span class="gz" aria-hidden="true">ckc</span><span class="n">Stem-crook on bench</span><code>ckc</code></button></li>
+<li><button type="button" data-k="ctc" data-n="Crook-crook on bench"><span class="gz" aria-hidden="true">ctc</span><span class="n">Crook-crook on bench</span><code>ctc</code></button></li>
+<li><button type="button" data-k="cfc" data-n="Stem-crook-turn on bench"><span class="gz" aria-hidden="true">cfc</span><span class="n">Stem-crook-turn on bench</span><code>cfc</code></button></li>
+<li><button type="button" data-k="cpc" data-n="Crook-crook-turn on bench"><span class="gz" aria-hidden="true">cpc</span><span class="n">Crook-crook-turn on bench</span><code>cpc</code></button></li>
+<li><button type="button" data-k="c-k" data-n="Stem-crook on hook-bar"><span class="gz" aria-hidden="true">c-k</span><span class="n">Stem-crook on hook-bar</span><code>c-k</code></button></li>
+<li><button type="button" data-k="c-t" data-n="Crook-crook on hook-bar"><span class="gz" aria-hidden="true">c-t</span><span class="n">Crook-crook on hook-bar</span><code>c-t</code></button></li>
+<li><button type="button" data-k="c-f" data-n="Stem-crook-turn on hook-bar"><span class="gz" aria-hidden="true">c-f</span><span class="n">Stem-crook-turn on hook-bar</span><code>c-f</code></button></li>
+<li><button type="button" data-k="c-p" data-n="Crook-crook-turn on hook-bar"><span class="gz" aria-hidden="true">c-p</span><span class="n">Crook-crook-turn on hook-bar</span><code>c-p</code></button></li>
+<li><button type="button" data-k="ckhh" data-n="Stem-crook on bench-hook"><span class="gz" aria-hidden="true">ckhh</span><span class="n">Stem-crook on bench-hook</span><code>ckhh</code></button></li>
+<li><button type="button" data-k="cthh" data-n="Crook-crook on bench-hook"><span class="gz" aria-hidden="true">cthh</span><span class="n">Crook-crook on bench-hook</span><code>cthh</code></button></li>
+<li><button type="button" data-k="cfhh" data-n="Stem-crook-turn on bench-hook"><span class="gz" aria-hidden="true">cfhh</span><span class="n">Stem-crook-turn on bench-hook</span><code>cfhh</code></button></li>
+<li><button type="button" data-k="cphh" data-n="Crook-crook-turn on bench-hook"><span class="gz" aria-hidden="true">cphh</span><span class="n">Crook-crook-turn on bench-hook</span><code>cphh</code></button></li>
+<li><button type="button" data-k="ckhhh" data-n="Stem-crook on bench-hook-hook"><span class="gz" aria-hidden="true">ckhhh</span><span class="n">Stem-crook on bench-hook-hook</span><code>ckhhh</code></button></li>
+<li><button type="button" data-k="i|ph" data-n="Stem-crook on minim-bench"><span class="gz" aria-hidden="true">i|ph</span><span class="n">Stem-crook on minim-bench</span><code>i|ph</code></button></li>
+<li><button type="button" data-k="i4ph" data-n="Crook-crook on minim-bench"><span class="gz" aria-hidden="true">i4ph</span><span class="n">Crook-crook on minim-bench</span><code>i4ph</code></button></li>
+<li><button type="button" data-k="ifh" data-n="Stem-crook-turn on minim-bench"><span class="gz" aria-hidden="true">ifh</span><span class="n">Stem-crook-turn on minim-bench</span><code>ifh</code></button></li>
+<li><button type="button" data-k="iph" data-n="Crook-crook-turn on minim-bench"><span class="gz" aria-hidden="true">iph</span><span class="n">Crook-crook-turn on minim-bench</span><code>iph</code></button></li>
+<li><button type="button" data-k="c&#x27;cph" data-n="Plume-crook-crook-turn on bench-hook"><span class="gz" aria-hidden="true">c&#x27;cph</span><span class="n">Plume-crook-crook-turn on bench-hook</span><code>c&#x27;cph</code></button></li>
+<li><button type="button" data-k="_4pc" data-n="Crook-crook on tick-bar-hook"><span class="gz" aria-hidden="true">_4pc</span><span class="n">Crook-crook on tick-bar-hook</span><code>_4pc</code></button></li>
 </ul>
 <p class="note">The font is under the <a href="/voynich/OFL.txt">SIL Open Font
 License 1.1</a>. The tables are CC&nbsp;BY&nbsp;4.0.</p>
