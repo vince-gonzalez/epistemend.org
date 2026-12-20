@@ -1502,19 +1502,19 @@
  },
  "gonzalez-voynich-alphabet": {
   "title": "The Gonzalez Voynich Alphabet: the signs of Beinecke MS 408, named by their pen strokes and typed by their shape",
-  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-12-19 · Report · CC-BY-4.0",
-  "doi": "10.5281/zenodo.25425095",
+  "byline": "Vince Gonzalez ·\n<a href=\"https://orcid.org/0009-0005-3640-014X\">ORCID 0009-0005-3640-014X</a> ·\n2026-12-20 · Report · CC-BY-4.0",
+  "doi": "10.5281/zenodo.25449558",
   "pdf": "/papers/pdf/gonzalez-voynich-alphabet.pdf",
   "description": "A working alphabet for the script of the Voynich manuscript: 87 signs, each named by its pen strokes and typed by its shape. No reading of the text is proposed.",
   "abstract": "<p>The Gonzalez Voynich Alphabet (GVA) is a working alphabet for the script of the Voynich manuscript (Yale University, Beinecke Rare Book and Manuscript Library, MS 408). It has 87 named signs. Each is named by the pen strokes it is made of, so a name says what a sign looks like and nothing about its sound or meaning. Each is typed with the keyboard characters it most resembles, and the forms made by standing one sign on another are typed the same way. The alphabet is released as a free font, Gonzaleph. No reading of the text is proposed.</p>",
-  "cite": "Gonzalez, V. (2026). The Gonzalez Voynich Alphabet: the signs of Beinecke MS 408, named by their pen strokes and typed by their shape (Version 1.0).\n  F-Keys Creative. https://doi.org/10.5281/zenodo.25425095",
+  "cite": "Gonzalez, V. (2026). The Gonzalez Voynich Alphabet: the signs of Beinecke MS 408, named by their pen strokes and typed by their shape (Version 1.1).\n  F-Keys Creative. https://doi.org/10.5281/zenodo.25449558",
   "ld": {
    "@context": "https://schema.org",
    "@type": "ScholarlyArticle",
    "@id": "",
    "headline": "The Gonzalez Voynich Alphabet: the signs of Beinecke MS 408, named by their pen strokes and typed by their shape",
    "url": "",
-   "datePublished": "2026-12-19",
+   "datePublished": "2026-12-20",
    "inLanguage": "en",
    "isAccessibleForFree": true,
    "author": {
@@ -1529,7 +1529,7 @@
     "url": "https://f-keys.com/"
    },
    "license": "https://creativecommons.org/licenses/by/4.0/",
-   "identifier": "https://doi.org/10.5281/zenodo.25425095"
+   "identifier": "https://doi.org/10.5281/zenodo.25449558"
   }
  }
 }

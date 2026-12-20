@@ -115,7 +115,7 @@ def back(extra=""):
 # ------------------------------------------------------------ voynich
 GVA_LINE = "tal ar am c'car otar al89"
 GVA_FONT = "https://github.com/vince-gonzalez/gonzaleph"
-GVA_DOI = "10.5281/zenodo.25425095"
+GVA_DOI = "10.5281/zenodo.25449558"
 VOYNICH_JS = '<script src="/assets/voynich.js" defer></script>\n'
 
 

@@ -8,7 +8,7 @@
      "slug": "gonzalez-voynich-alphabet",
      "url": "/papers/gonzalez-voynich-alphabet/",
      "title": "The Gonzalez Voynich Alphabet: the signs of Beinecke MS 408, named by their pen strokes and typed by their shape",
-     "date": "2026-12-19",
+     "date": "2026-12-20",
      "kind": "Report",
      "abstract": "The Gonzalez Voynich Alphabet (GVA) is a working alphabet for the script of the Voynich manuscript (Yale University, Beinecke Rare Book and Manuscript Library, MS 408). It has 87 named signs. Each is named by the pen strokes it is made of, so a name says what a sign looks like and nothing about its sound or meaning. Each is typed with the keyboard characters it most resembles, and the forms made by standing one sign on another are typed the same way. The alphabet is released as a free font, Gonzaleph. No reading of the text is proposed.",
      "links": [
@@ -22,10 +22,10 @@
       },
       {
        "label": "DOI",
-       "href": "https://doi.org/10.5281/zenodo.25425095"
+       "href": "https://doi.org/10.5281/zenodo.25449558"
       }
      ],
-     "doi": "https://doi.org/10.5281/zenodo.25425095"
+     "doi": "https://doi.org/10.5281/zenodo.25449558"
     }
    ]
   },
