@@ -115,7 +115,7 @@ def back(extra=""):
 # ------------------------------------------------------------ voynich
 GVA_LINE = "tal ar am c'car otar al89"
 GVA_FONT = "https://github.com/vince-gonzalez/gonzaleph"
-GVA_DOI = "10.5281/zenodo.25449558"
+GVA_DOI = "10.5281/zenodo.25462965"
 VOYNICH_JS = '<script src="/assets/voynich.js" defer></script>\n'
 
 
@@ -171,7 +171,7 @@ and the set can grow. It is not a transcription and not a reading.</p>
 <a href="https://doi.org/%s" rel="noopener">DOI: %s</a>
 </nav>
 
-<h2>The 87 signs</h2>
+<h2>The 88 signs</h2>
 <p>Each sign, its name and what to type. Some take one key; the joined ones are
 typed as their parts. Press a sign to add it above. The extended gallows, which
 stretch across other signs, can be typed but are not counted here.</p>
@@ -183,7 +183,7 @@ License 1.1</a>. The tables are CC&nbsp;BY&nbsp;4.0.</p>
                      "or the link."),
              GVA_FONT, GVA_DOI, GVA_DOI, tables, back())
     return shell("The Gonzalez Voynich Alphabet — signs, names and keys",
-                 "A working alphabet for the script of the Voynich manuscript: 87 "
+                 "A working alphabet for the script of the Voynich manuscript: 88 "
                  "signs named by their pen strokes and typed by their shape, with a "
                  "free font. No reading is proposed.",
                  "voynich", leaf("The Gonzalez Voynich Alphabet", inner),
@@ -192,7 +192,7 @@ License 1.1</a>. The tables are CC&nbsp;BY&nbsp;4.0.</p>
 
 # The preview a shared link shows.
 CARD = """<meta property="og:title" content="The Gonzalez Voynich Alphabet">
-<meta property="og:description" content="87 signs, named by their pen strokes and typed by their shape. No reading is proposed.">
+<meta property="og:description" content="88 signs, named by their pen strokes and typed by their shape. No reading is proposed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://epistemend.org/voynich/">
 <meta property="og:image" content="https://epistemend.org/assets/voynich-card.png">
@@ -217,7 +217,7 @@ def landing():
 <a href="%s" rel="noopener">The free font</a>
 </nav>
 </div>""" % (esc(GVA_LINE), initial("lede", """The script of the Voynich manuscript
-has not been read. This is a working alphabet for it: 87 signs, each named by the
+has not been read. This is a working alphabet for it: 88 signs, each named by the
 pen strokes it is made of and typed by its shape. It names shapes. It does not
 read them."""), GVA_FONT))
     body = feature + "\n" + leaf("About the Author", """<div class="doc">

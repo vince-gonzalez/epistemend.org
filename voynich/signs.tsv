@@ -25,7 +25,7 @@ BMJ	Bar-minim-backhook	Minims and slants	5
 BMT	Bar-minim-tail	Minims and slants	R
 MBRTX	Minim-bar-ring-tail-peak	Minims and slants	L
 BPBD	Bar-step-bar-dot	Minims and slants	=
-AH	Arch-hook	Arches	r
+AM	Arch-minim	Arches	r
 BAH	Bar-arch-hook	Arches	s
 AB	Arch-bar	Arches	2
 AJ	Arch-backhook	Arches	3
@@ -86,3 +86,4 @@ SCU/MW	Stem-crook-turn on minim-bench	Gallows on a bench	ifh
 CCU/MW	Crook-crook-turn on minim-bench	Gallows on a bench	iph
 VCCU/WH	Plume-crook-crook-turn on bench-hook	Gallows on a bench	c'cph
 CC/KBH	Crook-crook on tick-bar-hook	Gallows on a bench	_4pc
+PPC/W	Step-step-crook on bench	Gallows on a bench	c^^kc

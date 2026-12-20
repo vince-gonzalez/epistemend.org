@@ -15,7 +15,7 @@
   if (!box) return;
   var MAX = 140, W = 1200, H = 675, FACE = "Gonzaleph", SAMPLE = "tal ar am c'car otar al89";
   // Every character the font has a glyph or a joining rule for.
-  var KEY = /[$&'()\-\/2345789=>?@CEHKLOPRSTYZ^_`acefghijklmnopqrstuvxy| \n]/;
+  var KEY = /[$&'()\-\/2345789=>?@CEHKLOPRSTYZ^_`acefghijklmnopqrstuvxy| \n\u2018\u2019]/;
   var cv = document.getElementById("vpic"), g = cv.getContext("2d"), say = document.getElementById("vsay"),
     dark = document.getElementById("vdark");
 
