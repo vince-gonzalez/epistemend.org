@@ -1,0 +1,88 @@
+symbol	name	family	type
+R	Ring	Rounds and hooks	o
+RM	Ring-minim	Rounds and hooks	a
+RT	Ring-tail	Rounds and hooks	9
+RL	Ring-loop	Rounds and hooks	8
+NRL	Slant-ring-loop	Rounds and hooks	j
+RB	Ring-bar	Rounds and hooks	O
+RBRT	Ring-bar-ring-tail	Rounds and hooks	o^9
+RMF	Ring-minim-flick	Rounds and hooks	an
+H	Hook	Rounds and hooks	e
+J	Backhook	Rounds and hooks	C
+HH	Hook-hook	Rounds and hooks	E
+HJ	Hook-backhook	Rounds and hooks	S
+EH	Eye-hook	Rounds and hooks	4e
+HTG	Hook-tail-foot	Rounds and hooks	q
+M	Minim	Minims and slants	i
+MF	Minim-flick	Minims and slants	n
+MGM	Minim-foot-minim	Minims and slants	u
+X	Peak	Minims and slants	v
+BNM	Bar-slant-minim	Minims and slants	x
+MI	Minim-arm	Minims and slants	K
+NN	Slant-slant	Minims and slants	>
+BNB	Bar-slant-bar	Minims and slants	7
+BMJ	Bar-minim-backhook	Minims and slants	5
+BMT	Bar-minim-tail	Minims and slants	R
+MBRTX	Minim-bar-ring-tail-peak	Minims and slants	L
+BPBD	Bar-step-bar-dot	Minims and slants	=
+AH	Arch-hook	Arches	r
+BAH	Bar-arch-hook	Arches	s
+AB	Arch-bar	Arches	2
+AJ	Arch-backhook	Arches	3
+JJ	Backhook-backhook	Arches	@
+AJLT	Arch-backhook-loop-tail	Arches	Yr
+LT	Loop-tail	Loops and tails	l
+NBT	Slant-bar-tail	Loops and tails	4
+MBLT	Minim-bar-loop-tail	Loops and tails	m
+HLT	Hook-loop-tail	Loops and tails	y
+HNT	Hook-slant-tail	Loops and tails	Y
+TR	Tail-ring	Loops and tails	P
+FH	Flick-hook	Loops and tails	$
+NL	Slant-loop	Loops and tails	^P
+HBLN	Hook-bar-loop-slant	Loops and tails	Z
+HC	Hook-crook	Loops and tails	T
+HTLLL	Hook-tail-loop-loop-loop	Loops and tails	&
+NBTAJ	Slant-bar-tail-arch-backhook	Loops and tails	43
+S	Stem	Stems and gallows	|
+SIK	Stem-arm-tick	Stems and gallows	H
+SA	Stem-arch	Stems and gallows	?
+SC	Stem-crook	Stems and gallows	k
+CC	Crook-crook	Stems and gallows	t
+SCU	Stem-crook-turn	Stems and gallows	f
+CCU	Crook-crook-turn	Stems and gallows	p
+PC	Step-crook	Stems and gallows	^k
+PPC	Step-step-crook	Stems and gallows	^^k
+HPC	Hook-step-crook	Stems and gallows	^^p
+PCUSS	Step-crook-turn-stem-stem	Stems and gallows	^f
+LPPC	Loop-step-step-crook	Stems and gallows	^^f
+CCUSS	Crook-crook-turn-stem-stem	Stems and gallows	^t
+CCULL	Crook-crook-turn-loop-loop	Stems and gallows	^p
+PADDD	Step-arch-dot-dot-dot	Stems and gallows	^?
+W	Bench	Benches	cc
+V/W	Plume on bench	Benches	c'c
+Q/W	Backplume on bench	Benches	c`c
+HB	Hook-bar	Benches	c-
+BH	Bar-hook	Benches	h
+KB	Tick-bar	Benches	-
+H/B	Hook on bar	Benches	^c
+WH	Bench-hook	Benches	chh
+MW	Minim-bench	Benches	ih
+SC/W	Stem-crook on bench	Gallows on a bench	ckc
+CC/W	Crook-crook on bench	Gallows on a bench	ctc
+SCU/W	Stem-crook-turn on bench	Gallows on a bench	cfc
+CCU/W	Crook-crook-turn on bench	Gallows on a bench	cpc
+SC/HB	Stem-crook on hook-bar	Gallows on a bench	c-k
+CC/HB	Crook-crook on hook-bar	Gallows on a bench	c-t
+SCU/HB	Stem-crook-turn on hook-bar	Gallows on a bench	c-f
+CCU/HB	Crook-crook-turn on hook-bar	Gallows on a bench	c-p
+SC/WH	Stem-crook on bench-hook	Gallows on a bench	ckhh
+CC/WH	Crook-crook on bench-hook	Gallows on a bench	cthh
+SCU/WH	Stem-crook-turn on bench-hook	Gallows on a bench	cfhh
+CCU/WH	Crook-crook-turn on bench-hook	Gallows on a bench	cphh
+SC/WHH	Stem-crook on bench-hook-hook	Gallows on a bench	ckhhh
+SC/MW	Stem-crook on minim-bench	Gallows on a bench	i|ph
+CC/MW	Crook-crook on minim-bench	Gallows on a bench	i4ph
+SCU/MW	Stem-crook-turn on minim-bench	Gallows on a bench	ifh
+CCU/MW	Crook-crook-turn on minim-bench	Gallows on a bench	iph
+VCCU/WH	Plume-crook-crook-turn on bench-hook	Gallows on a bench	c'cph
+CC/KBH	Crook-crook on tick-bar-hook	Gallows on a bench	_4pc

@@ -4,16 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Epistemend — the published record</title>
-<meta name="description" content="The published research of Vince Gonzalez: axiom dependence in formal mathematics, certified bounds in discrete geometry, formal epistemology, and colour-vision methodology. Open access, every work with a DOI.">
+<meta name="description" content="The published research of Vince Gonzalez: axiom dependence in formal mathematics, certified bounds in discrete geometry, formal epistemology, colour-vision methodology, and the Gonzalez Voynich Alphabet. Open access, every work with a DOI.">
 <meta name="author" content="Vince Gonzalez">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://epistemend.org/">
 <link rel="stylesheet" href="/assets/vellum.css">
+<script src="/assets/voynich.js" defer></script>
 </head>
 <body>
 <header class="runhead">
   <a class="home" href="/" aria-current="page"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 L19 10 L10 19 L1 10 Z" fill="#8f2113" stroke="#c8983a" stroke-width="1.6"/><path d="M10 6.2 L13.8 10 L10 13.8 L6.2 10 Z" fill="#c8983a"/></svg>Epistemend</a>
   <nav aria-label="Main">
+    <a href="/voynich/">Voynich</a>
     <a href="/papers/">Papers</a>
     <a href="/programs/">Programs</a>
     <a href="/measurement/">Measurement</a>
@@ -22,6 +24,28 @@
   </nav>
 </header>
 <main class="opening">
+<section class="leaf" aria-label="The Gonzalez Voynich Alphabet">
+<span class="prick" aria-hidden="true"></span>
+<div class="doc">
+<p class="kicker">The Gonzalez Voynich Alphabet</p>
+<h2 class="feature">An alphabet for a book nobody can read</h2>
+<p class="specimen gz" id="vshow" aria-hidden="true">tal ar am c&#x27;car otar al89</p>
+<div class="hang"><span class="flourish" aria-hidden="true"></span><p class="lede initial">The Voynich manuscript is about six
+hundred years old, and no one has read a word of it. This alphabet gives each of
+its signs a name and a key. It has 87 signs, named by their pen strokes, and no
+sound or meaning is claimed for any of them.</p></div>
+<form class="vform" id="vgate" action="/voynich/">
+<label for="vname">Write your name in it</label>
+<input id="vname" type="text" maxlength="140" autocomplete="off" spellcheck="false">
+<button class="btn main" type="submit">Make the picture</button>
+</form>
+<nav class="jump" aria-label="The alphabet">
+<a href="/voynich/">The alphabet</a>
+<a href="/papers/gonzalez-voynich-alphabet/">The paper</a>
+<a href="https://github.com/vince-gonzalez/gonzaleph" rel="noopener">The free font</a>
+</nav>
+</div>
+</section>
 <section class="leaf" aria-label="About the Author">
 <span class="prick" aria-hidden="true"></span>
 <div class="doc">
@@ -34,11 +58,13 @@
 itself?</em></p></div>
 <p>It runs from the axioms a formal proof spends &mdash;
 measured from the source rather than assumed &mdash; through machine-checked
-bounds in discrete geometry, to a formal account of testimony and the colour
-science behind accessible vision tests. The papers are open access and every
+bounds in discrete geometry, to a formal account of testimony, the colour
+science behind accessible vision tests, and the signs of the Voynich
+manuscript. The papers are open access and every
 one carries a DOI; the tools that produced them are public.</p>
 <h2>Contents</h2>
 <ul class="contents">
+<li><a href="/voynich/"><span class="k">Voynich</span><span class="g">An alphabet for a book nobody can read</span></a></li>
 <li><a href="/papers/"><span class="k">Papers</span><span class="g">The deposited work</span></a></li>
 <li><a href="/programs/"><span class="k">Programs</span><span class="g">The research behind the papers</span></a></li>
 <li><a href="/measurement/"><span class="k">Measurement</span><span class="g">What the platform actually does</span></a></li>

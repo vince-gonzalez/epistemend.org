@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write in Voynich — the Gonzalez Voynich Alphabet</title>
+<meta name="description" content="Type anything and get it drawn in the signs of the Voynich manuscript. 87 signs named by their pen strokes, a free font, and no claim about what any of them mean.">
+<meta name="author" content="Vince Gonzalez">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epistemend.org/voynich/">
+<link rel="stylesheet" href="/assets/vellum.css">
+<script src="/assets/voynich.js" defer></script>
+<meta property="og:title" content="Write in the script nobody can read">
+<meta property="og:description" content="Type anything. Get it drawn in the signs of the Voynich manuscript.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://epistemend.org/voynich/">
+<meta property="og:image" content="https://epistemend.org/assets/voynich-card.png">
+<meta property="og:image:alt" content="A line of Voynich signs on vellum.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="runhead">
+  <a class="home" href="/"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 L19 10 L10 19 L1 10 Z" fill="#8f2113" stroke="#c8983a" stroke-width="1.6"/><path d="M10 6.2 L13.8 10 L10 13.8 L6.2 10 Z" fill="#c8983a"/></svg>Epistemend</a>
+  <nav aria-label="Main">
+    <a href="/voynich/" aria-current="page">Voynich</a>
+    <a href="/papers/">Papers</a>
+    <a href="/programs/">Programs</a>
+    <a href="/measurement/">Measurement</a>
+    <a href="/record/">Record</a>
+    <a href="/cv/">CV</a>
+  </nav>
+</header>
+<main class="opening">
+<section class="leaf" aria-label="The Gonzalez Voynich Alphabet">
+<span class="prick" aria-hidden="true"></span>
+<div class="doc">
+<p class="kicker">The Gonzalez Voynich Alphabet</p>
+<h1>Write in the script nobody can read</h1>
+<div id="vgift" hidden>
+<p>Someone wrote you this.</p>
+<button class="btn main" id="vreveal" type="button">What does it say?</button>
+</div>
+<div class="maker">
+<div class="hang"><span class="flourish" aria-hidden="true"></span><p class="intro initial">Type anything. The page draws it in the signs of the Voynich manuscript, as a picture you can post anywhere.</p></div>
+<label for="vtext">Your words</label>
+<textarea id="vtext" rows="2" maxlength="140" spellcheck="false"></textarea>
+<div class="vrow"><span class="try">Or try</span>
+<button class="btn" type="button" data-say="hello world">hello world</button>
+<button class="btn" type="button" data-say="not a recipe">not a recipe</button>
+<button class="btn" type="button" data-say="send help">send help</button>
+</div>
+</div>
+<canvas id="vpic" width="1200" height="675" role="img" aria-label="A line of Voynich signs."></canvas>
+<div class="maker">
+<div class="vrow">
+<button class="btn main" id="vcopy" type="button">Copy picture</button>
+<button class="btn" id="vshare" type="button" hidden>Share picture</button>
+<button class="btn" id="vsave" type="button">Save picture</button>
+<button class="btn" id="vpost" type="button">Open a post on X</button>
+<button class="btn" id="valt" type="button">Copy image description</button>
+</div>
+<div class="vrow">
+<label><input type="checkbox" id="vdark"> Dark picture</label>
+<label><input type="checkbox" id="vexact"> Type exact signs</label>
+</div>
+</div>
+<p id="vsay" role="status"></p>
+<p class="note">This spells your words by shape. It is not a translation.
+Nobody has a confirmed one. The letters b, d and w, and the figures 0, 1 and 6, have no key
+of their own, so they borrow the nearest shape. Nothing you type is sent to this
+site or stored.</p>
+
+<h2>What it is</h2>
+<p>The Voynich manuscript (Yale University, Beinecke MS&nbsp;408) is written in a
+script that has not been read. Anyone who wants to write about it needs a way to
+name its signs, type them and print them. The alphabet does those three things.
+Each of its 87 signs is named by the pen strokes it is made of, and typed with
+the key it looks most like. It takes no position on what the signs stand for.</p>
+<nav class="jump" aria-label="Get the alphabet">
+<a href="/papers/gonzalez-voynich-alphabet/">The paper</a>
+<a href="https://github.com/vince-gonzalez/gonzaleph" rel="noopener">The free font, Gonzaleph</a>
+<a href="/voynich/signs.tsv">The sign table</a>
+<a href="https://doi.org/10.5281/zenodo.25425095" rel="noopener">DOI: 10.5281/zenodo.25425095</a>
+</nav>
+
+<h2>The 87 signs</h2>
+<p>Each sign, its name, and what to type with &ldquo;Type exact signs&rdquo; on,
+or in any program with the font installed.</p>
+<h3>Rounds and hooks</h3>
+<ul class="signs">
+<li><span class="gz" aria-hidden="true">o</span><span class="n">Ring</span><code>o</code></li>
+<li><span class="gz" aria-hidden="true">a</span><span class="n">Ring-minim</span><code>a</code></li>
+<li><span class="gz" aria-hidden="true">9</span><span class="n">Ring-tail</span><code>9</code></li>
+<li><span class="gz" aria-hidden="true">8</span><span class="n">Ring-loop</span><code>8</code></li>
+<li><span class="gz" aria-hidden="true">j</span><span class="n">Slant-ring-loop</span><code>j</code></li>
+<li><span class="gz" aria-hidden="true">O</span><span class="n">Ring-bar</span><code>O</code></li>
+<li><span class="gz" aria-hidden="true">o^9</span><span class="n">Ring-bar-ring-tail</span><code>o^9</code></li>
+<li><span class="gz" aria-hidden="true">an</span><span class="n">Ring-minim-flick</span><code>an</code></li>
+<li><span class="gz" aria-hidden="true">e</span><span class="n">Hook</span><code>e</code></li>
+<li><span class="gz" aria-hidden="true">C</span><span class="n">Backhook</span><code>C</code></li>
+<li><span class="gz" aria-hidden="true">E</span><span class="n">Hook-hook</span><code>E</code></li>
+<li><span class="gz" aria-hidden="true">S</span><span class="n">Hook-backhook</span><code>S</code></li>
+<li><span class="gz" aria-hidden="true">4e</span><span class="n">Eye-hook</span><code>4e</code></li>
+<li><span class="gz" aria-hidden="true">q</span><span class="n">Hook-tail-foot</span><code>q</code></li>
+</ul>
+<h3>Minims and slants</h3>
+<ul class="signs">
+<li><span class="gz" aria-hidden="true">i</span><span class="n">Minim</span><code>i</code></li>
+<li><span class="gz" aria-hidden="true">n</span><span class="n">Minim-flick</span><code>n</code></li>
+<li><span class="gz" aria-hidden="true">u</span><span class="n">Minim-foot-minim</span><code>u</code></li>
+<li><span class="gz" aria-hidden="true">v</span><span class="n">Peak</span><code>v</code></li>
+<li><span class="gz" aria-hidden="true">x</span><span class="n">Bar-slant-minim</span><code>x</code></li>
+<li><span class="gz" aria-hidden="true">K</span><span class="n">Minim-arm</span><code>K</code></li>
+<li><span class="gz" aria-hidden="true">&gt;</span><span class="n">Slant-slant</span><code>&gt;</code></li>
+<li><span class="gz" aria-hidden="true">7</span><span class="n">Bar-slant-bar</span><code>7</code></li>
+<li><span class="gz" aria-hidden="true">5</span><span class="n">Bar-minim-backhook</span><code>5</code></li>
+<li><span class="gz" aria-hidden="true">R</span><span class="n">Bar-minim-tail</span><code>R</code></li>
+<li><span class="gz" aria-hidden="true">L</span><span class="n">Minim-bar-ring-tail-peak</span><code>L</code></li>
+<li><span class="gz" aria-hidden="true">=</span><span class="n">Bar-step-bar-dot</span><code>=</code></li>
+</ul>
+<h3>Arches</h3>
+<ul class="signs">
+<li><span class="gz" aria-hidden="true">r</span><span class="n">Arch-hook</span><code>r</code></li>
+<li><span class="gz" aria-hidden="true">s</span><span class="n">Bar-arch-hook</span><code>s</code></li>
+<li><span class="gz" aria-hidden="true">2</span><span class="n">Arch-bar</span><code>2</code></li>
+<li><span class="gz" aria-hidden="true">3</span><span class="n">Arch-backhook</span><code>3</code></li>
+<li><span class="gz" aria-hidden="true">@</span><span class="n">Backhook-backhook</span><code>@</code></li>
+<li><span class="gz" aria-hidden="true">Yr</span><span class="n">Arch-backhook-loop-tail</span><code>Yr</code></li>
+</ul>
+<h3>Loops and tails</h3>
+<ul class="signs">
+<li><span class="gz" aria-hidden="true">l</span><span class="n">Loop-tail</span><code>l</code></li>
+<li><span class="gz" aria-hidden="true">4</span><span class="n">Slant-bar-tail</span><code>4</code></li>
+<li><span class="gz" aria-hidden="true">m</span><span class="n">Minim-bar-loop-tail</span><code>m</code></li>
+<li><span class="gz" aria-hidden="true">y</span><span class="n">Hook-loop-tail</span><code>y</code></li>
+<li><span class="gz" aria-hidden="true">Y</span><span class="n">Hook-slant-tail</span><code>Y</code></li>
+<li><span class="gz" aria-hidden="true">P</span><span class="n">Tail-ring</span><code>P</code></li>
+<li><span class="gz" aria-hidden="true">$</span><span class="n">Flick-hook</span><code>$</code></li>
+<li><span class="gz" aria-hidden="true">^P</span><span class="n">Slant-loop</span><code>^P</code></li>
+<li><span class="gz" aria-hidden="true">Z</span><span class="n">Hook-bar-loop-slant</span><code>Z</code></li>
+<li><span class="gz" aria-hidden="true">T</span><span class="n">Hook-crook</span><code>T</code></li>
+<li><span class="gz" aria-hidden="true">&amp;</span><span class="n">Hook-tail-loop-loop-loop</span><code>&amp;</code></li>
+<li><span class="gz" aria-hidden="true">43</span><span class="n">Slant-bar-tail-arch-backhook</span><code>43</code></li>
+</ul>
+<h3>Stems and gallows</h3>
+<ul class="signs">
+<li><span class="gz" aria-hidden="true">|</span><span class="n">Stem</span><code>|</code></li>
+<li><span class="gz" aria-hidden="true">H</span><span class="n">Stem-arm-tick</span><code>H</code></li>
+<li><span class="gz" aria-hidden="true">?</span><span class="n">Stem-arch</span><code>?</code></li>
+<li><span class="gz" aria-hidden="true">k</span><span class="n">Stem-crook</span><code>k</code></li>
+<li><span class="gz" aria-hidden="true">t</span><span class="n">Crook-crook</span><code>t</code></li>
+<li><span class="gz" aria-hidden="true">f</span><span class="n">Stem-crook-turn</span><code>f</code></li>
+<li><span class="gz" aria-hidden="true">p</span><span class="n">Crook-crook-turn</span><code>p</code></li>
+<li><span class="gz" aria-hidden="true">^k</span><span class="n">Step-crook</span><code>^k</code></li>
+<li><span class="gz" aria-hidden="true">^^k</span><span class="n">Step-step-crook</span><code>^^k</code></li>
+<li><span class="gz" aria-hidden="true">^^p</span><span class="n">Hook-step-crook</span><code>^^p</code></li>
+<li><span class="gz" aria-hidden="true">^f</span><span class="n">Step-crook-turn-stem-stem</span><code>^f</code></li>
+<li><span class="gz" aria-hidden="true">^^f</span><span class="n">Loop-step-step-crook</span><code>^^f</code></li>
+<li><span class="gz" aria-hidden="true">^t</span><span class="n">Crook-crook-turn-stem-stem</span><code>^t</code></li>
+<li><span class="gz" aria-hidden="true">^p</span><span class="n">Crook-crook-turn-loop-loop</span><code>^p</code></li>
+<li><span class="gz" aria-hidden="true">^?</span><span class="n">Step-arch-dot-dot-dot</span><code>^?</code></li>
+</ul>
+<h3>Benches</h3>
+<ul class="signs">
+<li><span class="gz" aria-hidden="true">cc</span><span class="n">Bench</span><code>cc</code></li>
+<li><span class="gz" aria-hidden="true">c&#x27;c</span><span class="n">Plume on bench</span><code>c&#x27;c</code></li>
+<li><span class="gz" aria-hidden="true">c`c</span><span class="n">Backplume on bench</span><code>c`c</code></li>
+<li><span class="gz" aria-hidden="true">c-</span><span class="n">Hook-bar</span><code>c-</code></li>
+<li><span class="gz" aria-hidden="true">h</span><span class="n">Bar-hook</span><code>h</code></li>
+<li><span class="gz" aria-hidden="true">-</span><span class="n">Tick-bar</span><code>-</code></li>
+<li><span class="gz" aria-hidden="true">^c</span><span class="n">Hook on bar</span><code>^c</code></li>
+<li><span class="gz" aria-hidden="true">chh</span><span class="n">Bench-hook</span><code>chh</code></li>
+<li><span class="gz" aria-hidden="true">ih</span><span class="n">Minim-bench</span><code>ih</code></li>
+</ul>
+<h3>Gallows on a bench</h3>
+<ul class="signs">
+<li><span class="gz" aria-hidden="true">ckc</span><span class="n">Stem-crook on bench</span><code>ckc</code></li>
+<li><span class="gz" aria-hidden="true">ctc</span><span class="n">Crook-crook on bench</span><code>ctc</code></li>
+<li><span class="gz" aria-hidden="true">cfc</span><span class="n">Stem-crook-turn on bench</span><code>cfc</code></li>
+<li><span class="gz" aria-hidden="true">cpc</span><span class="n">Crook-crook-turn on bench</span><code>cpc</code></li>
+<li><span class="gz" aria-hidden="true">c-k</span><span class="n">Stem-crook on hook-bar</span><code>c-k</code></li>
+<li><span class="gz" aria-hidden="true">c-t</span><span class="n">Crook-crook on hook-bar</span><code>c-t</code></li>
+<li><span class="gz" aria-hidden="true">c-f</span><span class="n">Stem-crook-turn on hook-bar</span><code>c-f</code></li>
+<li><span class="gz" aria-hidden="true">c-p</span><span class="n">Crook-crook-turn on hook-bar</span><code>c-p</code></li>
+<li><span class="gz" aria-hidden="true">ckhh</span><span class="n">Stem-crook on bench-hook</span><code>ckhh</code></li>
+<li><span class="gz" aria-hidden="true">cthh</span><span class="n">Crook-crook on bench-hook</span><code>cthh</code></li>
+<li><span class="gz" aria-hidden="true">cfhh</span><span class="n">Stem-crook-turn on bench-hook</span><code>cfhh</code></li>
+<li><span class="gz" aria-hidden="true">cphh</span><span class="n">Crook-crook-turn on bench-hook</span><code>cphh</code></li>
+<li><span class="gz" aria-hidden="true">ckhhh</span><span class="n">Stem-crook on bench-hook-hook</span><code>ckhhh</code></li>
+<li><span class="gz" aria-hidden="true">i|ph</span><span class="n">Stem-crook on minim-bench</span><code>i|ph</code></li>
+<li><span class="gz" aria-hidden="true">i4ph</span><span class="n">Crook-crook on minim-bench</span><code>i4ph</code></li>
+<li><span class="gz" aria-hidden="true">ifh</span><span class="n">Stem-crook-turn on minim-bench</span><code>ifh</code></li>
+<li><span class="gz" aria-hidden="true">iph</span><span class="n">Crook-crook-turn on minim-bench</span><code>iph</code></li>
+<li><span class="gz" aria-hidden="true">c&#x27;cph</span><span class="n">Plume-crook-crook-turn on bench-hook</span><code>c&#x27;cph</code></li>
+<li><span class="gz" aria-hidden="true">_4pc</span><span class="n">Crook-crook on tick-bar-hook</span><code>_4pc</code></li>
+</ul>
+<p class="note">The font is under the <a href="/voynich/OFL.txt">SIL Open Font
+License 1.1</a>. The tables are CC&nbsp;BY&nbsp;4.0.</p>
+<p class="back">The business &mdash; software, websites and the tools that check them &mdash; is at <a href="https://f-keys.com" rel="noopener">f-keys.com</a>.</p>
+</div>
+</section>
+</main>
+</body>
+</html>

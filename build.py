@@ -6,7 +6,8 @@
 # ------------------------------------------------------------
 # WORKFLOW STACK
 #   1. shell()   — running head + board + leaf, written once
-#   2. landing   — the author and the table of contents
+#   2. landing   — the Voynich alphabet, the author, the contents
+#      voynich   — the alphabet, the picture maker, every sign
 #   3. papers    — read from papers/papers.json, grouped
 #   4. paper     — one page per paper, from papers/pages.json
 #   5. programs / measurement / record / cv — content as data
@@ -33,6 +34,7 @@ NAME = "Vince Gonzalez"
 # (label, href, menu-key, gloss in the contents list)
 MENU = [
     ("Epistemend", "/", "home", ""),
+    ("Voynich", "/voynich/", "voynich", "An alphabet for a book nobody can read"),
     ("Papers", "/papers/", "papers", "The deposited work"),
     ("Programs", "/programs/", "programs", "The research behind the papers"),
     ("Measurement", "/measurement/", "measurement", "What the platform actually does"),
@@ -110,12 +112,133 @@ def back(extra=""):
             % extra)
 
 
+# ------------------------------------------------------------ voynich
+GVA_LINE = "tal ar am c'car otar al89"
+GVA_FONT = "https://github.com/vince-gonzalez/gonzaleph"
+GVA_DOI = "10.5281/zenodo.25425095"
+VOYNICH_JS = '<script src="/assets/voynich.js" defer></script>\n'
+
+
+def voynich_page():
+    """The alphabet: the picture maker, then every sign from signs.tsv."""
+    with open(os.path.join(ROOT, "voynich", "signs.tsv"), encoding="utf-8") as f:
+        rows = [line.rstrip("\r\n").split("\t") for line in f][1:]
+    families, order = {}, []
+    for _symbol, name, family, keys in rows:
+        if family not in families:
+            families[family] = []
+            order.append(family)
+        families[family].append(
+            '<li><span class="gz" aria-hidden="true">%s</span>'
+            '<span class="n">%s</span><code>%s</code></li>'
+            % (esc(keys), esc(name), esc(keys)))
+    tables = "\n".join('<h3>%s</h3>\n<ul class="signs">\n%s\n</ul>'
+                       % (esc(fam), "\n".join(families[fam])) for fam in order)
+    tries = "\n".join('<button class="btn" type="button" data-say="%s">%s</button>'
+                      % (esc(t), esc(t)) for t in
+                      ("hello world", "not a recipe", "send help"))
+    inner = """<div class="doc">
+<p class="kicker">The Gonzalez Voynich Alphabet</p>
+<h1>Write in the script nobody can read</h1>
+<div id="vgift" hidden>
+<p>Someone wrote you this.</p>
+<button class="btn main" id="vreveal" type="button">What does it say?</button>
+</div>
+<div class="maker">
+%s
+<label for="vtext">Your words</label>
+<textarea id="vtext" rows="2" maxlength="140" spellcheck="false"></textarea>
+<div class="vrow"><span class="try">Or try</span>
+%s
+</div>
+</div>
+<canvas id="vpic" width="1200" height="675" role="img" aria-label="A line of Voynich signs."></canvas>
+<div class="maker">
+<div class="vrow">
+<button class="btn main" id="vcopy" type="button">Copy picture</button>
+<button class="btn" id="vshare" type="button" hidden>Share picture</button>
+<button class="btn" id="vsave" type="button">Save picture</button>
+<button class="btn" id="vpost" type="button">Open a post on X</button>
+<button class="btn" id="valt" type="button">Copy image description</button>
+</div>
+<div class="vrow">
+<label><input type="checkbox" id="vdark"> Dark picture</label>
+<label><input type="checkbox" id="vexact"> Type exact signs</label>
+</div>
+</div>
+<p id="vsay" role="status"></p>
+<p class="note">This spells your words by shape. It is not a translation.
+Nobody has a confirmed one. The letters b, d and w, and the figures 0, 1 and 6, have no key
+of their own, so they borrow the nearest shape. Nothing you type is sent to this
+site or stored.</p>
+
+<h2>What it is</h2>
+<p>The Voynich manuscript (Yale University, Beinecke MS&nbsp;408) is written in a
+script that has not been read. Anyone who wants to write about it needs a way to
+name its signs, type them and print them. The alphabet does those three things.
+Each of its 87 signs is named by the pen strokes it is made of, and typed with
+the key it looks most like. It takes no position on what the signs stand for.</p>
+<nav class="jump" aria-label="Get the alphabet">
+<a href="/papers/gonzalez-voynich-alphabet/">The paper</a>
+<a href="%s" rel="noopener">The free font, Gonzaleph</a>
+<a href="/voynich/signs.tsv">The sign table</a>
+<a href="https://doi.org/%s" rel="noopener">DOI: %s</a>
+</nav>
+
+<h2>The 87 signs</h2>
+<p>Each sign, its name, and what to type with &ldquo;Type exact signs&rdquo; on,
+or in any program with the font installed.</p>
+%s
+<p class="note">The font is under the <a href="/voynich/OFL.txt">SIL Open Font
+License 1.1</a>. The tables are CC&nbsp;BY&nbsp;4.0.</p>
+%s
+</div>""" % (initial("intro", "Type anything. The page draws it in the signs of "
+                     "the Voynich manuscript, as a picture you can post anywhere."),
+             tries, GVA_FONT, GVA_DOI, GVA_DOI, tables, back())
+    return shell("Write in Voynich — the Gonzalez Voynich Alphabet",
+                 "Type anything and get it drawn in the signs of the Voynich "
+                 "manuscript. 87 signs named by their pen strokes, a free font, "
+                 "and no claim about what any of them mean.",
+                 "voynich", leaf("The Gonzalez Voynich Alphabet", inner),
+                 head=VOYNICH_JS + CARD)
+
+
+# The preview a shared link shows.
+CARD = """<meta property="og:title" content="Write in the script nobody can read">
+<meta property="og:description" content="Type anything. Get it drawn in the signs of the Voynich manuscript.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://epistemend.org/voynich/">
+<meta property="og:image" content="https://epistemend.org/assets/voynich-card.png">
+<meta property="og:image:alt" content="A line of Voynich signs on vellum.">
+<meta name="twitter:card" content="summary_large_image">
+"""
+
+
 # ------------------------------------------------------------ landing
 def landing():
     contents = "\n".join(
         '<li><a href="%s"><span class="k">%s</span><span class="g">%s</span></a></li>'
         % (href, esc(label), esc(gloss)) for label, href, _key, gloss in MENU[1:])
-    body = leaf("About the Author", """<div class="doc">
+    feature = leaf("The Gonzalez Voynich Alphabet", """<div class="doc">
+<p class="kicker">The Gonzalez Voynich Alphabet</p>
+<h2 class="feature">An alphabet for a book nobody can read</h2>
+<p class="specimen gz" id="vshow" aria-hidden="true">%s</p>
+%s
+<form class="vform" id="vgate" action="/voynich/">
+<label for="vname">Write your name in it</label>
+<input id="vname" type="text" maxlength="140" autocomplete="off" spellcheck="false">
+<button class="btn main" type="submit">Make the picture</button>
+</form>
+<nav class="jump" aria-label="The alphabet">
+<a href="/voynich/">The alphabet</a>
+<a href="/papers/gonzalez-voynich-alphabet/">The paper</a>
+<a href="%s" rel="noopener">The free font</a>
+</nav>
+</div>""" % (esc(GVA_LINE), initial("lede", """The Voynich manuscript is about six
+hundred years old, and no one has read a word of it. This alphabet gives each of
+its signs a name and a key. It has 87 signs, named by their pen strokes, and no
+sound or meaning is claimed for any of them."""), GVA_FONT))
+    body = feature + "\n" + leaf("About the Author", """<div class="doc">
 <p class="kicker">About the Author</p>
 <h1>Vince Gonzalez</h1>
 <p class="by">Independent researcher &middot;
@@ -123,8 +246,9 @@ def landing():
 %s
 <p>It runs from the axioms a formal proof spends &mdash;
 measured from the source rather than assumed &mdash; through machine-checked
-bounds in discrete geometry, to a formal account of testimony and the colour
-science behind accessible vision tests. The papers are open access and every
+bounds in discrete geometry, to a formal account of testimony, the colour
+science behind accessible vision tests, and the signs of the Voynich
+manuscript. The papers are open access and every
 one carries a DOI; the tools that produced them are public.</p>
 <h2>Contents</h2>
 <ul class="contents">
@@ -137,9 +261,9 @@ itself?</em>"""), contents, back()))
     return shell("Epistemend — the published record",
                  "The published research of Vince Gonzalez: axiom dependence in "
                  "formal mathematics, certified bounds in discrete geometry, formal "
-                 "epistemology, and colour-vision methodology. Open access, every "
-                 "work with a DOI.",
-                 "home", body)
+                 "epistemology, colour-vision methodology, and the Gonzalez Voynich "
+                 "Alphabet. Open access, every work with a DOI.",
+                 "home", body, head=VOYNICH_JS)
 
 
 # ------------------------------------------------------------ papers
@@ -478,6 +602,7 @@ def write(path, content):
 def main():
     pages = [
         ("index.html", landing()),
+        ("voynich/index.html", voynich_page()),
         ("papers/index.html", papers_page()),
         ("programs/index.html", programs_page()),
         ("measurement/index.html", measurement_page()),
